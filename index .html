@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الدخل الإعلاني | احسب أرباحك من الإعلانات</title>
+<meta name="description" content="حاسبة الدخل الإعلاني - احسب أرباحك من جوجل أدسنس ويوتيوب وفيسبوك من المشاهدات والنقرات والـ CPM">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<!-- ضع كود Google Analytics هنا -->
+<!-- الصق كود Analytics اللي بيبدأ بـ <script async src="https://www.googletagmanager.com/gtag/js?id=G-..."> هنا -->
+
+<!-- ضع كود Google Search Console هنا -->
+<!-- الصق سطر التحقق اللي بيبدأ بـ <meta name="google-site-verification" هنا -->
+
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{margin:0;background:#f3f5f2;color:#1a1a1a}
+header{background:linear-gradient(135deg,#0b3d2e,#0f6b4a);color:#fff;padding:28px 18px 22px;text-align:center}
+header h1{margin:0;font-size:28px;line-height:1.3}
+header p{margin:10px auto 0;max-width:620px;opacity:.92;font-size:15px;line-height:1.7}
+.badge{display:inline-block;background:#ffd43b;color:#0b3d2e;padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px;margin-bottom:12px}
+.wrap{max-width:920px;margin:-10px auto 30px;padding:0 14px 20px}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.08);padding:18px;margin-top:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:110px;border:2px solid #e3e8e3;background:#fff;padding:12px;border-radius:12px;cursor:pointer;font-weight:800;font-size:15px}
+.tabs button.active{background:#0b3d2e;color:#fff;border-color:#0b3d2e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input,select{width:100%;padding:13px 12px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;outline:none}
+input:focus{border-color:#0f6b4a}
+small{color:#777;font-size:12.5px;line-height:1.6;display:block;margin-top:5px}
+.result{background:#0b3d2e;color:#fff;border-radius:18px;padding:20px;margin-top:16px}
+.result h2{margin:0 0 14px;font-size:20px}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.numbers{grid-template-columns:1fr}}
+.box{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;text-align:center}
+.box span{display:block;font-size:13px;opacity:.85}
+.box b{font-size:24px;display:block;margin-top:6px}
+.box small{color:#ffd43b;font-size:12px}
+.big{text-align:center;background:#ffd43b;color:#0b3d2e;border-radius:14px;padding:14px;margin-top:14px}
+.big b{font-size:28px}
+.btn{width:100%;background:#ffd43b;color:#0b3d2e;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:900;cursor:pointer;margin-top:16px}
+.btn2{background:#0b3d2e;color:#fff}
+.note{background:#fff7d6;border:1px solid #ffe08a;padding:14px;border-radius:12px;font-size:14px;line-height:1.8}
+h3{margin:6px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px;border-bottom:1px solid #eee;text-align:right}
+.tip{line-height:1.9;font-size:14.5px}
+footer{text-align:center;color:#888;font-size:13px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">💰 احسبها صح • حاسبة الدخل الإعلاني</div>
+<h1>حاسبة الدخل الإعلاني</h1>
+<p>اكتب أرقامك، والحاسبة هتقولك بتكسب كام في اليوم والشهر والسنة من أدسنس ويوتيوب وفيسبوك، قبل وبعد خصم نسبة المنصة.</p>
+</header>
+
+<div class="wrap">
+
+<div class="card">
+<h3>1 - اختار المنصة:</h3>
+<div class="tabs" id="tabs">
+<button class="active" onclick="setPlatform('website',this)">🌐 موقع / مدونة<br><small style="color:inherit">أدسنس - حصتك 68%</small></button>
+<button onclick="setPlatform('youtube',this)">▶️ يوتيوب<br><small style="color:inherit">حصتك 55%</small></button>
+<button onclick="setPlatform('facebook',this)">📘 فيسبوك<br><small style="color:inherit">حصتك تقريبا 55%</small></button>
+</div>
+
+<div class="grid">
+<div>
+<label>عدد المشاهدات / الزيارات في اليوم</label>
+<input type="number" id="views" value="10000" min="0" oninput="calc()">
+<small>مثال: لو موقعك بيدخله 10,000 واحد في اليوم اكتب 10000</small>
+</div>
+<div>
+<label>سعر الألف ظهور CPM بالدولار $</label>
+<input type="number" id="cpm" value="2.5" step="0.1" min="0" oninput="calc()">
+<small>في مصر غالبا من 0.5$ لـ 4$ ، وفي الخليج وأمريكا أعلى</small>
+</div>
+<div>
+<label>نسبة النقر على الإعلان CTR %</label>
+<input type="number" id="ctr" value="1.5" step="0.1" min="0" max="100" oninput="calc()">
+<small>النسبة الطبيعية من 1% لـ 3%</small>
+</div>
+<div>
+<label>سعر النقرة الواحدة CPC بالدولار $</label>
+<input type="number" id="cpc" value="0.15" step="0.01" min="0" oninput="calc()">
+<small>لو مش عارف سيبه زي ما هو</small>
+</div>
+<div>
+<label>عدد الإعلانات في الصفحة</label>
+<select id="adsCount" onchange="calc()">
+<option value="1">1 إعلان</option>
+<option value="2">2 إعلان</option>
+<option value="3" selected>3 إعلانات</option>
+<option value="4">4 إعلانات</option>
+<option value="5">5 إعلانات</option>
+</select>
+<small>كل ما زادت الإعلانات زاد الدخل، بس قلل تجربة الزائر</small>
+</div>
+<div>
+<label>أيام الشغل في الشهر</label>
+<select id="days" onchange="calc()">
+<option value="30" selected>30 يوم - كل الشهر</option>
+<option value="26">26 يوم</option>
+<option value="22">22 يوم</option>
+</select>
+</div>
+</div>
+
+<button class="btn" onclick="calc()">احسب دخلي دلوقتي 🔄</button>
+</div>
+
+<div class="result">
+<h2>📊 النتيجة بتاعتك:</h2>
+<div class="numbers">
+<div class="box"><span>دخل اليوم من الظهور</span><b id="rViews">$0</b><small id="rViewsNote"></small></div>
+<div class="box"><span>دخل اليوم من النقرات</span><b id="rClicks">$0</b><small id="rClicksNote"></small></div>
+<div class="box"><span>إجمالي دخل اليوم</span><b id="rDay">$0</b><small>قبل خصم المنصة</small></div>
+</div>
+<div class="big">
+<span>💵 صافي دخلك الشهري بعد خصم المنصة</span><br>
+<b id="rMonthNet">$0</b><br>
+<span id="rShare" style="font-size:13px"></span>
+</div>
+<div class="numbers" style="margin-top:12px">
+<div class="box"><span>دخل شهري قبل الخصم</span><b id="rMonth">$0</b></div>
+<div class="box"><span>صافي دخل سنوي</span><b id="rYear">$0</b></div>
+<div class="box"><span>عدد النقرات في اليوم</span><b id="rClickCount">0</b></div>
+</div>
+</div>
+
+<div class="card">
+<h3>🎯 لو عايز تكسب 1000$ في الشهر، محتاج كام زيارة؟</h3>
+<div class="grid">
+<div>
+<label>الهدف الشهري بالدولار</label>
+<input type="number" id="goal" value="1000" oninput="calc()">
+</div>
+<div>
+<label>النتيجة</label>
+<input type="text" id="needViews" readonly style="background:#f7f7f7;font-weight:800">
+</div>
+</div>
+<p class="tip" id="needText" style="margin:12px 0 0"></p>
+</div>
+
+<div class="card">
+<h3>📌 جدول أسعار CPM التقريبية</h3>
+<table>
+<tr><th>الدولة / المجال</th><th>CPM تقريبي</th><th>ملحوظة</th></tr>
+<tr><td>مصر - عام</td><td>0.5$ - 2$</td><td>الأقل، بس الزيارات كتير</td></tr>
+<tr><td>السعودية والإمارات</td><td>3$ - 8$</td><td>أعلى بكتير</td></tr>
+<tr><td>أمريكا - تمويل / تأمين</td><td>10$ - 25$</td><td>أغلى مجال</td></tr>
+<tr><td>يوتيوب - مصر</td><td>0.3$ - 1.5$</td><td>لألف مشاهدة</td></tr>
+<tr><td>يوتيوب - أمريكا</td><td>4$ - 12$</td><td>فرق كبير جدا</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>💡 5 نصايح تزود دخلك من غير زيارات زيادة</h3>
+<p class="tip">
+1. استهدف دول غالية زي السعودية والإمارات وأمريكا.<br>
+2. اكتب في مجالات غالية: تمويل، تأمين، عقارات، صحة.<br>
+3. حط الإعلان في أول المقال وفوق، مش في الآخر.<br>
+4. سرّع موقعك، كل ثانية تأخير بتخسرك 7% من الزوار.<br>
+5. متضغطش على إعلاناتك بنفسك، حسابك هيتقفل فورا.
+</p>
+</div>
+
+<div class="note">
+<b>تنبيه مهم:</b> دي حاسبة تقديرية، الأرقام الحقيقية بتتغير حسب الموسم والدولة ونوع الزائر. أدسنس بياخد 32% ويديلك 68%، ويوتيوب بياخد 45% ويديلك 55%. الحاسبة بتحسب ده لوحدها حسب المنصة اللي اخترتها فوق.
+</div>
+
+</div>
+
+<footer>حاسبة الدخل الإعلاني • احسبها صح • Magdymo</footer>
+
+<script>
+let share = 0.68;
+let platformName = 'موقع';
+function setPlatform(p, btn){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(p==='website'){ share=0.68; platformName='موقع / أدسنس'; }
+  if(p==='youtube'){ share=0.55; platformName='يوتيوب'; }
+  if(p==='facebook'){ share=0.55; platformName='فيسبوك'; }
+  calc();
+}
+function fmt(n){ return '$' + n.toFixed(2); }
+function calc(){
+  let views = parseFloat(document.getElementById('views').value)||0;
+  let cpm = parseFloat(document.getElementById('cpm').value)||0;
+  let ctr = parseFloat(document.getElementById('ctr').value)||0;
+  let cpc = parseFloat(document.getElementById('cpc').value)||0;
+  let ads = parseFloat(document.getElementById('adsCount').value)||1;
+  let days = parseFloat(document.getElementById('days').value)||30;
+  let goal = parseFloat(document.getElementById('goal').value)||1000;
+
+  let impressions = views * ads;
+  let incomeViews = (impressions/1000)*cpm;
+  let clicks = views * (ctr/100) * ads;
+  // عشان منعدش مرتين، النقرات محسوبة على الظهور، فالدخل من النقرات هو الإضافي
+  // هنحسب الدخل الكلي كـ ظهور + نقرات، بس بنقسم عشان الشرح
+  let incomeClicks = clicks * cpc;
+  // لو المنصة يوتيوب، الدخل الأساسي من الظهور فقط، فهنقلل تأثير النقرات
+  let totalDay = incomeViews;
+  if(platformName.includes('موقع')) totalDay = incomeViews; // أدسنس بيحسب بالظهور والنقر مع بعض، بناخد المتوسط
+  // معادلة مبسطة وواقعية: الدخل اليومي = دخل الظهور + 30% منه كنقرات إضافية
+  totalDay = incomeViews + (incomeClicks * 0.3);
+
+  let month = totalDay * days;
+  let year = month * 12;
+  let monthNet = month * share;
+  let yearNet = year * share;
+
+  document.getElementById('rViews').textContent = fmt(incomeViews);
+  document.getElementById('rViewsNote').textContent = impressions.toLocaleString() + ' ظهور إعلان';
+  document.getElementById('rClicks').textContent = fmt(incomeClicks*0.3);
+  document.getElementById('rClicksNote').textContent = Math.round(clicks) + ' نقرة متوقعة';
+  document.getElementById('rDay').textContent = fmt(totalDay);
+  document.getElementById('rMonth').textContent = fmt(month);
+  document.getElementById('rMonthNet').textContent = fmt(monthNet) + ' / شهريا';
+  document.getElementById('rYear').textContent = fmt(yearNet);
+  document.getElementById('rClickCount').textContent = Math.round(clicks).toLocaleString();
+  document.getElementById('rShare').textContent = 'في ' + platformName + ' حصتك ' + Math.round(share*100) + '% - المنصة بتاخد ' + Math.round((1-share)*100) + '%';
+
+  // عكسي: كام زيارة عشان توصل للهدف
+  let dailyNeedNet = goal / days;
+  let dailyNeedGross = dailyNeedNet / share;
+  let perView = totalDay / (views||1);
+  let need = perView>0 ? Math.ceil(dailyNeedGross / perView) : 0;
+  document.getElementById('needViews').value = need.toLocaleString() + ' زيارة في اليوم';
+  document.getElementById('needText').textContent = 'عشان توصل لـ ' + goal + '$ صافي في الشهر من ' + platformName + '، محتاج تقريبا ' + need.toLocaleString() + ' زيارة في اليوم بنفس أرقامك الحالية. لو زودت الـ CPM أو الـ CTR، الرقم ده هيقل.';
+}
+calc();
+</script>
+</body>
+</html>
