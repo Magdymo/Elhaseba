@@ -1,1 +1,33 @@
-
+{
+  "name": "احسبها صح - حاسبات مجانية",
+  "short_name": "احسبها صح",
+  "description": "حاسبات مجانية بالعربي: قرض، مرتب، استثمار، سعرات و BMI، نسبة مئوية",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1a3a",
+  "theme_color": "#0a1a3a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
