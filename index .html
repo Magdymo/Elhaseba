@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احسبها صح - حاسبات مجانية بالعربي</title>
+<meta name="description" content="احسبها صح: 5 حاسبات مجانية بالعربي - قرض، مرتب، استثمار، سعرات و BMI، نسبة مئوية">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2WECSC1RK2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2WECSC1RK2');
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1a3a">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#0a1a3a;color:#fff;min-height:100vh}
+header{text-align:center;padding:28px 16px 10px}
+header h1{margin:0;font-size:34px;color:#f5c518}
+header p{margin:8px 0 0;color:#dbe4ff;font-size:16px;line-height:1.7}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px}
+.tabs button{border:1px solid #f5c518;background:#12275a;color:#fff;padding:10px 14px;border-radius:999px;cursor:pointer;font-size:15px}
+.tabs button.active{background:#f5c518;color:#0a1a3a;font-weight:800}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 30px}
+.card{background:#fff;color:#111;border-radius:18px;padding:18px;display:none}
+.card.active{display:block}
+.card h2{margin:0 0 14px;font-size:21px}
+label{display:block;margin:12px 0 6px;font-weight:700}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.btn{width:100%;margin-top:16px;background:#0a1a3a;color:#fff;border:none;padding:13px;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+.result{margin-top:16px;background:#fff7d6;border:1px solid #f5c518;border-radius:12px;padding:14px;font-size:17px;line-height:1.9;font-weight:700}
+.small{color:#555;font-weight:400;font-size:14px}
+footer{text-align:center;color:#cbd5ff;padding:10px 10px 24px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>احسبها صح 💰</h1>
+<p>5 حاسبات مجانية بالعربي: قرض، مرتب، استثمار، سعرات و BMI، نسبة مئوية</p>
+</header>
+
+<div class="tabs">
+<button class="active" onclick="show('loan',this)">💰 حاسبة القرض</button>
+<button onclick="show('salary',this)">💵 حاسبة المرتب</button>
+<button onclick="show('invest',this)">📈 حاسبة الاستثمار</button>
+<button onclick="show('cal',this)">🔥 سعرات و BMI</button>
+<button onclick="show('per',this)">٪ حاسبة النسبة</button>
+</div>
+
+<div class="wrap">
+<div id="loan" class="card active"><h2>💰 حاسبة القرض</h2>
+<label>مبلغ القرض</label><input id="l_amount" type="number" value="100000">
+<label>الفائدة السنوية %</label><input id="l_rate" type="number" value="15">
+<label>عدد الشهور</label><input id="l_months" type="number" value="24">
+<button class="btn" onclick="calcLoan()">احسب</button><div id="l_res" class="result" style="display:none"></div></div>
+
+<div id="salary" class="card"><h2>💵 حاسبة المرتب</h2>
+<label>المرتب الشهري</label><input id="s_amount" type="number" value="10000">
+<label>عدد أيام الغياب</label><input id="s_abs" type="number" value="0">
+<label>إضافي / خصم</label><input id="s_extra" type="number" value="0">
+<button class="btn" onclick="calcSalary()">احسب</button><div id="s_res" class="result" style="display:none"></div></div>
+
+<div id="invest" class="card"><h2>📈 حاسبة الاستثمار</h2>
+<label>المبلغ الأولي</label><input id="i_amount" type="number" value="50000">
+<label>العائد السنوي %</label><input id="i_rate" type="number" value="12">
+<label>عدد السنوات</label><input id="i_years" type="number" value="3">
+<button class="btn" onclick="calcInvest()">احسب</button><div id="i_res" class="result" style="display:none"></div></div>
+
+<div id="cal" class="card"><h2>🔥 السعرات و BMI</h2>
+<label>الوزن بالكيلو</label><input id="c_w" type="number" value="70">
+<label>الطول بالسم</label><input id="c_h" type="number" value="170">
+<label>العمر</label><input id="c_age" type="number" value="30">
+<label>النوع</label><select id="c_sex"><option value="m">رجل</option><option value="f">ست</option></select>
+<button class="btn" onclick="calcCal()">احسب</button><div id="c_res" class="result" style="display:none"></div></div>
+
+<div id="per" class="card"><h2>٪ حاسبة النسبة المئوية</h2>
+<label>الرقم</label><input id="p_num" type="number" value="200">
+<label>النسبة %</label><input id="p_per" type="number" value="20">
+<button class="btn" onclick="calcPer()">احسب</button><div id="p_res" class="result" style="display:none"></div></div>
+</div>
+
+<footer>احسبها صح - جميع الحقوق محفوظة © 2026</footer>
+
+<script>
+function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function calcLoan(){let a=+document.getElementById('l_amount').value,r=+document.getElementById('l_rate').value/100/12,n=+document.getElementById('l_months').value;let m=a*r/(1-Math.pow(1+r,-n));let el=document.getElementById('l_res');el.style.display='block';el.innerHTML='القسط الشهري: '+m.toFixed(2)+' جنيه<br>إجمالي السداد: '+(m*n).toFixed(2)+' جنيه<br><span class="small">إجمالي الفوائد: '+(m*n-a).toFixed(2)+'</span>';}
+function calcSalary(){let s=+document.getElementById('s_amount').value,ab=+document.getElementById('s_abs').value,ex=+document.getElementById('s_extra').value;let day=s/30,net=s-day*ab+ex;let el=document.getElementById('s_res');el.style.display='block';el.innerHTML='خصم الغياب: '+(day*ab).toFixed(2)+' جنيه<br>صافي المرتب: '+net.toFixed(2)+' جنيه';}
+function calcInvest(){let a=+document.getElementById('i_amount').value,r=+document.getElementById('i_rate').value/100,y=+document.getElementById('i_years').value;let f=a*Math.pow(1+r,y);let el=document.getElementById('i_res');el.style.display='block';el.innerHTML='المبلغ بعد '+y+' سنوات: '+f.toFixed(2)+' جنيه<br>الربح: '+(f-a).toFixed(2)+' جنيه';}
+function calcCal(){let w=+document.getElementById('c_w').value,h=+document.getElementById('c_h').value,age=+document.getElementById('c_age').value,sex=document.getElementById('c_sex').value;let hm=h/100,bmi=w/(hm*hm);let bmr=sex==='m'?10*w+6.25*h-5*age+5:10*w+6.25*h-5*age-161;let el=document.getElementById('c_res');el.style.display='block';el.innerHTML='BMI: '+bmi.toFixed(1)+'<br>السعرات اليومية التقريبية: '+Math.round(bmr*1.4)+' سعر';}
+function calcPer(){let n=+document.getElementById('p_num').value,p=+document.getElementById('p_per').value;let v=n*p/100;let el=document.getElementById('p_res');el.style.display='block';el.innerHTML=p+'% من '+n+' = '+v.toFixed(2);}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
+</script>
+</body>
+</html>
