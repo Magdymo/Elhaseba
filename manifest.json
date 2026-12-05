@@ -1,0 +1,16 @@
+{
+  "name": "احسبها صح - حاسبات ذكية",
+  "short_name": "احسبها صح",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f3d2e",
+  "theme_color": "#0f3d2e",
+  "description": "حاسبة القرض والمرتب والاستثمار والسعرات",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
