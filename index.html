@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احسبها صح | حاسبة القرض والمرتب والاستثمار والسعرات</title>
+<meta name="description" content="احسب قسط القرض، صافي مرتبك في مصر، أرباح شهادات البنك والاستثمار، سعراتك اليومية و BMI، والنسبة المئوية - مجانا وبدون تسجيل.">
+<meta name="keywords" content="حاسبة القرض, حاسبة المرتب, حاسبة الاستثمار, حاسبة السعرات, حاسبة BMI, حاسبة النسبة المئوية, حاسبة مصر">
+
+<!-- ===== ضع كود Google Search Console هنا ===== -->
+<!-- انسخ سطر الميتا اللي جالك من Search Console والصقه هنا -->
+<!-- مثال: <meta name="google-site-verification" content="PASTE_HERE" /> -->
+
+<!-- ===== ضع كود Google Analytics هنا ===== -->
+<!-- انسخ كود الـ gtag اللي جالك من Analytics والصقه هنا -->
+<!-- مثال: <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script> -->
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f3d2e">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Tahoma,Arial;background:#f6f3ec;color:#1a1a1a;padding-bottom:90px}
+header{background:#0f3d2e;color:#fff;padding:20px 14px 18px;text-align:center;border-bottom:4px solid #d4af37}
+header h1{margin:0;font-size:30px} header p{margin:8px 0 0;opacity:.9}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 10px;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.06);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;flex:0 0 auto;border:1.5px solid #0f3d2e;background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;color:#0f3d2e;min-width:105px}
+nav button.active{background:#0f3d2e;color:#fff;border-color:#0f3d2e}
+.ad{background:#fff7d6;border:1.5px dashed #d4af37;text-align:center;padding:14px 10px;border-radius:14px;margin:14px auto;max-width:980px;color:#7a6510;font-weight:700;font-size:15px;line-height:1.7;word-break:break-word}
+.wrap{max-width:980px;margin:auto;padding:0 12px 20px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.card h2{margin:0 0 8px;color:#0f3d2e;text-align:center;font-size:24px;line-height:1.5} .sub{color:#666;margin:0 0 14px;text-align:center;line-height:1.7;font-size:15px}
+label{display:block;margin:12px 0 6px;font-weight:700}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#fbfaf7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:650px){.grid{grid-template-columns:1fr}}
+.result{background:#0f3d2e;color:#fff;border-radius:16px;padding:16px;margin-top:16px}
+.result .big{font-size:32px;font-weight:900;color:#ffd95e}
+.result .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.result .row:last-child{border:0}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px} th,td{padding:8px;border-bottom:1px solid #eee;text-align:center}
+.badge{display:inline-block;background:#fff3c4;padding:6px 10px;border-radius:999px;font-weight:800;margin:4px 0}
+.note{background:#f1f8f3;border:1px solid #d6ead9;padding:14px;border-radius:12px;margin-top:14px;line-height:1.8}
+article{background:#fff;border-radius:16px;padding:18px;margin:14px 0;line-height:1.9}
+article h3{margin:0 0 8px;color:#0f3d2e}
+.btn{display:inline-block;background:#d4af37;color:#0f3d2e;padding:12px 18px;border-radius:999px;font-weight:900;text-decoration:none;border:0;cursor:pointer}
+footer{background:#0f3d2e;color:#fff;text-align:center;padding:22px;line-height:1.9}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>احسبها صح 💰</h1>
+<p>حاسبة القرض والمرتب والاستثمار والسعرات والنسبة المئوية - مجانا</p>
+<p style="font-size:13px">موقع واحد فيه كل الحاسبات اللي بتحتاجها كل يوم</p>
+</header>
+
+<nav id="nav">
+<button class="active" onclick="showSec('loan',this)">حاسبة القرض</button>
+<button onclick="showSec('salary',this)">حاسبة المرتب</button>
+<button onclick="showSec('invest',this)">حاسبة الاستثمار</button>
+<button onclick="showSec('health',this)">السعرات و BMI</button>
+<button onclick="showSec('percent',this)">النسبة المئوية</button>
+<button onclick="showSec('articles',this)">المقالات 📚</button>
+</nav>
+
+<div class="ad">مساحة إعلانية<br><span style='font-size:13px;font-weight:400'>هنا سيظهر إعلان Google AdSense بعد القبول</span></div>
+
+<div class="wrap">
+
+<!-- LOAN -->
+<section id="loan">
+<div class="card">
+<h2>حاسبة القرض والقسط الشهري</h2>
+<p class="sub">احسب قسط العربية أو الشقة أو أي قرض قبل ما تمضي</p>
+<div class="grid">
+<div><label>مبلغ القرض (جنيه)</label><input type="number" id="loanAmount" value="300000" oninput="calcLoan()"></div>
+<div><label>مقدم (جنيه)</label><input type="number" id="loanDown" value="50000" oninput="calcLoan()"></div>
+<div><label>الفائدة السنوية %</label><input type="number" id="loanRate" value="18" step="0.1" oninput="calcLoan()"></div>
+<div><label>مدة القرض بالسنوات</label><input type="number" id="loanYears" value="5" oninput="calcLoan()"></div>
+</div>
+<label>نوع الفائدة</label>
+<select id="loanType" onchange="calcLoan()"><option value="reducing">متناقصة (الأكثر انتشارا في البنوك)</option><option value="flat">ثابتة</option></select>
+<div class="result" id="loanRes"></div>
+<div class="note"><b>إزاي تحسبها؟</b><br>الفائدة المتناقصة بتتحسب على المبلغ المتبقي كل شهر، عشان كده قسطها بيكون أوفر من الثابتة في أغلب الحالات. لو البنك قالك فائدة ثابتة 18%، اسأله: دي ثابتة ولا متناقصة؟ الفرق في الفلوس كبير جدا.</div>
+<div style="overflow:auto"><table id="loanTable"></table></div>
+</div>
+</section>
+
+<!-- SALARY -->
+<section id="salary" class="hidden">
+<div class="card">
+<h2>حاسبة المرتب الصافي في مصر</h2>
+<p class="sub">اعرف هتقبض كام صافي بعد التأمينات والضرايب</p>
+<div class="grid">
+<div><label>الراتب الإجمالي الشهري</label><input type="number" id="salGross" value="12000" oninput="calcSalary()"></div>
+<div><label>نسبة التأمينات % (الموظف عادة 11%)</label><input type="number" id="salIns" value="11" oninput="calcSalary()"></div>
+</div>
+<div class="result" id="salaryRes"></div>
+<div class="note"><b>الفرق بين الإجمالي والصافي:</b><br>الإجمالي هو اللي مكتوب في العقد. الصافي هو اللي بيوصل إيدك بعد خصم التأمينات والضريبة. الضريبة هنا محسوبة بشكل تقريبي على شرائح 2026، وفيها إعفاء سنوي 9000 جنيه.</div>
+</div>
+</section>
+
+<!-- INVEST -->
+<section id="invest" class="hidden">
+<div class="card">
+<h2>حاسبة الاستثمار والفائدة المركبة</h2>
+<p class="sub">شهادات البنك، دهب، أو أي استثمار - شوف فلوسك هتوصل لكام</p>
+<div class="grid">
+<div><label>المبلغ الأولي</label><input type="number" id="invFirst" value="50000" oninput="calcInvest()"></div>
+<div><label>إضافة شهرية</label><input type="number" id="invMonthly" value="2000" oninput="calcInvest()"></div>
+<div><label>العائد السنوي %</label><input type="number" id="invRate" value="21" oninput="calcInvest()"></div>
+<div><label>المدة بالسنوات</label><input type="number" id="invYears" value="5" oninput="calcInvest()"></div>
+</div>
+<div class="result" id="investRes"></div>
+<div class="note"><b>قوة الفائدة المركبة:</b><br>الفلوس مش بتزيد بنفس المبلغ كل سنة، بتزيد أكتر لأن الأرباح نفسها بتبدأ تجيب أرباح. عشان كده الاستمرارية أهم من المبلغ الكبير في الأول.</div>
+</div>
+</section>
+
+<!-- HEALTH -->
+<section id="health" class="hidden">
+<div class="card">
+<h2>حاسبة السعرات و BMI</h2>
+<p class="sub">اعرف وزنك صحي ولا لأ، وسعراتك للتخسيس والتثبيت</p>
+<div class="grid">
+<div><label>الطول بالسم</label><input type="number" id="hHeight" value="170" oninput="calcHealth()"></div>
+<div><label>الوزن بالكيلو</label><input type="number" id="hWeight" value="80" oninput="calcHealth()"></div>
+<div><label>العمر</label><input type="number" id="hAge" value="35" oninput="calcHealth()"></div>
+<div><label>الجنس</label><select id="hGender" onchange="calcHealth()"><option value="male">رجل</option><option value="female">سيدة</option></select></div>
+</div>
+<label>مستوى النشاط</label>
+<select id="hAct" onchange="calcHealth()"><option value="1.2">خامل - شغل مكتب</option><option value="1.375">خفيف - رياضة 1-3 مرات</option><option value="1.55" selected>متوسط - رياضة 3-5 مرات</option><option value="1.725">نشط جدا</option></select>
+<div class="result" id="healthRes"></div>
+<div class="note"><b>نصيحة:</b> عشان تخس صح، قلل 500 سعرة بس من سعرات التثبيت، مش أكتر. النزول السريع بيرجع بسرعة.</div>
+</div>
+</section>
+
+<!-- PERCENT -->
+<section id="percent" class="hidden">
+<div class="card">
+<h2>حاسبة النسبة المئوية والخصم</h2>
+<p class="sub">للخصومات والدرجات والمرتب والزكاة</p>
+<label>اختر النوع</label>
+<select id="pMode" onchange="calcPercent()"><option value="1">كم يساوي X% من مبلغ؟</option><option value="2">كم نسبة X من Y؟</option><option value="3">سعر بعد خصم %</option></select>
+<div class="grid">
+<div><label>الرقم الأول</label><input type="number" id="p1" value="20" oninput="calcPercent()"></div>
+<div><label>الرقم الثاني / المبلغ</label><input type="number" id="p2" value="5000" oninput="calcPercent()"></div>
+</div>
+<div class="result" id="percentRes"></div>
+<div class="note"><b>مثال الزكاة:</b> لو معاك 200,000 جنيه وعدى عليهم سنة، الزكاة 2.5% = 5000 جنيه. اكتب 2.5 في الأول و 200,000 في الثاني في أول وضع.</div>
+</div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles" class="hidden">
+<div class="card"><h2>المقالات - اللي بتجيب زيارات من جوجل</h2><p class="sub">كل مقال مربوط بالحاسبة بتاعته. اقرأ وبعدين جرب الحاسبة.</p></div>
+
+<article><h3>1. إزاي تحسب قسط العربية في مصر قبل ما تمضي؟</h3><p>أغلب الناس بتمضي على قسط العربية من غير ما تحسبه صح. ادخل مبلغ العربية، اطرح المقدم، شوف الفائدة متناقصة ولا ثابتة، واحسب القسط. لو القسط أكتر من 35% من مرتبك، القرض ده تقيل عليك. جرب حاسبة القرض فوق وشوف جدول الأقساط كامل قبل ما تروح البنك.</p><button class="btn" onclick="showSec('loan',document.querySelectorAll('nav button')[0])">جرب حاسبة القرض →</button></article>
+
+<article><h3>2. إزاي تحسب صافي مرتبك في مصر بالظبط؟</h3><p>المرتب الإجمالي مش هو اللي بتقبضه. بيتخصم منه التأمينات حوالي 11%، وبعدين الضريبة على حسب شريحتك. لو مرتبك 12,000، الصافي ممكن يبقى حوالي 10,500. استخدم الحاسبة واعرف رقمك بالظبط قبل ما تتفاوض على شغل جديد.</p><button class="btn" onclick="showSec('salary',document.querySelectorAll('nav button')[1])">جرب حاسبة المرتب →</button></article>
+
+<article><h3>3. الفرق بين الفائدة الثابتة والمتناقصة</h3><p>الفائدة الثابتة بتتحسب على أصل القرض كله طول المدة، فبتدفع كتير. المتناقصة بتتحسب على المتبقي بس، فكل ما تسدد، الفائدة بتقل. قرض 300 ألف على 5 سنين بفائدة 18% ثابتة ممكن تدفع عليه فائدة 270 ألف، لكن متناقصة هتدفع حوالي 150 ألف بس. فرق ضخم.</p><button class="btn" onclick="showSec('loan',document.querySelectorAll('nav button')[0])">جرب وقارن بنفسك →</button></article>
+
+<article><h3>4. شهادات البنك ولا الدهب؟ إزاي تحسب مكسبك صح؟</h3><p>متقارنش العائد بس، قارن بعد التضخم. لو الشهادة 21% والتضخم 20%، مكسبك الحقيقي 1% بس. الدهب بيحمي من التضخم لكن سعره بيطلع وينزل. الحل عند ناس كتير: جزء شهادات وجزء دهب. استخدم حاسبة الاستثمار وشوف لو حطيت 2000 كل شهر، هتوصل لكام بعد 5 سنين.</p><button class="btn" onclick="showSec('invest',document.querySelectorAll('nav button')[2])">جرب حاسبة الاستثمار →</button></article>
+
+<article><h3>5. إزاي تحسب زكاة مالك في 5 دقائق؟</h3><p>لو معاك فلوس وعدى عليها سنة هجرية، وبلغت النصاب، زكاتها 2.5%. يعني كل 100 ألف عليها 2500 جنيه. الدهب والشهادات والفلوس في البنك كلها عليها زكاة. استخدم حاسبة النسبة: اكتب 2.5% من مبلغك.</p><button class="btn" onclick="showSec('percent',document.querySelectorAll('nav button')[4])">احسب الزكاة →</button></article>
+
+<article><h3>6. إزاي تحسب سعراتك عشان تخس من غير حرمان؟</h3><p>السر مش إنك تمنع الأكل، السر إنك تعرف سعرات التثبيت بتاعتك وتقلل 500 بس. لو سعراتك 2400، كل 1900 وهتخس حوالي نص كيلو في الأسبوع من غير ما تحس إنك محروم. احسب سعراتك من حاسبة السعرات.</p><button class="btn" onclick="showSec('health',document.querySelectorAll('nav button')[3])">احسب سعراتك →</button></article>
+
+<article><h3>7. مؤشر كتلة الجسم BMI: يعني إيه رقمك؟</h3><p>لو BMI أقل من 18.5 يبقى نحافة، من 18.5 لـ 24.9 وزن مثالي، من 25 لـ 29.9 زيادة وزن، فوق 30 سمنة. بس خلي بالك، الرياضيين اللي عندهم عضلات ممكن يطلع رقمهم عالي وهم مش تخان. الرقم ده مؤشر، مش حكم نهائي.</p><button class="btn" onclick="showSec('health',document.querySelectorAll('nav button')[3])">اعرف الـ BMI بتاعك →</button></article>
+
+<article><h3>8. إزاي تحسب الخصم والنسبة المئوية وانت بتشتري؟</h3><p>محل كاتب خصم 30% على حاجة بـ 5000، يعني هتدفع 3500، وهتوفر 1500. ناس كتير بتتلخبط في الحسبة دي، وبتدفع أكتر. قبل ما تشتري، احسبها في حاسبة النسبة المئوية.</p><button class="btn" onclick="showSec('percent',document.querySelectorAll('nav button')[4])">احسب الخصم →</button></article>
+
+<article><h3>9. إزاي تحسب قسط الشقة والتمويل العقاري؟</h3><p>التمويل العقاري بيكون على مدة طويلة 10 - 20 سنة، فحتى فرق 1% في الفائدة بيعمل فرق عشرات الآلاف. قبل ما تمضي، جرب تغير المدة والفائدة في الحاسبة وشوف القسط هيتغير إزاي. واعرف إن المقدم الكبير بيقلل القسط والفائدة كلها.</p><button class="btn" onclick="showSec('loan',document.querySelectorAll('nav button')[0])">احسب قسط الشقة →</button></article>
+
+<article><h3>10. 5 أخطاء بتخليك تدفع فايدة أكتر على القرض</h3><p>1) متسألش عن نوع الفائدة. 2) متدفعش مقدم صغير. 3) تختار أطول مدة عشان القسط يقل، فتدفع فائدة أكتر. 4) متقراش جدول الأقساط. 5) تاخد قرضين في نفس الوقت. تجنب الخمسة دول وهتوفر كتير.</p><button class="btn" onclick="showSec('loan',document.querySelectorAll('nav button')[0])">احسب صح من الأول →</button></article>
+
+</section>
+
+<div class="card">
+<h2>سياسة الخصوصية</h2>
+<p style="line-height:1.9">كل الحسابات بتتم على جهازك فقط، ولا يتم إرسال أي بيانات لأي سيرفر. نحن لا نجمع أسماء أو أرقام أو بيانات بنكية. يتم استخدام Google Analytics لمعرفة عدد الزيارات بشكل عام فقط لتحسين الموقع.</p>
+</div>
+
+</div>
+
+<footer>
+<b>احسبها صح</b><br>
+موقع حاسبات مجاني - حاسبة القرض والمرتب والاستثمار والسعرات<br>
+© 2026 - جميع الحقوق محفوظة
+</footer>
+
+<script>
+function showSec(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function calcLoan(){
+let P=parseFloat(document.getElementById('loanAmount').value||0)-parseFloat(document.getElementById('loanDown').value||0);
+let rate=parseFloat(document.getElementById('loanRate').value||0)/100;
+let years=parseFloat(document.getElementById('loanYears').value||0);
+let type=document.getElementById('loanType').value;
+let n=years*12;
+let monthly=0,totalInterest=0;
+if(type==='reducing'){
+let r=rate/12;
+monthly = r>0 ? P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1) : P/n;
+totalInterest=monthly*n-P;
+}else{
+totalInterest=P*rate*years;
+monthly=(P+totalInterest)/n;
+}
+document.getElementById('loanRes').innerHTML='<div>القسط الشهري</div><div class="big">'+fmt(monthly)+' جنيه</div><div class="row"><span>مبلغ القرض بعد المقدم</span><b>'+fmt(P)+'</b></div><div class="row"><span>إجمالي الفائدة</span><b>'+fmt(totalInterest)+'</b></div><div class="row"><span>إجمالي اللي هتدفعه</span><b>'+fmt(P+totalInterest)+'</b></div>';
+let bal=P, rows='<tr><th>الشهر</th><th>القسط</th><th>الفائدة</th><th>المتبقي</th></tr>';
+for(let i=1;i<=Math.min(n,60);i++){
+let interest = type==='reducing' ? bal*(rate/12) : P*rate/12;
+let principal = monthly-interest;
+bal=Math.max(0,bal-principal);
+rows+='<tr><td>'+i+'</td><td>'+fmt(monthly)+'</td><td>'+fmt(interest)+'</td><td>'+fmt(bal)+'</td></tr>';
+if(bal<=0) break;
+}
+document.getElementById('loanTable').innerHTML=rows;
+}
+function calcSalary(){
+let gross=parseFloat(document.getElementById('salGross').value||0);
+let insPct=parseFloat(document.getElementById('salIns').value||0);
+let insMonthly=gross*insPct/100;
+let annualGross=gross*12;
+let annualIns=insMonthly*12;
+let taxable=Math.max(0, annualGross-annualIns-9000);
+let tax=0, remaining=taxable;
+let brackets=[[40000,0],[15000,0.10],[15000,0.15],[130000,0.20],[200000,0.225],[800000,0.25],[99999999,0.275]];
+for(let [limit,rate] of brackets){
+let take=Math.min(remaining,limit);
+tax+=take*rate;
+remaining-=take;
+if(remaining<=0) break;
+}
+let taxMonthly=tax/12;
+let net=gross-insMonthly-taxMonthly;
+document.getElementById('salaryRes').innerHTML='<div>صافي مرتبك</div><div class="big">'+fmt(net)+' جنيه</div><div class="row"><span>الإجمالي</span><b>'+fmt(gross)+'</b></div><div class="row"><span>التأمينات</span><b>- '+fmt(insMonthly)+'</b></div><div class="row"><span>الضريبة (تقريبي)</span><b>- '+fmt(taxMonthly)+'</b></div><div class="row"><span>الصافي</span><b>'+fmt(net)+'</b></div>';
+}
+function calcInvest(){
+let P=parseFloat(document.getElementById('invFirst').value||0);
+let PMT=parseFloat(document.getElementById('invMonthly').value||0);
+let rate=parseFloat(document.getElementById('invRate').value||0)/100/12;
+let n=parseFloat(document.getElementById('invYears').value||0)*12;
+let fv=P*Math.pow(1+rate,n)+ (rate>0? PMT*(Math.pow(1+rate,n)-1)/rate : PMT*n);
+let invested=P+PMT*n;
+let profit=fv-invested;
+document.getElementById('investRes').innerHTML='<div>المبلغ النهائي بعد '+document.getElementById('invYears').value+' سنين</div><div class="big">'+fmt(fv)+' جنيه</div><div class="row"><span>إجمالي اللي دفعته</span><b>'+fmt(invested)+'</b></div><div class="row"><span>إجمالي الأرباح</span><b>'+fmt(profit)+'</b></div>';
+}
+function calcHealth(){
+let h=parseFloat(document.getElementById('hHeight').value||0)/100;
+let w=parseFloat(document.getElementById('hWeight').value||0);
+let age=parseFloat(document.getElementById('hAge').value||0);
+let gender=document.getElementById('hGender').value;
+let act=parseFloat(document.getElementById('hAct').value||0);
+let bmi=w/(h*h);
+let bmr = gender==='male' ? 10*w+6.25*h*100-5*age+5 : 10*w+6.25*h*100-5*age-161;
+let tdee=bmr*act;
+let cls = bmi<18.5?'نحافة': bmi<25?'وزن مثالي': bmi<30?'زيادة وزن':'سمنة';
+document.getElementById('healthRes').innerHTML='<div>BMI بتاعك: '+bmi.toFixed(1)+' - '+cls+'</div><div class="big">'+fmt(tdee)+' سعرة / يوم</div><div class="row"><span>الحرق الأساسي BMR</span><b>'+fmt(bmr)+'</b></div><div class="row"><span>للتخسيس</span><b>'+fmt(tdee-500)+'</b></div><div class="row"><span>للتثبيت</span><b>'+fmt(tdee)+'</b></div><div class="row"><span>للزيادة</span><b>'+fmt(tdee+300)+'</b></div>';
+}
+function calcPercent(){
+let mode=document.getElementById('pMode').value;
+let a=parseFloat(document.getElementById('p1').value||0);
+let b=parseFloat(document.getElementById('p2').value||0);
+let out='';
+if(mode==='1') out='<div class="big">'+fmt(a*b/100)+'</div><div>'+a+'% من '+fmt(b)+' = '+fmt(a*b/100)+'</div>';
+if(mode==='2') out='<div class="big">'+(b? (a/b*100).toFixed(1):0)+'%</div><div>'+fmt(a)+' من '+fmt(b)+' = '+ (b? (a/b*100).toFixed(1):0) +'%</div>';
+if(mode==='3') out='<div class="big">'+fmt(b - b*a/100)+' جنيه</div><div>بعد خصم '+a+'% من '+fmt(b)+' هتدفع '+fmt(b - b*a/100)+' وهتوفر '+fmt(b*a/100)+'</div>';
+document.getElementById('percentRes').innerHTML=out;
+}
+calcLoan(); calcSalary(); calcInvest(); calcHealth(); calcPercent();
+</script>
+</body>
+</html>
