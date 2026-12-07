@@ -2,279 +2,215 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>احسبها صح | حاسبة القرض والمرتب والاستثمار والسعرات</title>
-<meta name="description" content="احسب قسط القرض، صافي مرتبك في مصر، أرباح شهادات البنك والاستثمار، سعراتك اليومية و BMI، والنسبة المئوية - مجانا وبدون تسجيل.">
-<meta name="keywords" content="حاسبة القرض, حاسبة المرتب, حاسبة الاستثمار, حاسبة السعرات, حاسبة BMI, حاسبة النسبة المئوية, حاسبة مصر">
-
-<!-- ===== ضع كود Google Search Console هنا ===== -->
-<!-- انسخ سطر الميتا اللي جالك من Search Console والصقه هنا -->
-<!-- مثال: <meta name="google-site-verification" content="PASTE_HERE" /> -->
-
-<!-- ===== ضع كود Google Analytics هنا ===== -->
-<!-- انسخ كود الـ gtag اللي جالك من Analytics والصقه هنا -->
-<!-- مثال: <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script> -->
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احسبها صح | حاسبات مجانية بالعربي: قرض، مرتب، استثمار، دورة شهرية</title>
+<meta name="description" content="حاسبات مجانية بالعربي بنتائج فورية: حاسبة القرض، صافي المرتب في مصر، الاستثمار، السعرات وBMI، النسبة المئوية، الآلة الحاسبة، وحاسبة الدورة الشهرية والإباضة.">
+<meta name="theme-color" content="#0a1a3c">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Tahoma,Arial;background:#f6f3ec;color:#1a1a1a;padding-bottom:90px}
-header{background:#0f3d2e;color:#fff;padding:20px 14px 18px;text-align:center;border-bottom:4px solid #d4af37}
-header h1{margin:0;font-size:30px} header p{margin:8px 0 0;opacity:.9}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 10px;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.06);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+:root{--bg:#0a1a3c;--card:#fff;--gold:#f5c518;--navy2:#13285a;--txt:#1a1a2e;--mut:#667}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.7}
+header{text-align:center;padding:14px 12px 4px}
+header h1{margin:0;font-size:1.6rem;color:var(--gold)}
+header p{margin:2px 0 0;font-size:.85rem;color:#c8d0e6}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav button{white-space:nowrap;flex:0 0 auto;border:1.5px solid #0f3d2e;background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;color:#0f3d2e;min-width:105px}
-nav button.active{background:#0f3d2e;color:#fff;border-color:#0f3d2e}
-.ad{background:#fff7d6;border:1.5px dashed #d4af37;text-align:center;padding:14px 10px;border-radius:14px;margin:14px auto;max-width:980px;color:#7a6510;font-weight:700;font-size:15px;line-height:1.7;word-break:break-word}
-.wrap{max-width:980px;margin:auto;padding:0 12px 20px}
-.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.06)}
-.card h2{margin:0 0 8px;color:#0f3d2e;text-align:center;font-size:24px;line-height:1.5} .sub{color:#666;margin:0 0 14px;text-align:center;line-height:1.7;font-size:15px}
-label{display:block;margin:12px 0 6px;font-weight:700}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#fbfaf7}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:650px){.grid{grid-template-columns:1fr}}
-.result{background:#0f3d2e;color:#fff;border-radius:16px;padding:16px;margin-top:16px}
-.result .big{font-size:32px;font-weight:900;color:#ffd95e}
-.result .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
-.result .row:last-child{border:0}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px} th,td{padding:8px;border-bottom:1px solid #eee;text-align:center}
-.badge{display:inline-block;background:#fff3c4;padding:6px 10px;border-radius:999px;font-weight:800;margin:4px 0}
-.note{background:#f1f8f3;border:1px solid #d6ead9;padding:14px;border-radius:12px;margin-top:14px;line-height:1.8}
-article{background:#fff;border-radius:16px;padding:18px;margin:14px 0;line-height:1.9}
-article h3{margin:0 0 8px;color:#0f3d2e}
-.btn{display:inline-block;background:#d4af37;color:#0f3d2e;padding:12px 18px;border-radius:999px;font-weight:900;text-decoration:none;border:0;cursor:pointer}
-footer{background:#0f3d2e;color:#fff;text-align:center;padding:22px;line-height:1.9}
-.hidden{display:none}
+nav a{flex:0 0 auto;padding:8px 14px;border:1.5px solid var(--gold);border-radius:30px;color:#fff;background:var(--navy2);text-decoration:none;font-size:.9rem;white-space:nowrap}
+nav a.on{background:var(--gold);color:var(--bg);font-weight:700}
+main{max-width:640px;margin:0 auto;padding:0 12px 20px}
+.card{background:var(--card);color:var(--txt);border-radius:22px;padding:18px;margin-top:6px}
+.card h2{margin:0 0 6px;font-size:1.3rem}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:.95rem}
+input,select{width:100%;padding:12px;font-size:1.05rem;border:1.5px solid #dcdfe6;border-radius:12px;background:#fff;color:var(--txt);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.res{margin-top:16px;background:#f4f6fb;border-radius:14px;padding:12px}
+.big{font-size:1.5rem;font-weight:800;color:var(--bg);text-align:center;padding:6px 0 10px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #e3e7f1;font-size:.95rem}
+.row b{color:var(--bg)}
+.tag{display:inline-block;padding:2px 12px;border-radius:20px;color:#fff;font-size:.9rem}
+.note{font-size:.8rem;color:var(--mut);margin-top:10px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--bg)}
+.tw{overflow-x:auto;max-height:300px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:center}
+th,td{padding:6px 4px;border-bottom:1px solid #e3e7f1}th{background:#e9edf7;position:sticky;top:0}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:10px;direction:ltr}
+.chart div{flex:1;background:var(--gold);border-radius:4px 4px 0 0;position:relative;min-width:4px}
+.chart div i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--mut);font-style:normal;white-space:nowrap}
+.cd{direction:ltr;text-align:right;font-size:2rem;background:#f4f6fb;border-radius:14px;padding:14px;min-height:64px;overflow-x:auto;font-weight:700}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;direction:ltr}
+.pad button{padding:16px 0;font-size:1.25rem;border:0;border-radius:14px;background:#e9edf7;color:var(--bg);font-weight:700;cursor:pointer}
+.pad button.o{background:var(--gold)}.pad button.e{background:var(--bg);color:#fff}
+.pad button:active{filter:brightness(.9)}
+.ad{margin-top:14px;min-height:90px;border:1px dashed #5a6a95;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#8d9bc4;font-size:.8rem}
+article{background:var(--card);color:var(--txt);border-radius:22px;padding:18px;margin-top:14px}
+article h3{margin:.2em 0;font-size:1.1rem}article h4{margin:1em 0 .2em}article p,article li{font-size:.95rem}
+footer{text-align:center;padding:18px 12px 30px;font-size:.85rem;color:#c8d0e6}
+footer a{color:var(--gold);margin:0 8px;text-decoration:none}
+#inst{display:none;margin:8px auto 0;padding:8px 16px;border:0;border-radius:20px;background:var(--gold);color:var(--bg);font-weight:700;font-family:inherit}
 </style>
 </head>
 <body>
 <header>
-<h1>احسبها صح 💰</h1>
-<p>حاسبة القرض والمرتب والاستثمار والسعرات والنسبة المئوية - مجانا</p>
-<p style="font-size:13px">موقع واحد فيه كل الحاسبات اللي بتحتاجها كل يوم</p>
+  <h1>💰 احسبها صح</h1>
+  <p>حاسبات مجانية بالعربي بنتائج فورية</p>
+  <button id="inst">📲 ثبّت التطبيق</button>
 </header>
-
-<nav id="nav">
-<button class="active" onclick="showSec('loan',this)">حاسبة القرض</button>
-<button onclick="showSec('salary',this)">حاسبة المرتب</button>
-<button onclick="showSec('invest',this)">حاسبة الاستثمار</button>
-<button onclick="showSec('health',this)">السعرات و BMI</button>
-<button onclick="showSec('percent',this)">النسبة المئوية</button>
-<button onclick="showSec('articles',this)">المقالات 📚</button>
-</nav>
-
-<div class="ad">مساحة إعلانية<br><span style='font-size:13px;font-weight:400'>هنا سيظهر إعلان Google AdSense بعد القبول</span></div>
-
-<div class="wrap">
-
-<!-- LOAN -->
-<section id="loan">
-<div class="card">
-<h2>حاسبة القرض والقسط الشهري</h2>
-<p class="sub">احسب قسط العربية أو الشقة أو أي قرض قبل ما تمضي</p>
-<div class="grid">
-<div><label>مبلغ القرض (جنيه)</label><input type="number" id="loanAmount" value="300000" oninput="calcLoan()"></div>
-<div><label>مقدم (جنيه)</label><input type="number" id="loanDown" value="50000" oninput="calcLoan()"></div>
-<div><label>الفائدة السنوية %</label><input type="number" id="loanRate" value="18" step="0.1" oninput="calcLoan()"></div>
-<div><label>مدة القرض بالسنوات</label><input type="number" id="loanYears" value="5" oninput="calcLoan()"></div>
-</div>
-<label>نوع الفائدة</label>
-<select id="loanType" onchange="calcLoan()"><option value="reducing">متناقصة (الأكثر انتشارا في البنوك)</option><option value="flat">ثابتة</option></select>
-<div class="result" id="loanRes"></div>
-<div class="note"><b>إزاي تحسبها؟</b><br>الفائدة المتناقصة بتتحسب على المبلغ المتبقي كل شهر، عشان كده قسطها بيكون أوفر من الثابتة في أغلب الحالات. لو البنك قالك فائدة ثابتة 18%، اسأله: دي ثابتة ولا متناقصة؟ الفرق في الفلوس كبير جدا.</div>
-<div style="overflow:auto"><table id="loanTable"></table></div>
-</div>
-</section>
-
-<!-- SALARY -->
-<section id="salary" class="hidden">
-<div class="card">
-<h2>حاسبة المرتب الصافي في مصر</h2>
-<p class="sub">اعرف هتقبض كام صافي بعد التأمينات والضرايب</p>
-<div class="grid">
-<div><label>الراتب الإجمالي الشهري</label><input type="number" id="salGross" value="12000" oninput="calcSalary()"></div>
-<div><label>نسبة التأمينات % (الموظف عادة 11%)</label><input type="number" id="salIns" value="11" oninput="calcSalary()"></div>
-</div>
-<div class="result" id="salaryRes"></div>
-<div class="note"><b>الفرق بين الإجمالي والصافي:</b><br>الإجمالي هو اللي مكتوب في العقد. الصافي هو اللي بيوصل إيدك بعد خصم التأمينات والضريبة. الضريبة هنا محسوبة بشكل تقريبي على شرائح 2026، وفيها إعفاء سنوي 9000 جنيه.</div>
-</div>
-</section>
-
-<!-- INVEST -->
-<section id="invest" class="hidden">
-<div class="card">
-<h2>حاسبة الاستثمار والفائدة المركبة</h2>
-<p class="sub">شهادات البنك، دهب، أو أي استثمار - شوف فلوسك هتوصل لكام</p>
-<div class="grid">
-<div><label>المبلغ الأولي</label><input type="number" id="invFirst" value="50000" oninput="calcInvest()"></div>
-<div><label>إضافة شهرية</label><input type="number" id="invMonthly" value="2000" oninput="calcInvest()"></div>
-<div><label>العائد السنوي %</label><input type="number" id="invRate" value="21" oninput="calcInvest()"></div>
-<div><label>المدة بالسنوات</label><input type="number" id="invYears" value="5" oninput="calcInvest()"></div>
-</div>
-<div class="result" id="investRes"></div>
-<div class="note"><b>قوة الفائدة المركبة:</b><br>الفلوس مش بتزيد بنفس المبلغ كل سنة، بتزيد أكتر لأن الأرباح نفسها بتبدأ تجيب أرباح. عشان كده الاستمرارية أهم من المبلغ الكبير في الأول.</div>
-</div>
-</section>
-
-<!-- HEALTH -->
-<section id="health" class="hidden">
-<div class="card">
-<h2>حاسبة السعرات و BMI</h2>
-<p class="sub">اعرف وزنك صحي ولا لأ، وسعراتك للتخسيس والتثبيت</p>
-<div class="grid">
-<div><label>الطول بالسم</label><input type="number" id="hHeight" value="170" oninput="calcHealth()"></div>
-<div><label>الوزن بالكيلو</label><input type="number" id="hWeight" value="80" oninput="calcHealth()"></div>
-<div><label>العمر</label><input type="number" id="hAge" value="35" oninput="calcHealth()"></div>
-<div><label>الجنس</label><select id="hGender" onchange="calcHealth()"><option value="male">رجل</option><option value="female">سيدة</option></select></div>
-</div>
-<label>مستوى النشاط</label>
-<select id="hAct" onchange="calcHealth()"><option value="1.2">خامل - شغل مكتب</option><option value="1.375">خفيف - رياضة 1-3 مرات</option><option value="1.55" selected>متوسط - رياضة 3-5 مرات</option><option value="1.725">نشط جدا</option></select>
-<div class="result" id="healthRes"></div>
-<div class="note"><b>نصيحة:</b> عشان تخس صح، قلل 500 سعرة بس من سعرات التثبيت، مش أكتر. النزول السريع بيرجع بسرعة.</div>
-</div>
-</section>
-
-<!-- PERCENT -->
-<section id="percent" class="hidden">
-<div class="card">
-<h2>حاسبة النسبة المئوية والخصم</h2>
-<p class="sub">للخصومات والدرجات والمرتب والزكاة</p>
-<label>اختر النوع</label>
-<select id="pMode" onchange="calcPercent()"><option value="1">كم يساوي X% من مبلغ؟</option><option value="2">كم نسبة X من Y؟</option><option value="3">سعر بعد خصم %</option></select>
-<div class="grid">
-<div><label>الرقم الأول</label><input type="number" id="p1" value="20" oninput="calcPercent()"></div>
-<div><label>الرقم الثاني / المبلغ</label><input type="number" id="p2" value="5000" oninput="calcPercent()"></div>
-</div>
-<div class="result" id="percentRes"></div>
-<div class="note"><b>مثال الزكاة:</b> لو معاك 200,000 جنيه وعدى عليهم سنة، الزكاة 2.5% = 5000 جنيه. اكتب 2.5 في الأول و 200,000 في الثاني في أول وضع.</div>
-</div>
-</section>
-
-<!-- ARTICLES -->
-<section id="articles" class="hidden">
-<div class="card"><h2>المقالات - اللي بتجيب زيارات من جوجل</h2><p class="sub">كل مقال مربوط بالحاسبة بتاعته. اقرأ وبعدين جرب الحاسبة.</p></div>
-
-<article><h3>1. إزاي تحسب قسط العربية في مصر قبل ما تمضي؟</h3><p>أغلب الناس بتمضي على قسط العربية من غير ما تحسبه صح. ادخل مبلغ العربية، اطرح المقدم، شوف الفائدة متناقصة ولا ثابتة، واحسب القسط. لو القسط أكتر من 35% من مرتبك، القرض ده تقيل عليك. جرب حاسبة القرض فوق وشوف جدول الأقساط كامل قبل ما تروح البنك.</p><button class="btn" onclick="showSec('loan',document.querySelectorAll('nav button')[0])">جرب حاسبة القرض →</button></article>
-
-<article><h3>2. إزاي تحسب صافي مرتبك في مصر بالظبط؟</h3><p>المرتب الإجمالي مش هو اللي بتقبضه. بيتخصم منه التأمينات حوالي 11%، وبعدين الضريبة على حسب شريحتك. لو مرتبك 12,000، الصافي ممكن يبقى حوالي 10,500. استخدم الحاسبة واعرف رقمك بالظبط قبل ما تتفاوض على شغل جديد.</p><button class="btn" onclick="showSec('salary',document.querySelectorAll('nav button')[1])">جرب حاسبة المرتب →</button></article>
-
-<article><h3>3. الفرق بين الفائدة الثابتة والمتناقصة</h3><p>الفائدة الثابتة بتتحسب على أصل القرض كله طول المدة، فبتدفع كتير. المتناقصة بتتحسب على المتبقي بس، فكل ما تسدد، الفائدة بتقل. قرض 300 ألف على 5 سنين بفائدة 18% ثابتة ممكن تدفع عليه فائدة 270 ألف، لكن متناقصة هتدفع حوالي 150 ألف بس. فرق ضخم.</p><button class="btn" onclick="showSec('loan',document.querySelectorAll('nav button')[0])">جرب وقارن بنفسك →</button></article>
-
-<article><h3>4. شهادات البنك ولا الدهب؟ إزاي تحسب مكسبك صح؟</h3><p>متقارنش العائد بس، قارن بعد التضخم. لو الشهادة 21% والتضخم 20%، مكسبك الحقيقي 1% بس. الدهب بيحمي من التضخم لكن سعره بيطلع وينزل. الحل عند ناس كتير: جزء شهادات وجزء دهب. استخدم حاسبة الاستثمار وشوف لو حطيت 2000 كل شهر، هتوصل لكام بعد 5 سنين.</p><button class="btn" onclick="showSec('invest',document.querySelectorAll('nav button')[2])">جرب حاسبة الاستثمار →</button></article>
-
-<article><h3>5. إزاي تحسب زكاة مالك في 5 دقائق؟</h3><p>لو معاك فلوس وعدى عليها سنة هجرية، وبلغت النصاب، زكاتها 2.5%. يعني كل 100 ألف عليها 2500 جنيه. الدهب والشهادات والفلوس في البنك كلها عليها زكاة. استخدم حاسبة النسبة: اكتب 2.5% من مبلغك.</p><button class="btn" onclick="showSec('percent',document.querySelectorAll('nav button')[4])">احسب الزكاة →</button></article>
-
-<article><h3>6. إزاي تحسب سعراتك عشان تخس من غير حرمان؟</h3><p>السر مش إنك تمنع الأكل، السر إنك تعرف سعرات التثبيت بتاعتك وتقلل 500 بس. لو سعراتك 2400، كل 1900 وهتخس حوالي نص كيلو في الأسبوع من غير ما تحس إنك محروم. احسب سعراتك من حاسبة السعرات.</p><button class="btn" onclick="showSec('health',document.querySelectorAll('nav button')[3])">احسب سعراتك →</button></article>
-
-<article><h3>7. مؤشر كتلة الجسم BMI: يعني إيه رقمك؟</h3><p>لو BMI أقل من 18.5 يبقى نحافة، من 18.5 لـ 24.9 وزن مثالي، من 25 لـ 29.9 زيادة وزن، فوق 30 سمنة. بس خلي بالك، الرياضيين اللي عندهم عضلات ممكن يطلع رقمهم عالي وهم مش تخان. الرقم ده مؤشر، مش حكم نهائي.</p><button class="btn" onclick="showSec('health',document.querySelectorAll('nav button')[3])">اعرف الـ BMI بتاعك →</button></article>
-
-<article><h3>8. إزاي تحسب الخصم والنسبة المئوية وانت بتشتري؟</h3><p>محل كاتب خصم 30% على حاجة بـ 5000، يعني هتدفع 3500، وهتوفر 1500. ناس كتير بتتلخبط في الحسبة دي، وبتدفع أكتر. قبل ما تشتري، احسبها في حاسبة النسبة المئوية.</p><button class="btn" onclick="showSec('percent',document.querySelectorAll('nav button')[4])">احسب الخصم →</button></article>
-
-<article><h3>9. إزاي تحسب قسط الشقة والتمويل العقاري؟</h3><p>التمويل العقاري بيكون على مدة طويلة 10 - 20 سنة، فحتى فرق 1% في الفائدة بيعمل فرق عشرات الآلاف. قبل ما تمضي، جرب تغير المدة والفائدة في الحاسبة وشوف القسط هيتغير إزاي. واعرف إن المقدم الكبير بيقلل القسط والفائدة كلها.</p><button class="btn" onclick="showSec('loan',document.querySelectorAll('nav button')[0])">احسب قسط الشقة →</button></article>
-
-<article><h3>10. 5 أخطاء بتخليك تدفع فايدة أكتر على القرض</h3><p>1) متسألش عن نوع الفائدة. 2) متدفعش مقدم صغير. 3) تختار أطول مدة عشان القسط يقل، فتدفع فائدة أكتر. 4) متقراش جدول الأقساط. 5) تاخد قرضين في نفس الوقت. تجنب الخمسة دول وهتوفر كتير.</p><button class="btn" onclick="showSec('loan',document.querySelectorAll('nav button')[0])">احسب صح من الأول →</button></article>
-
-</section>
-
-<div class="card">
-<h2>سياسة الخصوصية</h2>
-<p style="line-height:1.9">كل الحسابات بتتم على جهازك فقط، ولا يتم إرسال أي بيانات لأي سيرفر. نحن لا نجمع أسماء أو أرقام أو بيانات بنكية. يتم استخدام Google Analytics لمعرفة عدد الزيارات بشكل عام فقط لتحسين الموقع.</p>
-</div>
-
-</div>
-
+<nav id="nav"></nav>
+<main>
+  <div class="card" id="panel"></div>
+  <div class="ad" id="ad">مساحة إعلان (ضع كود AdSense هنا)</div>
+  <article id="art"></article>
+</main>
 <footer>
-<b>احسبها صح</b><br>
-موقع حاسبات مجاني - حاسبة القرض والمرتب والاستثمار والسعرات<br>
-© 2026 - جميع الحقوق محفوظة
+  <a href="#about">من نحن</a><a href="#privacy">سياسة الخصوصية</a><a href="#contact">اتصل بنا</a>
+  <div style="margin-top:8px">احسبها صح - جميع الحقوق محفوظة © 2026</div>
 </footer>
 
 <script>
-function showSec(id,btn){
-document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn) btn.classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
-}
-function fmt(n){return Math.round(n).toLocaleString('en-US')}
-function calcLoan(){
-let P=parseFloat(document.getElementById('loanAmount').value||0)-parseFloat(document.getElementById('loanDown').value||0);
-let rate=parseFloat(document.getElementById('loanRate').value||0)/100;
-let years=parseFloat(document.getElementById('loanYears').value||0);
-let type=document.getElementById('loanType').value;
-let n=years*12;
-let monthly=0,totalInterest=0;
-if(type==='reducing'){
-let r=rate/12;
-monthly = r>0 ? P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1) : P/n;
-totalInterest=monthly*n-P;
-}else{
-totalInterest=P*rate*years;
-monthly=(P+totalInterest)/n;
-}
-document.getElementById('loanRes').innerHTML='<div>القسط الشهري</div><div class="big">'+fmt(monthly)+' جنيه</div><div class="row"><span>مبلغ القرض بعد المقدم</span><b>'+fmt(P)+'</b></div><div class="row"><span>إجمالي الفائدة</span><b>'+fmt(totalInterest)+'</b></div><div class="row"><span>إجمالي اللي هتدفعه</span><b>'+fmt(P+totalInterest)+'</b></div>';
-let bal=P, rows='<tr><th>الشهر</th><th>القسط</th><th>الفائدة</th><th>المتبقي</th></tr>';
-for(let i=1;i<=Math.min(n,60);i++){
-let interest = type==='reducing' ? bal*(rate/12) : P*rate/12;
-let principal = monthly-interest;
-bal=Math.max(0,bal-principal);
-rows+='<tr><td>'+i+'</td><td>'+fmt(monthly)+'</td><td>'+fmt(interest)+'</td><td>'+fmt(bal)+'</td></tr>';
-if(bal<=0) break;
-}
-document.getElementById('loanTable').innerHTML=rows;
-}
-function calcSalary(){
-let gross=parseFloat(document.getElementById('salGross').value||0);
-let insPct=parseFloat(document.getElementById('salIns').value||0);
-let insMonthly=gross*insPct/100;
-let annualGross=gross*12;
-let annualIns=insMonthly*12;
-let taxable=Math.max(0, annualGross-annualIns-9000);
-let tax=0, remaining=taxable;
-let brackets=[[40000,0],[15000,0.10],[15000,0.15],[130000,0.20],[200000,0.225],[800000,0.25],[99999999,0.275]];
-for(let [limit,rate] of brackets){
-let take=Math.min(remaining,limit);
-tax+=take*rate;
-remaining-=take;
-if(remaining<=0) break;
-}
-let taxMonthly=tax/12;
-let net=gross-insMonthly-taxMonthly;
-document.getElementById('salaryRes').innerHTML='<div>صافي مرتبك</div><div class="big">'+fmt(net)+' جنيه</div><div class="row"><span>الإجمالي</span><b>'+fmt(gross)+'</b></div><div class="row"><span>التأمينات</span><b>- '+fmt(insMonthly)+'</b></div><div class="row"><span>الضريبة (تقريبي)</span><b>- '+fmt(taxMonthly)+'</b></div><div class="row"><span>الصافي</span><b>'+fmt(net)+'</b></div>';
-}
-function calcInvest(){
-let P=parseFloat(document.getElementById('invFirst').value||0);
-let PMT=parseFloat(document.getElementById('invMonthly').value||0);
-let rate=parseFloat(document.getElementById('invRate').value||0)/100/12;
-let n=parseFloat(document.getElementById('invYears').value||0)*12;
-let fv=P*Math.pow(1+rate,n)+ (rate>0? PMT*(Math.pow(1+rate,n)-1)/rate : PMT*n);
-let invested=P+PMT*n;
-let profit=fv-invested;
-document.getElementById('investRes').innerHTML='<div>المبلغ النهائي بعد '+document.getElementById('invYears').value+' سنين</div><div class="big">'+fmt(fv)+' جنيه</div><div class="row"><span>إجمالي اللي دفعته</span><b>'+fmt(invested)+'</b></div><div class="row"><span>إجمالي الأرباح</span><b>'+fmt(profit)+'</b></div>';
-}
-function calcHealth(){
-let h=parseFloat(document.getElementById('hHeight').value||0)/100;
-let w=parseFloat(document.getElementById('hWeight').value||0);
-let age=parseFloat(document.getElementById('hAge').value||0);
-let gender=document.getElementById('hGender').value;
-let act=parseFloat(document.getElementById('hAct').value||0);
-let bmi=w/(h*h);
-let bmr = gender==='male' ? 10*w+6.25*h*100-5*age+5 : 10*w+6.25*h*100-5*age-161;
-let tdee=bmr*act;
-let cls = bmi<18.5?'نحافة': bmi<25?'وزن مثالي': bmi<30?'زيادة وزن':'سمنة';
-document.getElementById('healthRes').innerHTML='<div>BMI بتاعك: '+bmi.toFixed(1)+' - '+cls+'</div><div class="big">'+fmt(tdee)+' سعرة / يوم</div><div class="row"><span>الحرق الأساسي BMR</span><b>'+fmt(bmr)+'</b></div><div class="row"><span>للتخسيس</span><b>'+fmt(tdee-500)+'</b></div><div class="row"><span>للتثبيت</span><b>'+fmt(tdee)+'</b></div><div class="row"><span>للزيادة</span><b>'+fmt(tdee+300)+'</b></div>';
-}
-function calcPercent(){
-let mode=document.getElementById('pMode').value;
-let a=parseFloat(document.getElementById('p1').value||0);
-let b=parseFloat(document.getElementById('p2').value||0);
-let out='';
-if(mode==='1') out='<div class="big">'+fmt(a*b/100)+'</div><div>'+a+'% من '+fmt(b)+' = '+fmt(a*b/100)+'</div>';
-if(mode==='2') out='<div class="big">'+(b? (a/b*100).toFixed(1):0)+'%</div><div>'+fmt(a)+' من '+fmt(b)+' = '+ (b? (a/b*100).toFixed(1):0) +'%</div>';
-if(mode==='3') out='<div class="big">'+fmt(b - b*a/100)+' جنيه</div><div>بعد خصم '+a+'% من '+fmt(b)+' هتدفع '+fmt(b - b*a/100)+' وهتوفر '+fmt(b*a/100)+'</div>';
-document.getElementById('percentRes').innerHTML=out;
-}
-calcLoan(); calcSalary(); calcInvest(); calcHealth(); calcPercent();
+/* ===== إعدادات يمكن تعديلها (راجعها سنويًا من مصدر رسمي) ===== */
+const CONFIG={
+  CONTACT_EMAIL:'magdymo863@gmail.com',
+  INS_RATE:0.11,          // نسبة تأمينات الموظف
+  INS_MIN:2300,           // الحد الأدنى للأجر التأميني الشهري
+  INS_MAX:16700,          // الحد الأقصى للأجر التأميني الشهري
+  PERSONAL_EXEMPT:20000,  // الإعفاء الشخصي السنوي
+  BRACKETS:[[40000,0],[55000,.10],[70000,.15],[200000,.20],[400000,.225],[1200000,.25],[Infinity,.275]],
+  TAX_UPDATED:'راجع الأرقام قبل الاعتماد عليها'
+};
+
+const $=s=>document.querySelector(s);
+const f=(n,d=2)=>isFinite(n)?Number(n).toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+const v=id=>parseFloat(document.getElementById(id).value)||0;
+const fld=(id,l,val,x='')=>`<label for="${id}">${l}</label><input id="${id}" type="number" inputmode="decimal" min="0" placeholder="${val}" value="${val}" ${x}>`;
+const sel=(id,l,o)=>`<label for="${id}">${l}</label><select id="${id}">${o.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}</select>`;
+const box=(rows,main)=>`<div class="res">${main?`<div class="big">${main}</div>`:''}${rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`;
+const warn=m=>`<div class="note">${m}</div>`;
+
+function annualTax(x){let t=0,prev=0;for(const[l,r]of CONFIG.BRACKETS){if(x>prev)t+=(Math.min(x,l)-prev)*r;prev=l}return t}
+
+const tools={
+/* ---------- القرض ---------- */
+loan:{n:'حاسبة القرض',i:'💰',
+ h:fld('l_a','مبلغ القرض (جنيه)','100000')+fld('l_r','الفائدة السنوية %','15','step="0.01"')+fld('l_n','عدد الشهور','24')+
+   sel('l_t','نوع الفائدة',[['d','متناقصة (على المبلغ المتبقي)'],['f','ثابتة (على أصل المبلغ)']]),
+ c(){const P=v('l_a'),R=v('l_r'),n=Math.round(v('l_n'));if(P<=0||n<=0)return warn('أدخل مبلغ القرض وعدد الشهور.');
+  const r=R/1200;let pay,tot,rows='',b=P;
+  if($('#l_t').value==='d'){pay=r?P*r/(1-Math.pow(1+r,-n)):P/n;tot=pay*n;
+   for(let k=1;k<=n&&k<=360;k++){const it=b*r,pr=pay-it;b-=pr;rows+=`<tr><td>${k}</td><td>${f(pr,0)}</td><td>${f(it,0)}</td><td>${f(Math.max(b,0),0)}</td></tr>`}}
+  else{const it=P*R/100*n/12;tot=P+it;pay=tot/n;
+   for(let k=1;k<=n&&k<=360;k++){b-=P/n;rows+=`<tr><td>${k}</td><td>${f(P/n,0)}</td><td>${f(it/n,0)}</td><td>${f(Math.max(b,0),0)}</td></tr>`}}
+  return box([['إجمالي المبلغ المسدد',f(tot,0)+' جنيه'],['إجمالي الفوائد',f(tot-P,0)+' جنيه'],['نسبة الفوائد من القرض',f((tot-P)/P*100,1)+'%']],'القسط الشهري: '+f(pay,0)+' جنيه')+
+  `<details><summary>📋 جدول السداد</summary><div class="tw"><table><tr><th>الشهر</th><th>أصل</th><th>فائدة</th><th>المتبقي</th></tr>${rows}</table></div></details>`},
+ a:`<h3>كيف يُحسب القسط الشهري؟</h3><p>الفائدة المتناقصة تُحسب على الرصيد المتبقي من القرض كل شهر، لذلك تقل الفائدة تدريجيًا ويزيد الجزء المسدد من أصل القرض. أما الفائدة الثابتة فتُحسب على أصل المبلغ طوال المدة، وتكون عادةً أعلى تكلفة فعلية على المقترض.</p><p>معادلة القسط المتناقص: القسط = أصل القرض × r ÷ (1 − (1+r)<sup>−n</sup>) حيث r الفائدة الشهرية (السنوية ÷ 12) وn عدد الشهور.</p><h4>مثال</h4><p>قرض 100,000 جنيه بفائدة 15% سنويًا لمدة 24 شهرًا (متناقصة) قسطه نحو 4,849 جنيهًا شهريًا، وإجمالي الفوائد نحو 16,400 جنيه.</p><h4>نصائح قبل الاقتراض</h4><ul><li>قارن بين أكثر من بنك واسأل عن المصاريف الإدارية والتأمين.</li><li>لا يزيد القسط الشهري عن ثلث دخلك تقريبًا.</li><li>اسأل عن غرامات السداد المبكر.</li></ul><p class="note">النتائج تقديرية، والعقد مع جهة التمويل هو المرجع النهائي.</p>`},
+
+/* ---------- المرتب ---------- */
+salary:{n:'حاسبة المرتب',i:'💵',
+ h:fld('s_g','المرتب الشهري الإجمالي (جنيه)','10000')+fld('s_d','عدد أيام الغياب','0')+fld('s_e','إضافي / حوافز (جنيه)','0')+fld('s_x','خصومات أخرى (جنيه)','0'),
+ c(){const g=v('s_g'),d=v('s_d'),e=v('s_e'),x=v('s_x');if(g<=0)return warn('أدخل المرتب الشهري.');
+  const ab=g/30*d,ins=Math.min(Math.max(g,CONFIG.INS_MIN),CONFIG.INS_MAX)*CONFIG.INS_RATE;
+  const taxable=Math.max(g-ab+e-ins,0)*12-CONFIG.PERSONAL_EXEMPT,tax=taxable>0?annualTax(taxable)/12:0;
+  const net=g-ab+e-x-ins-tax;
+  return box([['خصم الغياب','- '+f(ab,0)],['الإضافي والحوافز','+ '+f(e,0)],['التأمينات الاجتماعية','- '+f(ins,0)],['ضريبة كسب العمل (شهريًا)','- '+f(tax,0)],['خصومات أخرى','- '+f(x,0)],['صافي سنوي تقريبي',f(net*12,0)]],'صافي المرتب: '+f(net,0)+' جنيه')+warn('حساب تقريبي مبسّط (يفترض أن المرتب كله أجر تأميني). '+CONFIG.TAX_UPDATED+'.')},
+ a:`<h3>كيف يُحسب صافي المرتب في مصر؟</h3><p>صافي المرتب = المرتب الإجمالي − التأمينات الاجتماعية − ضريبة كسب العمل − أي خصومات أخرى + الإضافي والحوافز.</p><p>يتحمل الموظف نسبة من الأجر التأميني (الأساسي والمتغير) بين حد أدنى وحد أقصى تحدده الدولة وتتغير سنويًا. أما الضريبة فتُحسب على الدخل السنوي بعد خصم الإعفاء الشخصي والتأمينات، وفق شرائح تصاعدية تبدأ من 0%.</p><h4>لماذا يختلف صافيك عن الحاسبة؟</h4><ul><li>اختلاف تقسيم المرتب بين أساسي ومتغير.</li><li>وجود بدلات أو مزايا معفاة.</li><li>تغيّر حدود التأمينات والشرائح كل عام.</li></ul><p class="note">راجع قسم الحسابات في شركتك للتأكد من الرقم الدقيق.</p>`},
+
+/* ---------- الاستثمار ---------- */
+invest:{n:'حاسبة الاستثمار',i:'📈',
+ h:fld('i_p','المبلغ الأولي (جنيه)','50000')+fld('i_m','إضافة شهرية (جنيه)','0')+fld('i_r','العائد السنوي %','12','step="0.01"')+fld('i_y','عدد السنوات','3'),
+ c(){const P=v('i_p'),m=v('i_m'),r=v('i_r')/1200,Y=Math.round(v('i_y'));if(Y<=0||(P<=0&&m<=0))return warn('أدخل المبلغ وعدد السنوات.');
+  let b=P;const ys=[];for(let k=1;k<=Y*12;k++){b=b*(1+r)+m;if(k%12===0)ys.push(b)}
+  const dep=P+m*Y*12,mx=Math.max(...ys),show=ys.length>25?ys.filter((_,i)=>i%Math.ceil(ys.length/25)===0||i===ys.length-1):ys;
+  return box([['إجمالي ما أودعته',f(dep,0)+' جنيه'],['إجمالي الأرباح',f(b-dep,0)+' جنيه'],['نسبة الربح',f((b-dep)/dep*100,1)+'%']],'القيمة النهائية: '+f(b,0)+' جنيه')+
+  `<div class="chart">${show.map(y=>`<div style="height:${Math.max(y/mx*100,4)}%"></div>`).join('')}</div><div class="note">نمو المبلغ مع الوقت (عائد مركب شهريًا)</div>`},
+ a:`<h3>قوة العائد المركب</h3><p>العائد المركب يعني أن الأرباح نفسها تُضاف إلى رأس المال وتُنتج أرباحًا جديدة. كلما طالت المدة زاد أثر التراكم، ولهذا يُنصح بالبدء مبكرًا حتى بمبالغ صغيرة.</p><p>المعادلة: القيمة النهائية = المبلغ × (1+r)<sup>n</sup> + الإضافات الشهرية المتراكمة، حيث r العائد الشهري وn عدد الشهور.</p><h4>تنبيهات</h4><ul><li>العائد المتوقع ليس مضمونًا في الاستثمارات المتغيرة.</li><li>ضع في الاعتبار التضخم عند مقارنة النتيجة بقيمة الجنيه اليوم.</li><li>لا تستثمر مالًا تحتاجه في الأجل القصير.</li></ul><p class="note">هذه الحاسبة للتوضيح فقط وليست نصيحة استثمارية.</p>`},
+
+/* ---------- السعرات و BMI ---------- */
+health:{n:'السعرات و BMI',i:'🔥',
+ h:fld('h_w','الوزن بالكيلو','70')+fld('h_h','الطول بالسم','170')+fld('h_a','العمر','30')+sel('h_g','النوع',[['m','رجل'],['f','امرأة']])+
+   sel('h_act','مستوى النشاط',[['1.2','خامل (جلوس معظم اليوم)'],['1.375','خفيف (تمرين 1-3 أيام)'],['1.55','متوسط (3-5 أيام)'],['1.725','نشيط (6-7 أيام)']]),
+ c(){const w=v('h_w'),h=v('h_h'),a=v('h_a');if(w<=0||h<=0||a<=0)return warn('أدخل الوزن والطول والعمر.');
+  const bmi=w/Math.pow(h/100,2),cl=bmi<18.5?['نحافة','#3b82f6']:bmi<25?['وزن طبيعي','#16a34a']:bmi<30?['زيادة وزن','#f59e0b']:['سمنة','#dc2626'];
+  const bmr=10*w+6.25*h-5*a+($('#h_g').value==='m'?5:-161),t=bmr*parseFloat($('#h_act').value);
+  const lo=18.5*Math.pow(h/100,2),hi=24.9*Math.pow(h/100,2);
+  return box([['مؤشر كتلة الجسم BMI',f(bmi,1)+' <span class="tag" style="background:'+cl[1]+'">'+cl[0]+'</span>'],['الوزن الصحي المناسب لطولك',f(lo,0)+' - '+f(hi,0)+' كجم'],['معدل الحرق الأساسي',f(bmr,0)+' سعرة'],['لتخسيس تدريجي',f(Math.max(t-500,1200),0)+' سعرة'],['لزيادة الوزن',f(t+500,0)+' سعرة']],'سعراتك للثبات: '+f(t,0)+' سعرة/يوم')+warn('تقدير عام (معادلة Mifflin-St Jeor) للاسترشاد فقط، واستشر طبيبًا أو أخصائي تغذية قبل أي نظام غذائي.')},
+ a:`<h3>ما هو مؤشر كتلة الجسم BMI؟</h3><p>BMI = الوزن (كجم) ÷ مربع الطول (متر). أقل من 18.5 نحافة، من 18.5 إلى 24.9 وزن طبيعي، من 25 إلى 29.9 زيادة وزن، و30 فأكثر سمنة. المؤشر لا يفرّق بين العضلات والدهون، فقد يظهر الرياضي بنتيجة مرتفعة.</p><h4>السعرات الحرارية</h4><p>نحسب معدل الحرق الأساسي BMR (ما يحرقه جسمك في الراحة) ثم نضربه في معامل النشاط لنحصل على احتياجك اليومي للثبات. العجز نحو 500 سعرة يوميًا يعني نزول تدريجي حوالي نصف كيلو أسبوعيًا.</p><p class="note">لا تقل السعرات عن الحد الأدنى الآمن دون إشراف طبي.</p>`},
+
+/* ---------- النسبة ---------- */
+percent:{n:'حاسبة النسبة',i:'٪',
+ h:sel('p_m','نوع الحساب',[['1','كم تساوي نسبة % من رقم؟'],['2','الرقم الأول كم % من الثاني؟'],['3','نسبة الزيادة أو النقصان بين رقمين']])+
+   '<label id="p_la" for="p_a"></label><input id="p_a" type="number" inputmode="decimal" value="20"><label id="p_lb" for="p_b"></label><input id="p_b" type="number" inputmode="decimal" value="200">',
+ init(){const m=$('#p_m').value,L={1:['النسبة %','الرقم'],2:['الرقم الأول','الرقم الثاني'],3:['من (القيمة القديمة)','إلى (القيمة الجديدة)']}[m];$('#p_la').textContent=L[0];$('#p_lb').textContent=L[1]},
+ c(){this.init();const m=$('#p_m').value,a=v('p_a'),b=v('p_b');
+  if(m==='1')return box([['الناتج',f(a/100*b)],['الرقم بعد الزيادة',f(b*(1+a/100))],['الرقم بعد الخصم',f(b*(1-a/100))]],f(a)+'% من '+f(b)+' = '+f(a/100*b));
+  if(!b)return warn('الرقم الثاني لا يكون صفرًا.');
+  if(m==='2')return box([],f(a)+' تساوي '+f(a/b*100)+'% من '+f(b));
+  if(!a)return warn('القيمة القديمة لا تكون صفرًا.');const ch=(b-a)/a*100;
+  return box([['الفرق',f(b-a)]],(ch>=0?'زيادة بنسبة ':'نقصان بنسبة ')+f(Math.abs(ch))+'%')},
+ a:`<h3>طرق حساب النسبة المئوية</h3><p>النسبة المئوية هي جزء من مئة. لحساب نسبة من رقم: اضرب الرقم في النسبة واقسم على 100. لمعرفة رقم كم % من آخر: اقسم الأول على الثاني واضرب في 100.</p><h4>أمثلة</h4><ul><li>20% من 200 = 200 × 20 ÷ 100 = 40.</li><li>خصم 15% على سلعة بـ 500 جنيه: 500 × 0.85 = 425 جنيهًا.</li><li>ارتفاع السعر من 80 إلى 100 جنيه = زيادة 25%.</li></ul><p class="note">لاحظ أن الزيادة بنسبة ثم النقصان بنفس النسبة لا يعيدك للرقم الأصلي.</p>`},
+
+/* ---------- آلة حاسبة ---------- */
+calc:{n:'آلة حاسبة',i:'🧮',
+ h:'<div class="cd" id="cd">0</div><div class="pad">'+['C','⌫','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','±','0','.','='].map(k=>`<button class="${'÷×-+'.includes(k)?'o':k==='='?'e':''}" onclick="key('${k}')">${k}</button>`).join('')+'</div>',
+ c(){return''},
+ a:`<h3>آلة حاسبة سهلة</h3><p>آلة حاسبة بسيطة للعمليات الأربع والنسبة المئوية وتغيير الإشارة، تعمل على الموبايل بدون إنترنت بعد تثبيت الموقع كتطبيق.</p>`},
+
+/* ---------- الدورة الشهرية ---------- */
+cycle:{n:'الدورة الشهرية',i:'🌸',
+ h:fld('c_d','أول يوم في آخر دورة','', 'type="date"').replace('type="number" inputmode="decimal" min="0"','')+fld('c_l','طول الدورة (يوم)','28')+fld('c_p','مدة الدورة نفسها (يوم)','5'),
+ c(){const s=$('#c_d').value,L=Math.round(v('c_l')),P=Math.round(v('c_p'));if(!s)return warn('اختاري تاريخ أول يوم في آخر دورة.');
+  if(L<20||L>45)return warn('طول الدورة المعتاد بين 21 و35 يومًا (الحد المقبول 20-45).');
+  const D=(d,k)=>{const x=new Date(d.getTime());x.setDate(x.getDate()+k);return x},fm=d=>d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  const st=new Date(s+'T12:00:00'),next=D(st,L),ov=D(next,-14);let list='';
+  for(let k=1;k<=3;k++){const n=D(st,L*k);list+=`<div class="row"><span>الدورة ${k}</span><b>${fm(n)}</b></div>`}
+  return `<div class="res"><div class="big">الدورة القادمة: ${fm(next)}</div>
+  <div class="row"><span>🥚 يوم الإباضة المتوقع</span><b>${fm(ov)}</b></div>
+  <div class="row"><span>💗 فترة الخصوبة</span><b>${fm(D(ov,-5))} ← ${fm(D(ov,1))}</b></div>
+  <div class="row"><span>نهاية الدورة القادمة تقريبًا</span><b>${fm(D(next,P-1))}</b></div>${list}</div>`+
+  warn('التواريخ تقديرية وتفترض انتظام الدورة، وليست وسيلة لمنع الحمل. إن كانت دورتك غير منتظمة أو تأخرت كثيرًا فاستشيري الطبيبة.')},
+ a:`<h3>كيف تُحسب الدورة والإباضة؟</h3><p>تُحسب الدورة من أول يوم نزول دم إلى اليوم السابق لأول يوم في الدورة التالية، وطولها المعتاد بين 21 و35 يومًا. تحدث الإباضة غالبًا قبل موعد الدورة القادمة بنحو 14 يومًا، وتمتد فترة الخصوبة من خمسة أيام قبلها إلى يوم بعدها، لأن الحيوان المنوي قد يعيش عدة أيام داخل الجسم.</p><h4>نصائح</h4><ul><li>دوّني بداية كل دورة لعدة أشهر لتعرفي متوسطك الحقيقي.</li><li>التوتر والسفر والرضاعة وتغيّر الوزن قد تُغيّر موعد الدورة.</li><li>راجعي الطبيبة إذا غابت الدورة ثلاثة أشهر أو كانت شديدة الألم أو الغزارة.</li></ul><p class="note">المعلومات للتثقيف فقط ولا تغني عن الاستشارة الطبية.</p>`}
+};
+
+const pages={
+about:{n:'من نحن',a:`<h3>من نحن</h3><p>"احسبها صح" موقع عربي مجاني يقدم حاسبات سريعة وسهلة للحياة اليومية: القروض، المرتبات، الاستثمار، الصحة، النسب المئوية والدورة الشهرية. هدفنا أن تصل لنتيجة واضحة في ثوانٍ، دون تسجيل ودون تعقيد، وبواجهة تناسب الموبايل.</p><p>نراجع المعادلات ونحدّث الأرقام المتغيرة كحدود التأمينات وشرائح الضريبة، لكن النتائج تقديرية وللاسترشاد فقط، ولا تغني عن استشارة مختص مالي أو طبي أو محاسبي.</p><p>نرحب باقتراحاتكم لحاسبات جديدة عبر صفحة <a href="#contact">اتصل بنا</a>.</p>`},
+privacy:{n:'سياسة الخصوصية',a:`<h3>سياسة الخصوصية</h3><p>نحترم خصوصيتك. جميع الحسابات تتم داخل متصفحك على جهازك، ولا نرسل الأرقام التي تدخلها إلى أي خادم ولا نخزنها.</p><h4>ملفات الارتباط والإعلانات</h4><p>قد نعرض إعلانات من Google AdSense. تستخدم Google وشركاؤها ملفات تعريف الارتباط (Cookies) لعرض إعلانات بناءً على زياراتك لهذا الموقع ومواقع أخرى، ويمكنك إدارة الإعلانات المخصصة من إعدادات الإعلانات في حسابك على Google.</p><h4>روابط خارجية</h4><p>قد يحتوي الموقع على روابط لمواقع أخرى لسنا مسؤولين عن سياساتها.</p><h4>التعديلات</h4><p>قد نحدّث هذه السياسة من وقت لآخر، واستمرار استخدامك للموقع يعني موافقتك على التحديثات.</p>`},
+contact:{n:'اتصل بنا',a:`<h3>اتصل بنا</h3><p>لأي اقتراح أو ملاحظة أو الإبلاغ عن خطأ في حساب، راسلنا على:</p><p><a href="mailto:${CONFIG.CONTACT_EMAIL}"><b>${CONFIG.CONTACT_EMAIL}</b></a></p><p>نرد عادةً خلال أيام قليلة.</p>`}
+};
+
+/* ---------- الآلة الحاسبة ---------- */
+let cd='0',acc=null,op=null,fresh=true;
+const rd=x=>String(+x.toPrecision(12));
+function key(k){const s=()=>$('#cd').textContent=cd;
+ if(/\d/.test(k)||k==='.'){if(fresh){cd=k==='.'?'0.':k;fresh=false}else{if(k==='.'&&cd.includes('.'))return;cd=cd==='0'&&k!=='.'?k:cd+k}}
+ else if(k==='C'){cd='0';acc=null;op=null;fresh=true}
+ else if(k==='⌫'){cd=cd.length>1?cd.slice(0,-1):'0'}
+ else if(k==='±'){cd=cd.startsWith('-')?cd.slice(1):cd==='0'?cd:'-'+cd}
+ else if(k==='%'){cd=rd(parseFloat(cd)/100)}
+ else{const x=parseFloat(cd);if(op&&!fresh){acc=run(acc,x,op);cd=rd(acc)}else acc=x;
+  if(k==='='){op=null}else op=k;fresh=true}
+ s()}
+function run(a,b,o){return o==='+'?a+b:o==='-'?a-b:o==='×'?a*b:b===0?NaN:a/b}
+
+/* ---------- الواجهة ---------- */
+let cur='loan';
+const nav=$('#nav');
+nav.innerHTML=Object.entries(tools).map(([k,t])=>`<a href="#${k}" data-k="${k}">${t.i} ${t.n}</a>`).join('');
+function go(){
+ let h=location.hash.slice(1)||'loan',t=tools[h],p=pages[h];if(!t&&!p){h='loan';t=tools[h]}
+ cur=h;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===h));
+ if(t){$('#panel').innerHTML=`<h2>${t.i} ${t.n}</h2>${t.h}<div id="res"></div>`;$('#art').innerHTML=t.a;document.title=t.n+' | احسبها صح';if(h==='calc'){cd='0';acc=null;op=null;fresh=true}else upd()}
+ else{$('#panel').innerHTML=`<h2>${p.n}</h2>`;$('#art').innerHTML=p.a;document.title=p.n+' | احسبها صح'}
+ $('#ad').style.display=t?'flex':'none';scrollTo(0,0);
+ const a=document.querySelector('nav a.on');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}
+function upd(){const t=tools[cur];if(t&&$('#res'))$('#res').innerHTML=t.c()}
+document.addEventListener('input',upd);document.addEventListener('change',upd);
+addEventListener('hashchange',go);go();
+
+/* ---------- تثبيت التطبيق (PWA) ---------- */
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').style.display='inline-block'});
+$('#inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#inst').style.display='none'};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
