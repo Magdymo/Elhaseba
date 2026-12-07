@@ -1,4 +1,4 @@
-const CACHE = 'elhaseb-v2';
+const CACHE = 'elhaseb-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon.png'];
 
 self.addEventListener('install', e => {
@@ -15,7 +15,8 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {
