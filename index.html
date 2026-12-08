@@ -11,6 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>احسبها صح | حاسبات مجانية بالعربي: قرض، مرتب، استثمار، دورة شهرية</title>
 <meta name="description" content="حاسبات مجانية بالعربي بنتائج فورية: حاسبة القرض، صافي المرتب في مصر، الاستثمار، السعرات وBMI، النسبة المئوية، الآلة الحاسبة، وحاسبة الدورة الشهرية والإباضة.">
 <meta name="theme-color" content="#0a1a3c">
@@ -18,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#0a1a3c;--card:#fff;--gold:#f5c518;--navy2:#13285a;--txt:#1a1a2e;--mut:#667}
+:root{color-scheme:light;--bg:#0a1a3c;--card:#fff;--gold:#f5c518;--navy2:#13285a;--txt:#1a1a2e;--mut:#667}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#fff;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.7}
 header{text-align:center;padding:14px 12px 4px}
@@ -94,8 +95,14 @@ const CONFIG={
 
 const $=s=>document.querySelector(s);
 const f=(n,d=2)=>isFinite(n)?Number(n).toLocaleString('en-US',{maximumFractionDigits:d}):'—';
-const v=id=>parseFloat(document.getElementById(id).value)||0;
-const fld=(id,l,val,x='')=>`<label for="${id}">${l}</label><input id="${id}" type="number" inputmode="decimal" min="0" placeholder="${val}" value="${val}" ${x}>`;
+
+/* قراءة الأرقام: تدعم الأرقام العربية (٠-٩) والفاصلة العشرية العربية وفواصل الآلاف */
+const AR_DIGITS='٠١٢٣٤٥٦٧٨٩';
+const num=s=>parseFloat(String(s).replace(/[٠-٩]/g,d=>AR_DIGITS.indexOf(d)).replace(/٫/g,'.').replace(/[٬،,\s]/g,''));
+const v=id=>num(document.getElementById(id).value)||0;
+
+/* خانات الأرقام نصية (text) عشان كيبورد الموبايل العربي ما يبوّظش القيمة */
+const fld=(id,l,val,x='')=>`<label for="${id}">${l}</label><input id="${id}" type="text" inputmode="decimal" autocomplete="off" placeholder="${val}" value="${val}" ${x}>`;
 const sel=(id,l,o)=>`<label for="${id}">${l}</label><select id="${id}">${o.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}</select>`;
 const box=(rows,main)=>`<div class="res">${main?`<div class="big">${main}</div>`:''}${rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`;
 const warn=m=>`<div class="note">${m}</div>`;
@@ -105,7 +112,7 @@ function annualTax(x){let t=0,prev=0;for(const[l,r]of CONFIG.BRACKETS){if(x>prev
 const tools={
 /* ---------- القرض ---------- */
 loan:{n:'حاسبة القرض',i:'💰',
- h:fld('l_a','مبلغ القرض (جنيه)','100000')+fld('l_r','الفائدة السنوية %','15','step="0.01"')+fld('l_n','عدد الشهور','24')+
+ h:fld('l_a','مبلغ القرض (جنيه)','100000')+fld('l_r','الفائدة السنوية %','15')+fld('l_n','عدد الشهور','24')+
    sel('l_t','نوع الفائدة',[['d','متناقصة (على المبلغ المتبقي)'],['f','ثابتة (على أصل المبلغ)']]),
  c(){const P=v('l_a'),R=v('l_r'),n=Math.round(v('l_n'));if(P<=0||n<=0)return warn('أدخل مبلغ القرض وعدد الشهور.');
   const r=R/1200;let pay,tot,rows='',b=P;
@@ -129,7 +136,7 @@ salary:{n:'حاسبة المرتب',i:'💵',
 
 /* ---------- الاستثمار ---------- */
 invest:{n:'حاسبة الاستثمار',i:'📈',
- h:fld('i_p','المبلغ الأولي (جنيه)','50000')+fld('i_m','إضافة شهرية (جنيه)','0')+fld('i_r','العائد السنوي %','12','step="0.01"')+fld('i_y','عدد السنوات','3'),
+ h:fld('i_p','المبلغ الأولي (جنيه)','50000')+fld('i_m','إضافة شهرية (جنيه)','0')+fld('i_r','العائد السنوي %','12')+fld('i_y','عدد السنوات','3'),
  c(){const P=v('i_p'),m=v('i_m'),r=v('i_r')/1200,Y=Math.round(v('i_y'));if(Y<=0||(P<=0&&m<=0))return warn('أدخل المبلغ وعدد السنوات.');
   let b=P;const ys=[];for(let k=1;k<=Y*12;k++){b=b*(1+r)+m;if(k%12===0)ys.push(b)}
   const dep=P+m*Y*12,mx=Math.max(...ys),show=ys.length>25?ys.filter((_,i)=>i%Math.ceil(ys.length/25)===0||i===ys.length-1):ys;
@@ -151,7 +158,7 @@ health:{n:'السعرات و BMI',i:'🔥',
 /* ---------- النسبة ---------- */
 percent:{n:'حاسبة النسبة',i:'٪',
  h:sel('p_m','نوع الحساب',[['1','كم تساوي نسبة % من رقم؟'],['2','الرقم الأول كم % من الثاني؟'],['3','نسبة الزيادة أو النقصان بين رقمين']])+
-   '<label id="p_la" for="p_a"></label><input id="p_a" type="number" inputmode="decimal" value="20"><label id="p_lb" for="p_b"></label><input id="p_b" type="number" inputmode="decimal" value="200">',
+   '<label id="p_la" for="p_a"></label><input id="p_a" type="text" inputmode="decimal" autocomplete="off" value="20"><label id="p_lb" for="p_b"></label><input id="p_b" type="text" inputmode="decimal" autocomplete="off" value="200">',
  init(){const m=$('#p_m').value,L={1:['النسبة %','الرقم'],2:['الرقم الأول','الرقم الثاني'],3:['من (القيمة القديمة)','إلى (القيمة الجديدة)']}[m];$('#p_la').textContent=L[0];$('#p_lb').textContent=L[1]},
  c(){this.init();const m=$('#p_m').value,a=v('p_a'),b=v('p_b');
   if(m==='1')return box([['الناتج',f(a/100*b)],['الرقم بعد الزيادة',f(b*(1+a/100))],['الرقم بعد الخصم',f(b*(1-a/100))]],f(a)+'% من '+f(b)+' = '+f(a/100*b));
@@ -169,7 +176,7 @@ calc:{n:'آلة حاسبة',i:'🧮',
 
 /* ---------- الدورة الشهرية ---------- */
 cycle:{n:'الدورة الشهرية',i:'🌸',
- h:fld('c_d','أول يوم في آخر دورة','', 'type="date"').replace('type="number" inputmode="decimal" min="0"','')+fld('c_l','طول الدورة (يوم)','28')+fld('c_p','مدة الدورة نفسها (يوم)','5'),
+ h:fld('c_d','أول يوم في آخر دورة','').replace('type="text" inputmode="decimal"','type="date"')+fld('c_l','طول الدورة (يوم)','28')+fld('c_p','مدة الدورة نفسها (يوم)','5'),
  c(){const s=$('#c_d').value,L=Math.round(v('c_l')),P=Math.round(v('c_p'));if(!s)return warn('اختاري تاريخ أول يوم في آخر دورة.');
   if(L<20||L>45)return warn('طول الدورة المعتاد بين 21 و35 يومًا (الحد المقبول 20-45).');
   const D=(d,k)=>{const x=new Date(d.getTime());x.setDate(x.getDate()+k);return x},fm=d=>d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
