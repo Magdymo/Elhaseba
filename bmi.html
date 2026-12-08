@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>حاسبة السعرات الحرارية ومؤشر كتلة الجسم BMI بالعربي | احسبها صح</title>
+<meta name="description" content="احسب مؤشر كتلة الجسم BMI والوزن الصحي المناسب لطولك، واعرف سعراتك اليومية للثبات أو التخسيس التدريجي أو زيادة الوزن بمعادلة Mifflin-St Jeor، مع شرح ومثال.">
+<link rel="canonical" href="https://magdymo.github.io/Elhaseba/bmi.html">
+<meta name="theme-color" content="#0a1a3c">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="احسبها صح">
+<meta property="og:title" content="حاسبة السعرات الحرارية و BMI | احسبها صح">
+<meta property="og:description" content="اعرف مؤشر كتلة جسمك والوزن الصحي وسعراتك اليومية.">
+<meta property="og:url" content="https://magdymo.github.io/Elhaseba/bmi.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* احسبها صح - التصميم المشترك لكل صفحات الحاسبات */
+:root {
+  --navy: #0a1a3c;
+  --navy-2: #12285a;
+  --paper: #f3f6fa;
+  --card: #ffffff;
+  --ink: #17213a;
+  --muted: #5b6784;
+  --line: #dde3ee;
+  --mint: #12a37f;
+  --mint-soft: #e3f6f0;
+  --amber: #f2b84b;
+  --danger: #c0392b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+a { color: var(--navy-2); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* الهيدر */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 18px;
+}
+.site-header .bar {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 22px;
+}
+.site-header nav a {
+  color: #cfd8ee;
+  text-decoration: none;
+  font-size: 15px;
+  margin-inline-start: 14px;
+}
+.site-header nav a:hover { color: #fff; }
+
+/* الصفحة */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+.crumbs {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.crumbs a { color: var(--muted); }
+
+h1 {
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 4px 0 6px;
+  color: var(--navy);
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 23px;
+  color: var(--navy);
+  margin: 34px 0 8px;
+  line-height: 1.6;
+}
+h3 { font-size: 19px; margin: 22px 0 4px; color: var(--navy-2); }
+p { margin: 0 0 14px; }
+
+/* صندوق التعريف */
+.definition {
+  background: var(--card);
+  border-inline-start: 5px solid var(--mint);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 0 0 22px;
+  box-shadow: 0 1px 0 var(--line);
+}
+.definition strong { color: var(--navy); }
+
+/* الحاسبة */
+.calc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .calc { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.field .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.row > select { flex: 0 0 110px; }
+
+input[type="text"], select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--ink);
+}
+input[type="text"]:focus, select:focus { border-color: var(--navy-2); background: #fff; }
+
+.seg {
+  display: flex;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg button {
+  flex: 1;
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 6px;
+  border: 0;
+  background: #fbfcfe;
+  color: var(--muted);
+  cursor: pointer;
+}
+.seg button + button { border-inline-start: 1.5px solid var(--line); }
+.seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  min-height: 22px;
+  margin: 0;
+}
+
+/* النتيجة */
+.result {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.result .label { color: #b9c6e6; font-size: 15px; }
+.result .big {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--amber);
+  word-break: break-word;
+}
+.result .big small { font-size: 18px; color: #fff; font-weight: 600; }
+.result dl { margin: 14px 0 0; }
+.result .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  font-size: 16px;
+}
+.result .line dt { color: #b9c6e6; }
+.result .line dd { margin: 0; font-weight: 700; }
+
+.bar-split {
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .15);
+  display: flex;
+  margin-top: 14px;
+}
+.bar-split i { display: block; height: 100%; }
+.bar-split .p { background: var(--mint); }
+.bar-split .i { background: var(--amber); }
+.legend { font-size: 13px; color: #b9c6e6; margin-top: 6px; display: flex; gap: 14px; }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 4px; }
+
+/* الجدول */
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 15px;
+  min-width: 480px;
+}
+th, td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+thead th { background: var(--mint-soft); color: var(--navy); position: sticky; top: 0; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.btn.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+
+/* المقال */
+.article ul, .article ol { padding-inline-start: 22px; margin: 0 0 14px; }
+.formula {
+  direction: ltr;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--navy-2);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 19px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+.example {
+  background: var(--mint-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 10px 0 14px;
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details[open] summary { margin-bottom: 6px; }
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 24px;
+}
+
+.ad-slot {
+  margin: 22px 0;
+  min-height: 90px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.related { display: flex; flex-wrap: wrap; gap: 8px; }
+.related a {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-size: 15px;
+}
+.related a:hover { border-color: var(--navy-2); }
+
+.site-footer {
+  background: var(--navy);
+  color: #b9c6e6;
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 14px;
+}
+.site-footer a { color: #fff; margin: 0 8px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  h1 { font-size: 25px; }
+  .result .big { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .site-header, .site-footer, .ad-slot, .btn { display: none; }
+}
+
+.seg-label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.scale{direction:ltr;position:relative;margin-top:18px}
+.scale .track{display:flex;height:12px;border-radius:99px;overflow:hidden}
+.scale .track i{display:block;height:100%}
+.scale .mark{position:absolute;top:-9px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #fff;transform:translateX(-50%)}
+.scale .ticks{display:flex;justify-content:space-between;font-size:12px;color:#b9c6e6;margin-top:4px}
+.tagpill{display:inline-block;padding:2px 12px;border-radius:99px;font-size:15px;font-weight:700;color:#fff;margin-inline-start:6px}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "حاسبة السعرات الحرارية ومؤشر كتلة الجسم",
+      "url": "https://magdymo.github.io/Elhaseba/bmi.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ar",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هو مؤشر كتلة الجسم BMI وكيف يُحسب؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "مؤشر كتلة الجسم يساوي الوزن بالكيلوجرام مقسومًا على مربع الطول بالمتر. للبالغين: أقل من 18.5 نحافة، من 18.5 إلى 24.9 وزن طبيعي، من 25 إلى 29.9 زيادة وزن، و30 فأكثر سمنة." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل مؤشر كتلة الجسم دقيق لكل الناس؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "لا، فهو لا يفرّق بين العضلات والدهون، فقد يظهر الرياضي ذو العضلات الكبيرة بنتيجة مرتفعة. كما أنه غير مناسب للأطفال والمراهقين ولا للحوامل، ولا يغني عن تقييم الطبيب." }
+        },
+        {
+          "@type": "Question",
+          "name": "كم سعرة حرارية أحتاج يوميًا؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "نحسب معدل الحرق الأساسي BMR بمعادلة Mifflin-St Jeor من الوزن والطول والعمر والنوع، ثم نضربه في معامل النشاط، فنحصل على السعرات اللازمة للحفاظ على الوزن الحالي." }
+        },
+        {
+          "@type": "Question",
+          "name": "كم سعرة أنقص للتخسيس التدريجي؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "عجز نحو 500 سعرة يوميًا يعني نزولًا تدريجيًا يقارب نصف كيلو أسبوعيًا. لا تنزل بالسعرات عن حد أدنى آمن، وهو غالبًا 1200 للنساء و1500 للرجال، دون إشراف طبي." }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي معادلة Mifflin-St Jeor؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "هي معادلة شائعة لتقدير معدل الحرق الأساسي: 10 × الوزن + 6.25 × الطول − 5 × العمر، ثم إضافة 5 للرجال أو طرح 161 للنساء." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3XSZ8RL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="./">💰 احسبها صح</a>
+    <nav aria-label="روابط الموقع">
+      <a href="./">كل الحاسبات</a>
+      <a href="./#about">من نحن</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="crumbs"><a href="./">الرئيسية</a> › السعرات و BMI</div>
+  <h1>حاسبة السعرات الحرارية و BMI</h1>
+  <p class="lead">اكتبي وزنك وطولك وعمرك، وشوفي مؤشر كتلة جسمك والوزن الصحي وسعراتك اليومية.</p>
+
+  <!-- التعريف بالحاسبة -->
+  <section class="definition" aria-label="تعريف الحاسبة">
+    <p><strong>مؤشر كتلة الجسم (BMI)</strong> رقم بيقارن وزنك بطولك عشان يقولك إنت في نطاق النحافة ولا الوزن الطبيعي ولا زيادة الوزن. أما <strong>السعرات الحرارية اليومية</strong> فهي كمية الطاقة اللي جسمك محتاجها في اليوم. الحاسبة دي بتعرفك الاتنين، وبتقدّر كمان السعرات اللازمة <strong>للثبات</strong> أو <strong>للتخسيس التدريجي</strong> أو <strong>لزيادة الوزن</strong>. مخصصة للبالغين (18 سنة فأكثر).</p>
+  </section>
+
+  <!-- الحاسبة -->
+  <section class="calc" aria-label="حاسبة السعرات و BMI">
+    <form id="bmiForm" autocomplete="off" onsubmit="return false">
+      <div class="field">
+        <label for="w">الوزن (كيلوجرام)</label>
+        <input type="text" id="w" inputmode="decimal" value="70">
+      </div>
+
+      <div class="field">
+        <label for="h">الطول (سنتيمتر)</label>
+        <input type="text" id="h" inputmode="decimal" value="170">
+      </div>
+
+      <div class="field">
+        <label for="a">العمر (سنة)</label>
+        <input type="text" id="a" inputmode="numeric" value="30">
+      </div>
+
+      <div class="field">
+        <span class="seg-label">النوع</span>
+        <div class="seg" role="group" aria-label="النوع">
+          <button type="button" id="sM" aria-pressed="true">رجل</button>
+          <button type="button" id="sF" aria-pressed="false">امرأة</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="act">مستوى النشاط</label>
+        <select id="act">
+          <option value="1.2">خامل (جلوس معظم اليوم)</option>
+          <option value="1.375" selected>خفيف (تمرين 1-3 أيام)</option>
+          <option value="1.55">متوسط (تمرين 3-5 أيام)</option>
+          <option value="1.725">نشيط (تمرين 6-7 أيام)</option>
+          <option value="1.9">نشيط جدًا (مجهود بدني شاق)</option>
+        </select>
+      </div>
+
+      <p class="error" id="err" role="alert"></p>
+    </form>
+
+    <div class="result" aria-live="polite">
+      <div class="label">مؤشر كتلة الجسم BMI</div>
+      <div class="big"><span id="rBmi">—</span><span class="tagpill" id="rTag" style="background:#3b82f6;display:none"></span></div>
+
+      <div class="scale" aria-hidden="true">
+        <div class="track">
+          <i style="width:14%;background:#3b82f6"></i>
+          <i style="width:26%;background:#16a34a"></i>
+          <i style="width:20%;background:#f59e0b"></i>
+          <i style="width:40%;background:#dc2626"></i>
+        </div>
+        <div class="mark" id="mark" style="left:30%"></div>
+        <div class="ticks"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+      </div>
+
+      <dl>
+        <div class="line"><dt>الوزن الصحي لطولك</dt><dd><span id="rRange">—</span> كجم</dd></div>
+        <div class="line"><dt>الحرق الأساسي BMR</dt><dd><span id="rBmr">—</span> سعرة</dd></div>
+        <div class="line"><dt>للثبات على وزنك</dt><dd><span id="rKeep">—</span> سعرة</dd></div>
+        <div class="line"><dt>لتخسيس تدريجي</dt><dd><span id="rLose">—</span> سعرة</dd></div>
+        <div class="line"><dt>لزيادة الوزن</dt><dd><span id="rGain">—</span> سعرة</dd></div>
+      </dl>
+      <p class="legend" id="rNote" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <div class="ad-slot">مساحة إعلان (ضع كود AdSense هنا)</div>
+
+  <!-- المقال -->
+  <article class="article">
+    <h2>إزاي بيتحسب مؤشر كتلة الجسم BMI؟</h2>
+    <div class="formula">BMI = الوزن (كجم) ÷ [ الطول (متر) ]²</div>
+    <p>مثلًا وزن 70 كجم وطول 170 سم (1.70 متر): 70 ÷ (1.7 × 1.7) = 70 ÷ 2.89 = <strong>24.2</strong>. وتصنيفه للبالغين كالتالي:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>مؤشر BMI</th><th>التصنيف</th></tr></thead>
+        <tbody>
+          <tr><td>أقل من 18.5</td><td>نحافة</td></tr>
+          <tr><td>من 18.5 إلى 24.9</td><td>وزن طبيعي</td></tr>
+          <tr><td>من 25 إلى 29.9</td><td>زيادة وزن</td></tr>
+          <tr><td>30 فأكثر</td><td>سمنة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>والوزن الصحي المقدَّر لطولك هو الوزن اللي بيدي BMI بين 18.5 و24.9.</p>
+
+    <h2>إزاي بتتحسب السعرات الحرارية؟</h2>
+    <p>أول خطوة نحسب <strong>معدل الحرق الأساسي BMR</strong>، وهو الطاقة اللي جسمك بيحرقها وهو في الراحة التامة، بمعادلة Mifflin-St Jeor:</p>
+    <div class="formula">BMR = 10 × الوزن + 6.25 × الطول − 5 × العمر + ( 5 للرجال ، −161 للنساء )</div>
+    <p>وبعدها بنضربه في <strong>معامل النشاط</strong> عشان نوصل لاحتياجك اليومي للثبات:</p>
+    <ul>
+      <li>خامل: × 1.2</li>
+      <li>خفيف: × 1.375</li>
+      <li>متوسط: × 1.55</li>
+      <li>نشيط: × 1.725</li>
+      <li>نشيط جدًا: × 1.9</li>
+    </ul>
+
+    <h2>مثال بالأرقام</h2>
+    <div class="example">
+      <p><strong>رجل 70 كجم، 170 سم، 30 سنة، نشاط خفيف:</strong></p>
+      <ul>
+        <li>BMR = 700 + 1,062.5 − 150 + 5 = <strong>1,617.5</strong> سعرة.</li>
+        <li>سعرات الثبات = 1,617.5 × 1.375 ≈ <strong>2,224</strong> سعرة.</li>
+        <li>للتخسيس التدريجي: 2,224 − 500 ≈ <strong>1,724</strong> سعرة.</li>
+        <li>لزيادة الوزن: 2,224 + 300 ≈ <strong>2,524</strong> سعرة.</li>
+      </ul>
+    </div>
+
+    <h2>نقاط مهمة</h2>
+    <ul>
+      <li><strong>BMI مقياس عام:</strong> مش بيفرّق بين العضلات والدهون، فممكن الرياضي يظهر بنتيجة مرتفعة وهو بصحة جيدة.</li>
+      <li><strong>مش مناسب للأطفال والمراهقين</strong> ولا للحوامل والمرضعات، وليهم مقاييس تانية.</li>
+      <li><strong>حد أدنى آمن للسعرات:</strong> الحاسبة ما بتنزلش عن 1,200 سعرة للنساء و1,500 للرجال في خيار التخسيس، ولا تنزلي عنهم من غير إشراف طبي.</li>
+      <li><strong>النزول التدريجي أفضل:</strong> العجز المعتدل حوالي نصف كيلو في الأسبوع أسهل في الاستمرار وأكثر أمانًا.</li>
+      <li>لو عندك مرض مزمن أو بتاخدي أدوية، استشيري الطبيب أو أخصائي التغذية قبل أي نظام غذائي.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <details>
+      <summary>ما هو مؤشر كتلة الجسم BMI وكيف يُحسب؟</summary>
+      <p>هو الوزن بالكيلو مقسومًا على مربع الطول بالمتر. للبالغين: أقل من 18.5 نحافة، من 18.5 إلى 24.9 وزن طبيعي، من 25 إلى 29.9 زيادة وزن، و30 فأكثر سمنة.</p>
+    </details>
+    <details>
+      <summary>هل مؤشر كتلة الجسم دقيق لكل الناس؟</summary>
+      <p>لا، لأنه مش بيفرّق بين العضلات والدهون، فقد يظهر الرياضي بنتيجة مرتفعة. وكمان مش مناسب للأطفال والمراهقين ولا للحوامل، ولا يغني عن تقييم الطبيب.</p>
+    </details>
+    <details>
+      <summary>كم سعرة حرارية أحتاج يوميًا؟</summary>
+      <p>بنحسب معدل الحرق الأساسي BMR بمعادلة Mifflin-St Jeor من الوزن والطول والعمر والنوع، وبنضربه في معامل النشاط، فنوصل للسعرات اللازمة للحفاظ على وزنك الحالي.</p>
+    </details>
+    <details>
+      <summary>كم سعرة أنقص للتخسيس التدريجي؟</summary>
+      <p>عجز نحو 500 سعرة يوميًا يعني نزول تدريجي يقارب نصف كيلو في الأسبوع. ولا تنزلي بالسعرات عن حد أدنى آمن، وهو غالبًا 1,200 للنساء و1,500 للرجال، من غير إشراف طبي.</p>
+    </details>
+    <details>
+      <summary>ما هي معادلة Mifflin-St Jeor؟</summary>
+      <p>معادلة شائعة لتقدير معدل الحرق الأساسي: 10 × الوزن + 6.25 × الطول − 5 × العمر، وبعدها نضيف 5 للرجال أو نطرح 161 للنساء.</p>
+    </details>
+
+    <p class="note">تنبيه: الحاسبة دي تقديرية للتثقيف فقط وليست نصيحة طبية أو غذائية. استشيري الطبيب أو أخصائي التغذية قبل أي تغيير كبير في نظامك الغذائي.</p>
+
+    <h2>حاسبات أخرى</h2>
+    <div class="related">
+      <a href="./loan.html">حاسبة القرض</a>
+      <a href="./salary.html">حاسبة صافي المرتب</a>
+      <a href="./invest.html">حاسبة الاستثمار</a>
+      <a href="./">كل الحاسبات</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a href="./#about">من نحن</a>
+    <a href="./#privacy">سياسة الخصوصية</a>
+    <a href="./#contact">اتصل بنا</a>
+  </div>
+  <p>احسبها صح - جميع الحقوق محفوظة © <span id="year-now">2026</span></p>
+</footer>
+
+<script>
+/* احسبها صح - دوال مشتركة لكل الحاسبات */
+(function () {
+  'use strict';
+
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+  // يحوّل أي رقم مكتوب بالعربي أو فيه فواصل إلى رقم عادي
+  function toNumber(value) {
+    if (value === null || value === undefined) return NaN;
+    var s = String(value)
+      .replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); })
+      .replace(/[٫]/g, '.')
+      .replace(/[,٬،\s]/g, '');
+    if (s === '') return NaN;
+    return Number(s);
+  }
+
+  // تنسيق الأرقام: 1,234,567
+  function fmt(n, digits) {
+    if (!isFinite(n)) return '—';
+    return Number(n).toLocaleString('en-US', {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
+    });
+  }
+
+  // يضيف فواصل الآلاف تلقائيًا وقت الكتابة في خانة المبلغ
+  function liveGrouping(input) {
+    input.addEventListener('input', function () {
+      var raw = input.value.replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); });
+      var cleaned = raw.replace(/[^0-9.]/g, '');
+      var parts = cleaned.split('.');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      input.value = parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var y = document.getElementById('year-now');
+    if (y) y.textContent = new Date().getFullYear();
+  });
+
+  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var H = window.Hasba;
+  var $ = function (id) { return document.getElementById(id); };
+  var male = true;
+
+  function setSex(m) {
+    male = m;
+    $('sM').setAttribute('aria-pressed', m);
+    $('sF').setAttribute('aria-pressed', !m);
+    calculate();
+  }
+
+  function clearAll() {
+    ['rBmi', 'rRange', 'rBmr', 'rKeep', 'rLose', 'rGain'].forEach(function (id) { $(id).textContent = '—'; });
+    $('rTag').style.display = 'none';
+    $('rNote').textContent = '';
+  }
+
+  function calculate() {
+    var w = H.toNumber($('w').value);
+    var h = H.toNumber($('h').value);
+    var a = H.toNumber($('a').value);
+    var act = parseFloat($('act').value);
+
+    var msg = '';
+    if (!(w >= 20 && w <= 400)) msg = 'اكتبي الوزن بالكيلو (بين 20 و400).';
+    else if (!(h >= 100 && h <= 250)) msg = 'اكتبي الطول بالسنتيمتر (بين 100 و250).';
+    else if (!(a >= 1 && a <= 110)) msg = 'اكتبي العمر بالسنين.';
+    else if (a < 18) msg = 'الحاسبة دي للبالغين من 18 سنة فأكثر. للأطفال والمراهقين استشيري الطبيب.';
+    $('err').textContent = msg;
+    if (msg) { clearAll(); return; }
+
+    var hm = h / 100;
+    var bmi = w / (hm * hm);
+    var cat = bmi < 18.5 ? ['نحافة', '#3b82f6'] : bmi < 25 ? ['وزن طبيعي', '#16a34a'] : bmi < 30 ? ['زيادة وزن', '#f59e0b'] : ['سمنة', '#dc2626'];
+
+    $('rBmi').textContent = H.fmt(bmi, 1);
+    $('rTag').textContent = cat[0];
+    $('rTag').style.background = cat[1];
+    $('rTag').style.display = 'inline-block';
+
+    var pos = Math.max(0, Math.min(100, (bmi - 15) / 25 * 100));
+    $('mark').style.left = pos + '%';
+
+    var lo = 18.5 * hm * hm, hi = 24.9 * hm * hm;
+    $('rRange').textContent = H.fmt(lo, 1) + ' - ' + H.fmt(hi, 1);
+
+    var bmr = 10 * w + 6.25 * h - 5 * a + (male ? 5 : -161);
+    var tdee = bmr * act;
+    var floor = male ? 1500 : 1200;
+    var lose = Math.max(tdee - 500, floor);
+    var gain = tdee + 300;
+
+    $('rBmr').textContent = H.fmt(bmr, 0);
+    $('rKeep').textContent = H.fmt(tdee, 0);
+    $('rLose').textContent = bmi < 18.5 ? 'غير مناسب لوزنك' : H.fmt(lose, 0);
+    $('rGain').textContent = H.fmt(gain, 0);
+
+    var note = '';
+    if (bmi > 24.9) note = 'للوصول لأعلى وزن في النطاق الصحي: حوالي ' + H.fmt(w - hi, 1) + ' كجم أقل.';
+    else if (bmi < 18.5) note = 'للوصول لأدنى وزن في النطاق الصحي: حوالي ' + H.fmt(lo - w, 1) + ' كجم أكثر.';
+    else note = 'وزنك داخل النطاق الصحي لطولك.';
+    if (bmi >= 18.5 && tdee - 500 < floor) note += ' سعرات التخسيس هنا اتثبتت على الحد الأدنى الآمن، فاستشيري مختصًا قبل أي عجز أكبر.';
+    $('rNote').textContent = note;
+  }
+
+  ['w', 'h', 'a'].forEach(function (id) { $(id).addEventListener('input', calculate); });
+  $('act').addEventListener('change', calculate);
+  $('sM').addEventListener('click', function () { setSex(true); });
+  $('sF').addEventListener('click', function () { setSex(false); });
+  var yn = $('year-now'); if (yn) yn.textContent = new Date().getFullYear();
+
+  calculate();
+})();
+</script>
+</body>
+</html>
