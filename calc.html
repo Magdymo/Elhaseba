@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>آلة حاسبة أونلاين بالعربي: جمع وطرح وضرب وقسمة ونسبة | احسبها صح</title>
+<meta name="description" content="آلة حاسبة مجانية سهلة على الموبايل: الجمع والطرح والضرب والقسمة والنسبة المئوية والجذر التربيعي والتربيع، مع سجل آخر العمليات ودعم لوحة المفاتيح.">
+<link rel="canonical" href="https://magdymo.github.io/Elhaseba/calc.html">
+<meta name="theme-color" content="#0a1a3c">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="احسبها صح">
+<meta property="og:title" content="آلة حاسبة أونلاين بالعربي | احسبها صح">
+<meta property="og:description" content="آلة حاسبة سهلة بالنسبة المئوية والجذر وسجل العمليات.">
+<meta property="og:url" content="https://magdymo.github.io/Elhaseba/calc.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* احسبها صح - التصميم المشترك لكل صفحات الحاسبات */
+:root {
+  --navy: #0a1a3c;
+  --navy-2: #12285a;
+  --paper: #f3f6fa;
+  --card: #ffffff;
+  --ink: #17213a;
+  --muted: #5b6784;
+  --line: #dde3ee;
+  --mint: #12a37f;
+  --mint-soft: #e3f6f0;
+  --amber: #f2b84b;
+  --danger: #c0392b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+a { color: var(--navy-2); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* الهيدر */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 18px;
+}
+.site-header .bar {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 22px;
+}
+.site-header nav a {
+  color: #cfd8ee;
+  text-decoration: none;
+  font-size: 15px;
+  margin-inline-start: 14px;
+}
+.site-header nav a:hover { color: #fff; }
+
+/* الصفحة */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+.crumbs {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.crumbs a { color: var(--muted); }
+
+h1 {
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 4px 0 6px;
+  color: var(--navy);
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 23px;
+  color: var(--navy);
+  margin: 34px 0 8px;
+  line-height: 1.6;
+}
+h3 { font-size: 19px; margin: 22px 0 4px; color: var(--navy-2); }
+p { margin: 0 0 14px; }
+
+/* صندوق التعريف */
+.definition {
+  background: var(--card);
+  border-inline-start: 5px solid var(--mint);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 0 0 22px;
+  box-shadow: 0 1px 0 var(--line);
+}
+.definition strong { color: var(--navy); }
+
+/* الحاسبة */
+.calc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .calc { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.field .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.row > select { flex: 0 0 110px; }
+
+input[type="text"], select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--ink);
+}
+input[type="text"]:focus, select:focus { border-color: var(--navy-2); background: #fff; }
+
+.seg {
+  display: flex;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg button {
+  flex: 1;
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 6px;
+  border: 0;
+  background: #fbfcfe;
+  color: var(--muted);
+  cursor: pointer;
+}
+.seg button + button { border-inline-start: 1.5px solid var(--line); }
+.seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  min-height: 22px;
+  margin: 0;
+}
+
+/* النتيجة */
+.result {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.result .label { color: #b9c6e6; font-size: 15px; }
+.result .big {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--amber);
+  word-break: break-word;
+}
+.result .big small { font-size: 18px; color: #fff; font-weight: 600; }
+.result dl { margin: 14px 0 0; }
+.result .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  font-size: 16px;
+}
+.result .line dt { color: #b9c6e6; }
+.result .line dd { margin: 0; font-weight: 700; }
+
+.bar-split {
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .15);
+  display: flex;
+  margin-top: 14px;
+}
+.bar-split i { display: block; height: 100%; }
+.bar-split .p { background: var(--mint); }
+.bar-split .i { background: var(--amber); }
+.legend { font-size: 13px; color: #b9c6e6; margin-top: 6px; display: flex; gap: 14px; }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 4px; }
+
+/* الجدول */
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 15px;
+  min-width: 480px;
+}
+th, td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+thead th { background: var(--mint-soft); color: var(--navy); position: sticky; top: 0; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.btn.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+
+/* المقال */
+.article ul, .article ol { padding-inline-start: 22px; margin: 0 0 14px; }
+.formula {
+  direction: ltr;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--navy-2);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 19px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+.example {
+  background: var(--mint-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 10px 0 14px;
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details[open] summary { margin-bottom: 6px; }
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 24px;
+}
+
+.ad-slot {
+  margin: 22px 0;
+  min-height: 90px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.related { display: flex; flex-wrap: wrap; gap: 8px; }
+.related a {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-size: 15px;
+}
+.related a:hover { border-color: var(--navy-2); }
+
+.site-footer {
+  background: var(--navy);
+  color: #b9c6e6;
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 14px;
+}
+.site-footer a { color: #fff; margin: 0 8px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  h1 { font-size: 25px; }
+  .result .big { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .site-header, .site-footer, .ad-slot, .btn { display: none; }
+}
+
+.cwrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;max-width:460px;margin:0 auto}
+.disp{direction:ltr;background:var(--navy);color:#fff;border-radius:var(--radius);padding:14px 16px;text-align:right;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end}
+.disp .expr{color:#b9c6e6;font-size:15px;min-height:22px;word-break:break-all}
+.disp .cur{font-size:40px;font-weight:800;color:var(--amber);line-height:1.25;overflow-x:auto;white-space:nowrap}
+.disp .cur.small{font-size:22px}
+.keys{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.keys button{font:inherit;font-size:22px;font-weight:700;padding:15px 0;border:0;border-radius:14px;background:#e9edf7;color:var(--navy);cursor:pointer;touch-action:manipulation}
+.keys button.op{background:var(--amber)}
+.keys button.fn{background:#d4dcf0}
+.keys button.eq{background:var(--navy);color:#fff}
+.keys button.wide{grid-column:span 2;font-size:17px}
+.keys button:active{filter:brightness(.92)}
+.hist{max-width:460px;margin:14px auto 0}
+.hist ol{list-style:none;margin:0;padding:0;direction:ltr;text-align:right}
+.hist li{padding:7px 10px;border-bottom:1px solid var(--line);font-size:16px}
+.hist .empty{color:var(--muted);font-size:14px;direction:rtl;text-align:center;padding:8px}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "آلة حاسبة أونلاين",
+      "url": "https://magdymo.github.io/Elhaseba/calc.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ar",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف أحسب نسبة مئوية بالآلة الحاسبة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "لإضافة نسبة إلى رقم اكتب الرقم ثم + ثم النسبة ثم زر % ثم =. مثلًا 200 + 10 % = 220. ولحساب نسبة من رقم اكتب الرقم ثم × ثم النسبة ثم % ثم =، فمثلًا 200 × 10 % = 20." }
+        },
+        {
+          "@type": "Question",
+          "name": "لماذا 2 + 3 × 4 تعطي 20 وليس 14؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "الآلات الحاسبة البسيطة تنفذ العمليات بالترتيب الذي تكتبه: 2 + 3 = 5 ثم 5 × 4 = 20. أما القاعدة الرياضية فتعطي الضرب أولوية فتكون النتيجة 14. لذلك إذا أردت أولوية الضرب فاحسب الضرب أولًا ثم أضف الناتج." }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أمسح رقمًا واحدًا بدل مسح كل شيء؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "استخدم زر ⌫ لحذف آخر رقم كتبته، وزر C لمسح العملية بالكامل والبدء من جديد." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تحفظ الآلة عملياتي؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "تعرض الآلة آخر 5 عمليات أثناء استخدامك للصفحة فقط، ولا تُحفظ ولا تُرسل لأي جهة، وتختفي عند إغلاق الصفحة." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكنني استخدام لوحة المفاتيح؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "نعم، على الكمبيوتر يمكنك كتابة الأرقام والعلامات + - * / والنقطة، وEnter للنتيجة، وBackspace للحذف، وEsc للمسح." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3XSZ8RL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="./">💰 احسبها صح</a>
+    <nav aria-label="روابط الموقع">
+      <a href="./">كل الحاسبات</a>
+      <a href="./#about">من نحن</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="crumbs"><a href="./">الرئيسية</a> › آلة حاسبة</div>
+  <h1>آلة حاسبة أونلاين</h1>
+  <p class="lead">جمع وطرح وضرب وقسمة ونسبة وجذر، على الموبايل أو الكمبيوتر.</p>
+
+  <!-- التعريف بالحاسبة -->
+  <section class="definition" aria-label="تعريف الحاسبة">
+    <p><strong>الآلة الحاسبة</strong> دي أداة بسيطة لإجراء العمليات الحسابية الأساسية: <strong>الجمع والطرح والضرب والقسمة</strong>، وكمان <strong>النسبة المئوية</strong> و<strong>الجذر التربيعي</strong> و<strong>التربيع</strong>. بتفتحها من غير تحميل أي تطبيق، وبتحتفظ لك بسجل آخر خمس عمليات، وبتشتغل بلوحة مفاتيح الكمبيوتر كمان.</p>
+  </section>
+
+  <!-- الآلة -->
+  <section class="cwrap" aria-label="آلة حاسبة">
+    <div class="disp" aria-live="polite">
+      <div class="expr" id="expr"></div>
+      <div class="cur" id="cur">0</div>
+    </div>
+    <div class="keys" id="keys">
+      <button type="button" data-k="√" class="fn" aria-label="جذر تربيعي">√</button>
+      <button type="button" data-k="x²" class="fn" aria-label="تربيع">x²</button>
+      <button type="button" data-k="copy" class="fn wide" id="copyBtn">نسخ النتيجة</button>
+
+      <button type="button" data-k="C" class="fn" aria-label="مسح الكل">C</button>
+      <button type="button" data-k="⌫" class="fn" aria-label="حذف رقم">⌫</button>
+      <button type="button" data-k="%" class="fn" aria-label="نسبة مئوية">%</button>
+      <button type="button" data-k="÷" class="op" aria-label="قسمة">÷</button>
+
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" data-k="×" class="op" aria-label="ضرب">×</button>
+
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="−" class="op" aria-label="طرح">−</button>
+
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="+" class="op" aria-label="جمع">+</button>
+
+      <button type="button" data-k="±" aria-label="تغيير الإشارة">±</button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" data-k=".">.</button>
+      <button type="button" data-k="=" class="eq" aria-label="يساوي">=</button>
+    </div>
+    <p class="note" style="margin-top:12px;text-align:center">الحساب بيتم بالترتيب اللي بتكتبه (زي الآلات الحاسبة البسيطة).</p>
+  </section>
+
+  <div class="hist">
+    <h2 style="font-size:19px;margin:22px 0 6px">آخر العمليات</h2>
+    <ol id="hist"><li class="empty">لسه مفيش عمليات.</li></ol>
+    <button type="button" class="btn ghost" id="clearHist" style="margin-top:8px">مسح السجل</button>
+  </div>
+
+  <div class="ad-slot">مساحة إعلان (ضع كود AdSense هنا)</div>
+
+  <!-- المقال -->
+  <article class="article">
+    <h2>إزاي تستخدمي الآلة الحاسبة؟</h2>
+    <ul>
+      <li><strong>العمليات الأساسية:</strong> اكتبي الرقم الأول ثم العملية (+ − × ÷) ثم الرقم الثاني، واضغطي = للنتيجة. مثلًا 125 × 8 = 1,000.</li>
+      <li><strong>C:</strong> بتمسح كل شيء وتبدأ من الأول. <strong>⌫:</strong> بتمسح آخر رقم كتبتيه بس.</li>
+      <li><strong>±:</strong> بتغير إشارة الرقم من موجب لسالب والعكس.</li>
+      <li><strong>√:</strong> الجذر التربيعي، مثلًا √144 = 12. <strong>x²:</strong> التربيع، مثلًا 12² = 144.</li>
+      <li><strong>نسخ النتيجة:</strong> بتنسخ الرقم الظاهر عشان تلصقيه في أي مكان.</li>
+    </ul>
+
+    <h2>زر النسبة المئوية %</h2>
+    <p>الزر ده بيتصرف حسب العملية اللي قبله، زي الآلات الحاسبة المعروفة:</p>
+    <div class="example">
+      <ul>
+        <li><strong>إضافة نسبة:</strong> 200 + 10 % = 220 (النسبة تتحول لـ 20 وتتضاف).</li>
+        <li><strong>خصم نسبة:</strong> 500 − 15 % = 425.</li>
+        <li><strong>نسبة من رقم:</strong> 200 × 10 % = 20.</li>
+        <li><strong>تحويل لرقم عشري:</strong> 50 % لوحده = 0.5.</li>
+      </ul>
+    </div>
+
+    <h2>ترتيب العمليات</h2>
+    <p>الآلة بتنفذ كل عملية بمجرد ما تضغطي العملية اللي بعدها، يعني <strong>2 + 3 × 4</strong> بتطلع <strong>20</strong> (لأن 2 + 3 = 5 ثم 5 × 4). أما في الرياضيات فالضرب ليه أولوية والنتيجة 14. لو عايزة أولوية الضرب، احسبي الضرب الأول (3 × 4 = 12) وبعدين ضيفي الناتج (12 + 2 = 14).</p>
+
+    <h2>أسئلة شائعة</h2>
+    <details>
+      <summary>كيف أحسب نسبة مئوية بالآلة الحاسبة؟</summary>
+      <p>لإضافة نسبة لرقم: اكتبي الرقم ثم + ثم النسبة ثم % ثم =. مثلًا 200 + 10 % = 220. ولحساب نسبة من رقم: الرقم ثم × ثم النسبة ثم % ثم =، فمثلًا 200 × 10 % = 20.</p>
+    </details>
+    <details>
+      <summary>لماذا 2 + 3 × 4 تعطي 20 وليس 14؟</summary>
+      <p>الآلات البسيطة بتنفذ بالترتيب اللي بتكتبه: 2 + 3 = 5 ثم 5 × 4 = 20. القاعدة الرياضية بتدي الضرب أولوية فتطلع 14. لو عايزة أولوية الضرب احسبيه الأول وبعدين ضيفي الناتج.</p>
+    </details>
+    <details>
+      <summary>كيف أمسح رقمًا واحدًا بدل مسح كل شيء؟</summary>
+      <p>استخدمي زر ⌫ لحذف آخر رقم كتبتيه، وزر C لمسح العملية بالكامل والبدء من جديد.</p>
+    </details>
+    <details>
+      <summary>هل تحفظ الآلة عملياتي؟</summary>
+      <p>بتعرض آخر 5 عمليات وقت استخدامك للصفحة بس، ومش بتتحفظ ولا بتتبعت لأي جهة، وبتختفي لما تقفلي الصفحة.</p>
+    </details>
+    <details>
+      <summary>هل يمكنني استخدام لوحة المفاتيح؟</summary>
+      <p>أيوه، على الكمبيوتر اكتبي الأرقام والعلامات + - * / والنقطة، وEnter للنتيجة، وBackspace للحذف، وEsc للمسح.</p>
+    </details>
+
+    <p class="note">النتايج بتتقرب لـ 12 رقم معنوي تقريبًا لتفادي أخطاء الكسور العشرية في الحاسوب.</p>
+
+    <h2>حاسبات أخرى</h2>
+    <div class="related">
+      <a href="./percent.html">حاسبة النسبة المئوية</a>
+      <a href="./loan.html">حاسبة القرض</a>
+      <a href="./salary.html">حاسبة صافي المرتب</a>
+      <a href="./invest.html">حاسبة الاستثمار</a>
+      <a href="./bmi.html">السعرات و BMI</a>
+      <a href="./">كل الحاسبات</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a href="./#about">من نحن</a>
+    <a href="./#privacy">سياسة الخصوصية</a>
+    <a href="./#contact">اتصل بنا</a>
+  </div>
+  <p>احسبها صح - جميع الحقوق محفوظة © <span id="year-now">2026</span></p>
+</footer>
+
+<script>
+/* احسبها صح - دوال مشتركة لكل الحاسبات */
+(function () {
+  'use strict';
+
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+  // يحوّل أي رقم مكتوب بالعربي أو فيه فواصل إلى رقم عادي
+  function toNumber(value) {
+    if (value === null || value === undefined) return NaN;
+    var s = String(value)
+      .replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); })
+      .replace(/[٫]/g, '.')
+      .replace(/[,٬،\s]/g, '');
+    if (s === '') return NaN;
+    return Number(s);
+  }
+
+  // تنسيق الأرقام: 1,234,567
+  function fmt(n, digits) {
+    if (!isFinite(n)) return '—';
+    return Number(n).toLocaleString('en-US', {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
+    });
+  }
+
+  // يضيف فواصل الآلاف تلقائيًا وقت الكتابة في خانة المبلغ
+  function liveGrouping(input) {
+    input.addEventListener('input', function () {
+      var raw = input.value.replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); });
+      var cleaned = raw.replace(/[^0-9.]/g, '');
+      var parts = cleaned.split('.');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      input.value = parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var y = document.getElementById('year-now');
+    if (y) y.textContent = new Date().getFullYear();
+  });
+
+  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var cur = '0';        // الرقم الظاهر (نص)
+  var acc = null;       // الرقم المخزن قبل العملية
+  var op = null;        // + − × ÷
+  var fresh = true;     // الرقم القادم يبدأ رقمًا جديدًا
+  var err = false;
+  var history = [];
+
+  function rd(x) { return parseFloat(Number(x).toPrecision(12)); }
+
+  function fmt(s) {
+    s = String(s);
+    if (/e/i.test(s) || !/^-?\d/.test(s)) return s;
+    var neg = s.charAt(0) === '-';
+    var t = neg ? s.slice(1) : s;
+    var p = t.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + p.join('.');
+  }
+
+  function apply(a, b, o) {
+    if (o === '+') return rd(a + b);
+    if (o === '−') return rd(a - b);
+    if (o === '×') return rd(a * b);
+    if (b === 0) throw new Error('قسمة على صفر');
+    return rd(a / b);
+  }
+
+  function render(exprText) {
+    var c = $('cur');
+    c.textContent = err ? cur : fmt(cur);
+    c.className = 'cur' + (err ? ' small' : '');
+    $('expr').textContent = exprText !== undefined ? exprText : (op !== null ? fmt(acc) + ' ' + op : '');
+  }
+
+  function fail(msg) {
+    err = true; cur = msg; acc = null; op = null; fresh = true;
+    render('');
+  }
+
+  function addHist(line) {
+    history.unshift(line);
+    if (history.length > 5) history.pop();
+    var ol = $('hist');
+    ol.innerHTML = '';
+    history.forEach(function (h) {
+      var li = document.createElement('li');
+      li.textContent = h;
+      ol.appendChild(li);
+    });
+  }
+
+  function press(k) {
+    if (err && k !== 'C') { cur = '0'; err = false; acc = null; op = null; fresh = true; }
+    var v = parseFloat(cur);
+
+    if (/^\d$/.test(k)) {
+      if (fresh) { cur = k; fresh = false; }
+      else if (cur.replace(/[-.]/g, '').length < 15) { cur = (cur === '0') ? k : cur + k; }
+      render();
+    } else if (k === '.') {
+      if (fresh) { cur = '0.'; fresh = false; }
+      else if (cur.indexOf('.') === -1) { cur += '.'; }
+      render();
+    } else if (k === 'C') {
+      cur = '0'; acc = null; op = null; fresh = true; err = false;
+      render('');
+    } else if (k === '⌫') {
+      if (fresh) return;
+      cur = cur.length > 1 ? cur.slice(0, -1) : '0';
+      if (cur === '-' || cur === '') cur = '0';
+      render();
+    } else if (k === '±') {
+      cur = cur.charAt(0) === '-' ? cur.slice(1) : (cur === '0' ? cur : '-' + cur);
+      render();
+    } else if (k === '%') {
+      var r;
+      if (op !== null && acc !== null) {
+        r = (op === '+' || op === '−') ? acc * v / 100 : v / 100;
+      } else {
+        r = v / 100;
+      }
+      cur = String(rd(r)); fresh = false;
+      render();
+    } else if (k === '√') {
+      if (v < 0) { fail('رقم غير صالح'); return; }
+      cur = String(rd(Math.sqrt(v))); fresh = true;
+      render();
+    } else if (k === 'x²') {
+      cur = String(rd(v * v)); fresh = true;
+      render();
+    } else if (k === '+' || k === '−' || k === '×' || k === '÷') {
+      try {
+        if (op !== null && !fresh) { acc = apply(acc, v, op); cur = String(acc); }
+        else { acc = v; }
+      } catch (e) { fail('لا يمكن القسمة على صفر'); return; }
+      op = k; fresh = true;
+      render();
+    } else if (k === '=') {
+      if (op === null) return;
+      try {
+        var res = apply(acc, v, op);
+        addHist(fmt(acc) + ' ' + op + ' ' + fmt(v) + ' = ' + fmt(res));
+        var e2 = fmt(acc) + ' ' + op + ' ' + fmt(v) + ' =';
+        cur = String(res); acc = null; op = null; fresh = true;
+        render(e2);
+      } catch (e) { fail('لا يمكن القسمة على صفر'); }
+    }
+  }
+
+  $('keys').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var k = b.getAttribute ? b.getAttribute('data-k') : (b.dataset && b.dataset.k);
+    if (k === 'copy') {
+      var txt = err ? '' : cur;
+      try {
+        navigator.clipboard.writeText(txt).then(function () {
+          b.textContent = 'تم النسخ ✓';
+          setTimeout(function () { b.textContent = 'نسخ النتيجة'; }, 1400);
+        }, function () {});
+      } catch (x) {}
+      return;
+    }
+    press(k);
+  });
+
+  $('clearHist').addEventListener('click', function () {
+    history = [];
+    $('hist').innerHTML = '<li class="empty">لسه مفيش عمليات.</li>';
+  });
+
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key, m = null;
+    var ai = AR.indexOf(k);
+    if (ai > -1) k = String(ai);
+    if (/^\d$/.test(k)) m = k;
+    else if (k === '.' || k === ',' || k === '٫') m = '.';
+    else if (k === '+') m = '+';
+    else if (k === '-') m = '−';
+    else if (k === '*') m = '×';
+    else if (k === '/') m = '÷';
+    else if (k === 'Enter' || k === '=') m = '=';
+    else if (k === 'Backspace') m = '⌫';
+    else if (k === 'Escape') m = 'C';
+    else if (k === '%') m = '%';
+    if (m !== null) { e.preventDefault(); press(m); }
+  });
+
+  window.calcPress = press;
+  var yn = $('year-now'); if (yn) yn.textContent = new Date().getFullYear();
+  render('');
+})();
+</script>
+</body>
+</html>

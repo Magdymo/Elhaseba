@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>حاسبة الدورة الشهرية والإباضة وأيام الخصوبة | احسبها صح</title>
+<meta name="description" content="احسبي موعد الدورة الشهرية القادمة ويوم الإباضة المتوقع وفترة الخصوبة من أول يوم في آخر دورة، مع شرح الحساب وأمثلة ومتى تراجعين الطبيبة.">
+<link rel="canonical" href="https://magdymo.github.io/Elhaseba/period.html">
+<meta name="theme-color" content="#0a1a3c">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="احسبها صح">
+<meta property="og:title" content="حاسبة الدورة الشهرية والإباضة | احسبها صح">
+<meta property="og:description" content="اعرفي موعد دورتك القادمة وفترة الإباضة والخصوبة.">
+<meta property="og:url" content="https://magdymo.github.io/Elhaseba/period.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* احسبها صح - التصميم المشترك لكل صفحات الحاسبات */
+:root {
+  --navy: #0a1a3c;
+  --navy-2: #12285a;
+  --paper: #f3f6fa;
+  --card: #ffffff;
+  --ink: #17213a;
+  --muted: #5b6784;
+  --line: #dde3ee;
+  --mint: #12a37f;
+  --mint-soft: #e3f6f0;
+  --amber: #f2b84b;
+  --danger: #c0392b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+a { color: var(--navy-2); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* الهيدر */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 18px;
+}
+.site-header .bar {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 22px;
+}
+.site-header nav a {
+  color: #cfd8ee;
+  text-decoration: none;
+  font-size: 15px;
+  margin-inline-start: 14px;
+}
+.site-header nav a:hover { color: #fff; }
+
+/* الصفحة */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+.crumbs {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.crumbs a { color: var(--muted); }
+
+h1 {
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 4px 0 6px;
+  color: var(--navy);
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 23px;
+  color: var(--navy);
+  margin: 34px 0 8px;
+  line-height: 1.6;
+}
+h3 { font-size: 19px; margin: 22px 0 4px; color: var(--navy-2); }
+p { margin: 0 0 14px; }
+
+/* صندوق التعريف */
+.definition {
+  background: var(--card);
+  border-inline-start: 5px solid var(--mint);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 0 0 22px;
+  box-shadow: 0 1px 0 var(--line);
+}
+.definition strong { color: var(--navy); }
+
+/* الحاسبة */
+.calc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .calc { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.field .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.row > select { flex: 0 0 110px; }
+
+input[type="text"], select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--ink);
+}
+input[type="text"]:focus, select:focus { border-color: var(--navy-2); background: #fff; }
+
+.seg {
+  display: flex;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg button {
+  flex: 1;
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 6px;
+  border: 0;
+  background: #fbfcfe;
+  color: var(--muted);
+  cursor: pointer;
+}
+.seg button + button { border-inline-start: 1.5px solid var(--line); }
+.seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  min-height: 22px;
+  margin: 0;
+}
+
+/* النتيجة */
+.result {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.result .label { color: #b9c6e6; font-size: 15px; }
+.result .big {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--amber);
+  word-break: break-word;
+}
+.result .big small { font-size: 18px; color: #fff; font-weight: 600; }
+.result dl { margin: 14px 0 0; }
+.result .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  font-size: 16px;
+}
+.result .line dt { color: #b9c6e6; }
+.result .line dd { margin: 0; font-weight: 700; }
+
+.bar-split {
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .15);
+  display: flex;
+  margin-top: 14px;
+}
+.bar-split i { display: block; height: 100%; }
+.bar-split .p { background: var(--mint); }
+.bar-split .i { background: var(--amber); }
+.legend { font-size: 13px; color: #b9c6e6; margin-top: 6px; display: flex; gap: 14px; }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 4px; }
+
+/* الجدول */
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 15px;
+  min-width: 480px;
+}
+th, td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+thead th { background: var(--mint-soft); color: var(--navy); position: sticky; top: 0; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.btn.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+
+/* المقال */
+.article ul, .article ol { padding-inline-start: 22px; margin: 0 0 14px; }
+.formula {
+  direction: ltr;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--navy-2);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 19px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+.example {
+  background: var(--mint-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 10px 0 14px;
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details[open] summary { margin-bottom: 6px; }
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 24px;
+}
+
+.ad-slot {
+  margin: 22px 0;
+  min-height: 90px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.related { display: flex; flex-wrap: wrap; gap: 8px; }
+.related a {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-size: 15px;
+}
+.related a:hover { border-color: var(--navy-2); }
+
+.site-footer {
+  background: var(--navy);
+  color: #b9c6e6;
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 14px;
+}
+.site-footer a { color: #fff; margin: 0 8px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  h1 { font-size: 25px; }
+  .result .big { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .site-header, .site-footer, .ad-slot, .btn { display: none; }
+}
+
+.result .big.txt{font-size:28px;line-height:1.6}
+.cbar{position:relative;margin-top:20px}
+.cbar .track{display:flex;height:12px;border-radius:99px;overflow:hidden}
+.cbar .track i{display:block;height:100%}
+.cbar .mark{position:absolute;top:-9px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #fff;transform:translateX(50%)}
+.cbar .ticks{display:flex;justify-content:space-between;font-size:12px;color:#b9c6e6;margin-top:4px}
+input[type="date"]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;color:var(--ink);min-height:46px}
+input[type="date"]:focus{border-color:var(--navy-2);background:#fff}
+.privacy-note{font-size:13px;color:var(--muted);margin:6px 0 0}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "حاسبة الدورة الشهرية والإباضة",
+      "url": "https://magdymo.github.io/Elhaseba/period.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ar",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف أحسب موعد الدورة الشهرية القادمة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "احسبي من أول يوم في آخر دورة، وأضيفي إليه طول دورتك بالأيام. مثلًا لو بدأت الدورة في 1 يناير وطول دورتك 28 يومًا فالدورة القادمة تبدأ في 29 يناير تقريبًا." }
+        },
+        {
+          "@type": "Question",
+          "name": "متى يحدث يوم الإباضة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "غالبًا قبل موعد الدورة القادمة بنحو 14 يومًا، فمع دورة 28 يومًا تكون الإباضة قرابة اليوم الرابع عشر. وقد تختلف من دورة لأخرى ومن امرأة لأخرى." }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي فترة الخصوبة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "هي الأيام التي يكون فيها احتمال الحمل أعلى، وتمتد من خمسة أيام قبل الإباضة إلى يوم بعدها، لأن الحيوان المنوي قد يعيش عدة أيام داخل الجسم، بينما تعيش البويضة نحو يوم واحد." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تصلح الحاسبة وسيلة لمنع الحمل؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "لا، فالتواريخ تقديرية وتفترض انتظام الدورة، وقد تتغير الإباضة بسبب التوتر أو المرض أو السفر. ولا يُعتمد عليها لمنع الحمل ولا لتأكيده." }
+        },
+        {
+          "@type": "Question",
+          "name": "متى أراجع الطبيبة بخصوص الدورة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "راجعي الطبيبة إذا غابت الدورة ثلاثة أشهر متتالية، أو كانت شديدة الألم أو الغزارة، أو كانت أقصر من 21 يومًا أو أطول من 35 يومًا بشكل متكرر، أو إذا كنتِ تحاولين الحمل دون نتيجة لفترة طويلة." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3XSZ8RL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="./">💰 احسبها صح</a>
+    <nav aria-label="روابط الموقع">
+      <a href="./">كل الحاسبات</a>
+      <a href="./#about">من نحن</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="crumbs"><a href="./">الرئيسية</a> › حاسبة الدورة الشهرية</div>
+  <h1>حاسبة الدورة الشهرية والإباضة</h1>
+  <p class="lead">اختاري أول يوم في آخر دورة، وهتعرفي موعد الدورة القادمة ويوم الإباضة وفترة الخصوبة.</p>
+
+  <!-- التعريف بالحاسبة -->
+  <section class="definition" aria-label="تعريف الحاسبة">
+    <p><strong>حاسبة الدورة الشهرية</strong> بتقدّر لك موعد <strong>الدورة القادمة</strong> و<strong>يوم الإباضة المتوقع</strong> و<strong>فترة الخصوبة</strong>، بناءً على أول يوم في آخر دورة وطول دورتك المعتاد. بتفيدك تتابعي دورتك وتستعدي لموعدها، أو تعرفي الأيام الأنسب لو بتحاولي الحمل. النتايج تقديرية وبتفترض إن دورتك منتظمة.</p>
+  </section>
+
+  <!-- الحاسبة -->
+  <section class="calc" aria-label="حاسبة الدورة الشهرية">
+    <form id="cForm" autocomplete="off" onsubmit="return false">
+      <div class="field">
+        <label for="d">أول يوم في آخر دورة</label>
+        <input type="date" id="d">
+      </div>
+
+      <div class="field">
+        <label for="l">طول الدورة (بالأيام)</label>
+        <input type="text" id="l" inputmode="numeric" value="28">
+        <div class="hint">من أول يوم نزول دم لحد اليوم اللي قبل أول يوم في الدورة الجاية. المعتاد من 21 لـ 35 يوم.</div>
+      </div>
+
+      <div class="field">
+        <label for="p">مدة نزول الدم (بالأيام)</label>
+        <input type="text" id="p" inputmode="numeric" value="5">
+      </div>
+
+      <p class="error" id="err" role="alert"></p>
+      <p class="privacy-note">التواريخ بتتحسب في متصفحك بس، ومش بتتحفظ ولا بتتبعت لأي جهة.</p>
+    </form>
+
+    <div class="result" aria-live="polite">
+      <div class="label">الدورة القادمة المتوقعة</div>
+      <div class="big txt"><span id="rNext">—</span></div>
+
+      <div class="cbar" aria-hidden="true" id="cbar" style="display:none">
+        <div class="track" id="track"></div>
+        <div class="mark" id="mark"></div>
+        <div class="ticks"><span>يوم 1</span><span id="tickEnd">يوم 28</span></div>
+      </div>
+      <div class="legend" id="legend" style="display:none;flex-wrap:wrap">
+        <span><b style="background:#ec4899"></b>الدورة</span>
+        <span><b style="background:#5a6fa6"></b>أيام عادية</span>
+        <span><b style="background:#16a34a"></b>فترة الخصوبة</span>
+        <span><b style="background:#fff"></b>النهاردة</span>
+      </div>
+
+      <dl id="rRows"></dl>
+    </div>
+  </section>
+
+  <div class="ad-slot">مساحة إعلان (ضع كود AdSense هنا)</div>
+
+  <!-- المقال -->
+  <article class="article">
+    <h2>إزاي بتتحسب الدورة والإباضة؟</h2>
+    <p>الدورة الشهرية بتتحسب من <strong>أول يوم نزول دم</strong> لحد اليوم اللي قبل أول يوم في الدورة اللي بعدها. طولها المعتاد بين 21 و35 يوم، والمتوسط حوالي 28 يوم.</p>
+    <div class="formula">موعد الدورة القادمة = أول يوم في آخر دورة + طول الدورة</div>
+    <div class="formula">يوم الإباضة ≈ موعد الدورة القادمة − 14 يوم</div>
+    <div class="formula">فترة الخصوبة = من (الإباضة − 5 أيام) إلى (الإباضة + يوم)</div>
+    <p>السبب في الـ 14 يوم إن المرحلة اللي بعد الإباضة لحد الدورة بتكون ثابتة تقريبًا، أما المرحلة اللي قبلها فهي اللي بتطول أو تقصر حسب الدورة. وفترة الخصوبة بتبدأ قبل الإباضة لأن الحيوان المنوي ممكن يعيش عدة أيام داخل الجسم، بينما البويضة بتعيش حوالي يوم واحد.</p>
+
+    <h2>مثال بالأرقام</h2>
+    <div class="example">
+      <p><strong>أول يوم في آخر دورة 1 يناير، وطول الدورة 28 يوم ونزول الدم 5 أيام:</strong></p>
+      <ul>
+        <li>الدورة القادمة: 1 + 28 يوم = <strong>29 يناير</strong>.</li>
+        <li>يوم الإباضة المتوقع: 29 − 14 = <strong>15 يناير</strong>.</li>
+        <li>فترة الخصوبة: من <strong>10 يناير</strong> إلى <strong>16 يناير</strong>.</li>
+        <li>نهاية نزول الدم في الدورة القادمة: حوالي <strong>2 فبراير</strong>.</li>
+      </ul>
+    </div>
+
+    <h2>نصايح لمتابعة الدورة</h2>
+    <ul>
+      <li>دوّني أول يوم في كل دورة لعدة شهور عشان تعرفي متوسطك الحقيقي، فمتوسط 3 أو 4 دورات أدق من دورة واحدة.</li>
+      <li>التوتر والسفر وتغيّر الوزن والمرض والرضاعة ممكن تأخر الدورة أو تقدمها.</li>
+      <li>لو دورتك مش منتظمة، الحاسبة هتدي تقدير أقل دقة. زيدي دقتها بتسجيل أطول وأقصر دورة وحسبي الفترة بينهم.</li>
+      <li>لو الدورة اتأخرت عن موعدها وفيه احتمال حمل، ممكن تعملي اختبار حمل أو تستشيري الطبيبة.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <details>
+      <summary>كيف أحسب موعد الدورة الشهرية القادمة؟</summary>
+      <p>احسبي من أول يوم في آخر دورة وضيفي طول دورتك بالأيام. مثلًا لو بدأت الدورة 1 يناير وطول دورتك 28 يوم، فالقادمة تبدأ حوالي 29 يناير.</p>
+    </details>
+    <details>
+      <summary>متى يحدث يوم الإباضة؟</summary>
+      <p>غالبًا قبل موعد الدورة القادمة بنحو 14 يوم، فمع دورة 28 يوم بتكون الإباضة قرابة اليوم الرابع عشر. وممكن تختلف من دورة لدورة ومن امرأة لأخرى.</p>
+    </details>
+    <details>
+      <summary>ما هي فترة الخصوبة؟</summary>
+      <p>هي الأيام اللي احتمال الحمل فيها أعلى، وبتمتد من خمسة أيام قبل الإباضة إلى يوم بعدها.</p>
+    </details>
+    <details>
+      <summary>هل تصلح الحاسبة وسيلة لمنع الحمل؟</summary>
+      <p>لا، التواريخ تقديرية وبتفترض انتظام الدورة، والإباضة ممكن تتغير بسبب التوتر أو المرض أو السفر. فلا يُعتمد عليها لمنع الحمل ولا لتأكيده.</p>
+    </details>
+    <details>
+      <summary>متى أراجع الطبيبة بخصوص الدورة؟</summary>
+      <p>راجعي الطبيبة لو الدورة غابت ثلاثة شهور متتالية، أو كانت شديدة الألم أو الغزارة، أو أقصر من 21 يوم أو أطول من 35 يوم بشكل متكرر، أو لو بتحاولي الحمل من فترة طويلة من غير نتيجة.</p>
+    </details>
+
+    <p class="note">تنبيه: المعلومات هنا للتثقيف فقط ولا تغني عن استشارة الطبيبة، والتواريخ تقديرية وليست وسيلة لمنع الحمل.</p>
+
+    <h2>حاسبات أخرى</h2>
+    <div class="related">
+      <a href="./bmi.html">السعرات و BMI</a>
+      <a href="./percent.html">حاسبة النسبة المئوية</a>
+      <a href="./loan.html">حاسبة القرض</a>
+      <a href="./salary.html">حاسبة صافي المرتب</a>
+      <a href="./invest.html">حاسبة الاستثمار</a>
+      <a href="./">كل الحاسبات</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a href="./#about">من نحن</a>
+    <a href="./#privacy">سياسة الخصوصية</a>
+    <a href="./#contact">اتصل بنا</a>
+  </div>
+  <p>احسبها صح - جميع الحقوق محفوظة © <span id="year-now">2026</span></p>
+</footer>
+
+<script>
+/* احسبها صح - دوال مشتركة لكل الحاسبات */
+(function () {
+  'use strict';
+
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+  // يحوّل أي رقم مكتوب بالعربي أو فيه فواصل إلى رقم عادي
+  function toNumber(value) {
+    if (value === null || value === undefined) return NaN;
+    var s = String(value)
+      .replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); })
+      .replace(/[٫]/g, '.')
+      .replace(/[,٬،\s]/g, '');
+    if (s === '') return NaN;
+    return Number(s);
+  }
+
+  // تنسيق الأرقام: 1,234,567
+  function fmt(n, digits) {
+    if (!isFinite(n)) return '—';
+    return Number(n).toLocaleString('en-US', {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
+    });
+  }
+
+  // يضيف فواصل الآلاف تلقائيًا وقت الكتابة في خانة المبلغ
+  function liveGrouping(input) {
+    input.addEventListener('input', function () {
+      var raw = input.value.replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); });
+      var cleaned = raw.replace(/[^0-9.]/g, '');
+      var parts = cleaned.split('.');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      input.value = parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var y = document.getElementById('year-now');
+    if (y) y.textContent = new Date().getFullYear();
+  });
+
+  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var H = window.Hasba;
+  var $ = function (id) { return document.getElementById(id); };
+  var DAY = 86400000;
+
+  function fm(d) {
+    var opts = { weekday: 'long', day: 'numeric', month: 'long' };
+    try { return d.toLocaleDateString('ar-EG-u-nu-latn', opts); }
+    catch (e) { return d.toLocaleDateString('ar', opts); }
+  }
+  function addDays(d, k) { var x = new Date(d.getTime()); x.setDate(x.getDate() + k); return x; }
+  function row(k, v) { return '<div class="line"><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
+
+  function clearAll() {
+    $('rNext').textContent = '—';
+    $('rRows').innerHTML = '';
+    $('cbar').style.display = 'none';
+    $('legend').style.display = 'none';
+  }
+
+  function calculate() {
+    var s = $('d').value;
+    var L = Math.round(H.toNumber($('l').value));
+    var P = Math.round(H.toNumber($('p').value));
+
+    var msg = '';
+    if (!s) msg = '';
+    else if (isNaN(L) || L < 20 || L > 45) msg = 'طول الدورة المعتاد بين 21 و35 يوم (الحد المقبول هنا 20 إلى 45).';
+    else if (isNaN(P) || P < 1 || P > 10) msg = 'مدة نزول الدم بين 1 و10 أيام.';
+    else if (P >= L) msg = 'مدة نزول الدم لازم تكون أقل من طول الدورة.';
+
+    var today = new Date(); today.setHours(12, 0, 0, 0);
+    var st = s ? new Date(s + 'T12:00:00') : null;
+    if (!msg && st && st.getTime() > today.getTime()) msg = 'التاريخ لازم يكون النهاردة أو قبله.';
+
+    $('err').textContent = msg;
+    if (!s || msg) { clearAll(); return; }
+
+    var next = addDays(st, L);
+    var ov = addDays(next, -14);
+    var fs = addDays(ov, -5), fe = addDays(ov, 1);
+    $('rNext').textContent = fm(next);
+
+    var rows = '';
+    var diff = Math.round((next.getTime() - today.getTime()) / DAY);
+    var cycleDay = Math.round((today.getTime() - st.getTime()) / DAY) + 1;
+    if (diff > 0) rows += row('المتبقي على الدورة', diff + ' يوم');
+    else if (diff === 0) rows += row('الدورة المتوقعة', 'النهاردة');
+    else rows += row('الدورة متأخرة عن الموعد المتوقع', Math.abs(diff) + ' يوم');
+    if (cycleDay >= 1 && cycleDay <= L) rows += row('النهاردة', 'اليوم رقم ' + cycleDay + ' من الدورة');
+    rows += row('🥚 يوم الإباضة المتوقع', fm(ov));
+    rows += row('💗 فترة الخصوبة', fm(fs) + ' ← ' + fm(fe));
+    rows += row('نهاية نزول الدم في الدورة القادمة', fm(addDays(next, P - 1)));
+    for (var k = 2; k <= 3; k++) rows += row('الدورة بعدها (' + k + ')', fm(addDays(st, L * (k + 0))));
+    $('rRows').innerHTML = rows;
+
+    // شريط الدورة
+    var ovDay = L - 14;                      // رقم يوم الإباضة داخل الدورة
+    var fStart = Math.max(ovDay - 5, P + 1); // بداية الخصوبة (لا تتداخل مع الدورة)
+    var fEnd = Math.min(ovDay + 1, L);
+    var segs = [
+      [P, '#ec4899'],
+      [Math.max(fStart - 1 - P, 0), '#5a6fa6'],
+      [Math.max(fEnd - fStart + 1, 0), '#16a34a'],
+      [Math.max(L - fEnd, 0), '#5a6fa6']
+    ];
+    var html = '';
+    segs.forEach(function (sg) {
+      if (sg[0] > 0) html += '<i style="width:' + (sg[0] / L * 100) + '%;background:' + sg[1] + '"></i>';
+    });
+    $('track').innerHTML = html;
+    $('tickEnd').textContent = 'يوم ' + L;
+    $('cbar').style.display = '';
+    $('legend').style.display = 'flex';
+    if (cycleDay >= 1 && cycleDay <= L) {
+      $('mark').style.display = '';
+      $('mark').style.right = ((cycleDay - 0.5) / L * 100) + '%';
+    } else {
+      $('mark').style.display = 'none';
+    }
+  }
+
+  ['d', 'l', 'p'].forEach(function (id) {
+    $(id).addEventListener('input', calculate);
+    $(id).addEventListener('change', calculate);
+  });
+  var yn = $('year-now'); if (yn) yn.textContent = new Date().getFullYear();
+  var dt = $('d');
+  if (dt) { var t = new Date(); dt.max = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+  calculate();
+})();
+</script>
+</body>
+</html>
