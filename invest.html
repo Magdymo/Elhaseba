@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>حاسبة الاستثمار: فائدة مركبة أو بسيطة بعائد شهري أو ربع سنوي | احسبها صح</title>
+<meta name="description" content="احسب أرباح استثمارك أو شهادتك بفائدة مركبة أو بسيطة، مع عائد شهري أو ربع سنوي، وقارن بين الحالات الأربع في جدول واحد مع شرح المعادلات ومثال بالأرقام.">
+<link rel="canonical" href="https://magdymo.github.io/Elhaseba/invest.html">
+<meta name="theme-color" content="#0a1a3c">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="احسبها صح">
+<meta property="og:title" content="حاسبة الاستثمار: فائدة مركبة وبسيطة | احسبها صح">
+<meta property="og:description" content="قارن بين الفائدة المركبة والبسيطة بعائد شهري أو ربع سنوي.">
+<meta property="og:url" content="https://magdymo.github.io/Elhaseba/invest.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* احسبها صح - التصميم المشترك لكل صفحات الحاسبات */
+:root {
+  --navy: #0a1a3c;
+  --navy-2: #12285a;
+  --paper: #f3f6fa;
+  --card: #ffffff;
+  --ink: #17213a;
+  --muted: #5b6784;
+  --line: #dde3ee;
+  --mint: #12a37f;
+  --mint-soft: #e3f6f0;
+  --amber: #f2b84b;
+  --danger: #c0392b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+a { color: var(--navy-2); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* الهيدر */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 18px;
+}
+.site-header .bar {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 22px;
+}
+.site-header nav a {
+  color: #cfd8ee;
+  text-decoration: none;
+  font-size: 15px;
+  margin-inline-start: 14px;
+}
+.site-header nav a:hover { color: #fff; }
+
+/* الصفحة */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+.crumbs {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.crumbs a { color: var(--muted); }
+
+h1 {
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 4px 0 6px;
+  color: var(--navy);
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 23px;
+  color: var(--navy);
+  margin: 34px 0 8px;
+  line-height: 1.6;
+}
+h3 { font-size: 19px; margin: 22px 0 4px; color: var(--navy-2); }
+p { margin: 0 0 14px; }
+
+/* صندوق التعريف */
+.definition {
+  background: var(--card);
+  border-inline-start: 5px solid var(--mint);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 0 0 22px;
+  box-shadow: 0 1px 0 var(--line);
+}
+.definition strong { color: var(--navy); }
+
+/* الحاسبة */
+.calc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .calc { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.field .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.row > select { flex: 0 0 110px; }
+
+input[type="text"], select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--ink);
+}
+input[type="text"]:focus, select:focus { border-color: var(--navy-2); background: #fff; }
+
+.seg {
+  display: flex;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg button {
+  flex: 1;
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 6px;
+  border: 0;
+  background: #fbfcfe;
+  color: var(--muted);
+  cursor: pointer;
+}
+.seg button + button { border-inline-start: 1.5px solid var(--line); }
+.seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  min-height: 22px;
+  margin: 0;
+}
+
+/* النتيجة */
+.result {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.result .label { color: #b9c6e6; font-size: 15px; }
+.result .big {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--amber);
+  word-break: break-word;
+}
+.result .big small { font-size: 18px; color: #fff; font-weight: 600; }
+.result dl { margin: 14px 0 0; }
+.result .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  font-size: 16px;
+}
+.result .line dt { color: #b9c6e6; }
+.result .line dd { margin: 0; font-weight: 700; }
+
+.bar-split {
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .15);
+  display: flex;
+  margin-top: 14px;
+}
+.bar-split i { display: block; height: 100%; }
+.bar-split .p { background: var(--mint); }
+.bar-split .i { background: var(--amber); }
+.legend { font-size: 13px; color: #b9c6e6; margin-top: 6px; display: flex; gap: 14px; }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 4px; }
+
+/* الجدول */
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 15px;
+  min-width: 480px;
+}
+th, td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+thead th { background: var(--mint-soft); color: var(--navy); position: sticky; top: 0; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.btn.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+
+/* المقال */
+.article ul, .article ol { padding-inline-start: 22px; margin: 0 0 14px; }
+.formula {
+  direction: ltr;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--navy-2);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 19px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+.example {
+  background: var(--mint-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 10px 0 14px;
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details[open] summary { margin-bottom: 6px; }
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 24px;
+}
+
+.ad-slot {
+  margin: 22px 0;
+  min-height: 90px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.related { display: flex; flex-wrap: wrap; gap: 8px; }
+.related a {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-size: 15px;
+}
+.related a:hover { border-color: var(--navy-2); }
+
+.site-footer {
+  background: var(--navy);
+  color: #b9c6e6;
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 14px;
+}
+.site-footer a { color: #fff; margin: 0 8px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  h1 { font-size: 25px; }
+  .result .big { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .site-header, .site-footer, .ad-slot, .btn { display: none; }
+}
+
+.table-wrap{max-height:340px;overflow:auto}
+.seg-label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "حاسبة الاستثمار بالفائدة المركبة والبسيطة",
+      "url": "https://magdymo.github.io/Elhaseba/invest.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ar",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما الفرق بين الفائدة المركبة والفائدة البسيطة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "في الفائدة البسيطة يُحسب العائد على أصل المبلغ فقط ولا يُضاف إليه، أما في المركبة فيُضاف العائد إلى المبلغ كل فترة، فيُحسب العائد التالي على المبلغ مع الأرباح السابقة، ولذلك يكبر المبلغ بسرعة أكبر مع الوقت." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل العائد الشهري أفضل من الربع سنوي؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "مع الفائدة المركبة يعطي التركيب الشهري قيمة نهائية أعلى قليلًا من الربع سنوي لنفس النسبة السنوية. أما مع الفائدة البسيطة فإجمالي الأرباح واحد في الحالتين، والفرق فقط في موعد استلام العائد." }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هو العائد السنوي الفعلي؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "هو النسبة التي تعكس أثر التركيب خلال السنة. مثلًا عائد 12% يُركَّب شهريًا يعطي نحو 12.68% فعليًا في السنة، ويُركَّب ربع سنويًا يعطي نحو 12.55%." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تخصم الحاسبة الضرائب أو الرسوم؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "لا، الأرقام قبل أي ضرائب أو رسوم أو مصاريف قد تفرضها الجهة التي تستثمر لديها، كما أن العائد المتوقع ليس مضمونًا في الاستثمارات المتغيرة." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل أستطيع إضافة مبلغ كل شهر؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "نعم، اكتب مبلغ الإضافة الشهرية وستُضاف في نهاية كل شهر وتبدأ في تحقيق العائد من الشهر التالي." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3XSZ8RL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="./">💰 احسبها صح</a>
+    <nav aria-label="روابط الموقع">
+      <a href="./">كل الحاسبات</a>
+      <a href="./#about">من نحن</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="crumbs"><a href="./">الرئيسية</a> › حاسبة الاستثمار</div>
+  <h1>حاسبة الاستثمار والعائد</h1>
+  <p class="lead">اختاري فائدة مركبة أو بسيطة، وعائد شهري أو ربع سنوي، وشوفي أرباحك وقيمة مالك في آخر المدة.</p>
+
+  <!-- التعريف بالحاسبة -->
+  <section class="definition" aria-label="تعريف الحاسبة">
+    <p><strong>حاسبة الاستثمار</strong> بتحسب لك كام هيبقى مبلغك بعد مدة معينة لو استثمرتيه بعائد سنوي ثابت. فيها نوعين من الحساب: <strong>الفائدة المركبة</strong> (العائد بيتضاف للمبلغ ويكسب عائد هو كمان)، و<strong>الفائدة البسيطة</strong> (العائد على أصل المبلغ بس ويتصرف لك دوريًا). وتقدري تختاري إن العائد يتحسب <strong>شهريًا</strong> أو <strong>كل 3 شهور</strong>. مفيدة لمقارنة الشهادات وأوعية الادخار قبل ما تقرري.</p>
+  </section>
+
+  <!-- الحاسبة -->
+  <section class="calc" aria-label="حاسبة الاستثمار">
+    <form id="invForm" autocomplete="off" onsubmit="return false">
+      <div class="field">
+        <label for="capital">المبلغ الأولي (جنيه)</label>
+        <input type="text" id="capital" inputmode="decimal" value="100,000">
+      </div>
+
+      <div class="field">
+        <label for="monthly">إضافة شهرية (جنيه) <span style="font-weight:400;color:var(--muted)">- اختياري</span></label>
+        <input type="text" id="monthly" inputmode="decimal" value="0">
+        <div class="hint">بتتضاف في آخر كل شهر وتبدأ تكسب من الشهر اللي بعده.</div>
+      </div>
+
+      <div class="field">
+        <label for="rate">العائد السنوي (%)</label>
+        <input type="text" id="rate" inputmode="decimal" value="12">
+      </div>
+
+      <div class="field">
+        <label for="term">المدة</label>
+        <div class="row">
+          <input type="text" id="term" inputmode="numeric" value="3">
+          <select id="unit" aria-label="وحدة المدة">
+            <option value="years" selected>سنة</option>
+            <option value="months">شهر</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="seg-label">نوع الفائدة</span>
+        <div class="seg" role="group" aria-label="نوع الفائدة">
+          <button type="button" id="tCompound" aria-pressed="true">مركبة</button>
+          <button type="button" id="tSimple" aria-pressed="false">بسيطة</button>
+        </div>
+        <div class="hint" id="typeHint"></div>
+      </div>
+
+      <div class="field">
+        <span class="seg-label" id="freqLabel">تركيب العائد</span>
+        <div class="seg" role="group" aria-label="دورية العائد">
+          <button type="button" id="fMonthly" aria-pressed="true">شهري</button>
+          <button type="button" id="fQuarterly" aria-pressed="false">ربع سنوي</button>
+        </div>
+      </div>
+
+      <p class="error" id="err" role="alert"></p>
+    </form>
+
+    <div class="result" aria-live="polite">
+      <div class="label" id="rMainLabel">القيمة النهائية</div>
+      <div class="big"><span id="rMain">—</span> <small>جنيه</small></div>
+
+      <div class="bar-split" aria-hidden="true">
+        <i class="p" id="barP" style="width:70%"></i>
+        <i class="i" id="barI" style="width:30%"></i>
+      </div>
+      <div class="legend">
+        <span><b style="background:var(--mint)"></b>ما أودعته</span>
+        <span><b style="background:var(--amber)"></b>الأرباح</span>
+      </div>
+
+      <dl>
+        <div class="line"><dt>إجمالي ما أودعته</dt><dd><span id="rDep">—</span> جنيه</dd></div>
+        <div class="line"><dt>إجمالي الأرباح</dt><dd><span id="rProfit">—</span> جنيه</dd></div>
+        <div class="line"><dt>نسبة الربح</dt><dd><span id="rPct">—</span></dd></div>
+        <div class="line"><dt id="rEffLabel">العائد السنوي الفعلي</dt><dd><span id="rEff">—</span></dd></div>
+        <div class="line" id="rowPay" style="display:none"><dt id="rPayLabel">العائد الدوري</dt><dd><span id="rPay">—</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- مقارنة -->
+  <h2>مقارنة الحالات الأربع</h2>
+  <p>بنفس المبلغ والعائد والمدة اللي كتبتيها فوق:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>الحالة</th><th>الأرباح</th><th>القيمة النهائية</th></tr></thead>
+      <tbody id="cmpRows"></tbody>
+    </table>
+  </div>
+
+  <!-- جدول سنوي -->
+  <h2>النمو سنة بسنة</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>السنة</th><th>ما أودعته</th><th>الأرباح</th><th>القيمة</th></tr></thead>
+      <tbody id="yearRows"></tbody>
+    </table>
+  </div>
+
+  <div class="ad-slot">مساحة إعلان (ضع كود AdSense هنا)</div>
+
+  <!-- المقال -->
+  <article class="article">
+    <h2>الفائدة البسيطة والمركبة: إيه الفرق؟</h2>
+
+    <h3>الفائدة البسيطة</h3>
+    <p>العائد بيتحسب على <strong>أصل المبلغ فقط</strong> طول المدة، ومش بيتضاف له. غالبًا بيتصرف لك دوريًا (كل شهر أو كل 3 شهور)، فمبلغك الأساسي بيفضل زي ما هو.</p>
+    <div class="formula">الأرباح = المبلغ × النسبة السنوية × عدد السنوات</div>
+
+    <h3>الفائدة المركبة</h3>
+    <p>العائد بيتضاف للمبلغ كل فترة، فالفترة اللي بعدها العائد بيتحسب على المبلغ <strong>مع الأرباح السابقة</strong>. وكل ما المدة طالت، الفرق عن البسيطة بيكبر.</p>
+    <div class="formula">القيمة النهائية = المبلغ × (1 + r ÷ m)<sup>m × t</sup></div>
+    <ul>
+      <li><strong>r</strong> = النسبة السنوية (مثلًا 0.12)</li>
+      <li><strong>m</strong> = عدد مرات التركيب في السنة: 12 للشهري، 4 للربع سنوي</li>
+      <li><strong>t</strong> = عدد السنوات</li>
+    </ul>
+
+    <h2>شهري ولا ربع سنوي؟</h2>
+    <ul>
+      <li><strong>مع المركبة:</strong> التركيب الشهري بيدي قيمة نهائية أعلى شوية من الربع سنوي، لأن الأرباح بتبدأ تكسب أسرع.</li>
+      <li><strong>مع البسيطة:</strong> إجمالي الأرباح واحد في الحالتين. الفرق بس في ميعاد وصول العائد إليك: مبلغ أصغر كل شهر، أو مبلغ أكبر كل 3 شهور.</li>
+    </ul>
+
+    <h2>مثال بالأرقام</h2>
+    <div class="example">
+      <p><strong>100,000 جنيه بعائد 12% سنويًا لمدة 3 سنوات:</strong></p>
+      <ul>
+        <li><strong>مركبة شهري:</strong> القيمة النهائية حوالي 143,077 جنيه (أرباح 43,077).</li>
+        <li><strong>مركبة ربع سنوي:</strong> حوالي 142,576 جنيه (أرباح 42,576).</li>
+        <li><strong>بسيطة (شهري أو ربع سنوي):</strong> أرباح 36,000 جنيه، يعني 136,000 جنيه في المجموع. العائد الدوري 1,000 جنيه شهريًا أو 3,000 جنيه كل 3 شهور.</li>
+      </ul>
+      <p>الفرق بين المركبة والبسيطة هنا حوالي 7,000 جنيه، وبيزيد كل ما المدة تطول.</p>
+    </div>
+
+    <h2>العائد السنوي الفعلي</h2>
+    <p>عائد 12% بتركيب شهري بيطلع فعليًا حوالي <strong>12.68%</strong> في السنة، وبتركيب ربع سنوي حوالي <strong>12.55%</strong>. الحاسبة بتعرضه لك فوق عشان تقارني بين العروض بنسبة واحدة.</p>
+
+    <h2>نصائح قبل ما تستثمري</h2>
+    <ul>
+      <li>اسألي الجهة: العائد بيتصرف لك ولا بيتضاف للمبلغ؟ ده بيحدد البسيطة ولا المركبة.</li>
+      <li>قارني بنسبة العائد الفعلي مش الاسمي بس.</li>
+      <li>خدي في اعتبارك التضخم عند مقارنة النتيجة بقيمة الجنيه اليوم.</li>
+      <li>اسألي عن الضرائب والرسوم وغرامات الاسترداد المبكر.</li>
+      <li>لا تستثمري مالًا هتحتاجينه على المدى القصير.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <details>
+      <summary>ما الفرق بين الفائدة المركبة والفائدة البسيطة؟</summary>
+      <p>في البسيطة العائد بيتحسب على أصل المبلغ فقط ومش بيتضاف له. في المركبة العائد بيتضاف للمبلغ كل فترة، فالعائد اللي بعده بيتحسب على المبلغ مع الأرباح السابقة، ولهذا بيكبر المبلغ أسرع مع الوقت.</p>
+    </details>
+    <details>
+      <summary>هل العائد الشهري أفضل من الربع سنوي؟</summary>
+      <p>مع المركبة، التركيب الشهري بيدي قيمة نهائية أعلى شوية لنفس النسبة. ومع البسيطة إجمالي الأرباح واحد، والفرق بس في موعد الاستلام.</p>
+    </details>
+    <details>
+      <summary>ما هو العائد السنوي الفعلي؟</summary>
+      <p>هو النسبة اللي بتعكس أثر التركيب خلال السنة. مثلًا 12% بتركيب شهري بتساوي حوالي 12.68% فعليًا، وبتركيب ربع سنوي حوالي 12.55%.</p>
+    </details>
+    <details>
+      <summary>هل تخصم الحاسبة الضرائب أو الرسوم؟</summary>
+      <p>لا، الأرقام قبل أي ضرائب أو رسوم أو مصاريف ممكن تفرضها الجهة اللي بتستثمري عندها، والعائد المتوقع ليس مضمونًا في الاستثمارات المتغيرة.</p>
+    </details>
+    <details>
+      <summary>هل أستطيع إضافة مبلغ كل شهر؟</summary>
+      <p>أيوه، اكتبي مبلغ الإضافة الشهرية وهتتضاف في آخر كل شهر وتبدأ تكسب من الشهر اللي بعده.</p>
+    </details>
+
+    <p class="note">تنبيه: الحاسبة دي أداة تقديرية للتوضيح فقط وليست نصيحة استثمارية. العوائد الفعلية بتختلف حسب الجهة وشروط المنتج، والأداء السابق لا يضمن النتائج المستقبلية.</p>
+
+    <h2>حاسبات أخرى</h2>
+    <div class="related">
+      <a href="./loan.html">حاسبة القرض</a>
+      <a href="./salary.html">حاسبة صافي المرتب</a>
+      <a href="./">كل الحاسبات</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a href="./#about">من نحن</a>
+    <a href="./#privacy">سياسة الخصوصية</a>
+    <a href="./#contact">اتصل بنا</a>
+  </div>
+  <p>احسبها صح - جميع الحقوق محفوظة © <span id="year-now">2026</span></p>
+</footer>
+
+<script>
+/* احسبها صح - دوال مشتركة لكل الحاسبات */
+(function () {
+  'use strict';
+
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+  // يحوّل أي رقم مكتوب بالعربي أو فيه فواصل إلى رقم عادي
+  function toNumber(value) {
+    if (value === null || value === undefined) return NaN;
+    var s = String(value)
+      .replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); })
+      .replace(/[٫]/g, '.')
+      .replace(/[,٬،\s]/g, '');
+    if (s === '') return NaN;
+    return Number(s);
+  }
+
+  // تنسيق الأرقام: 1,234,567
+  function fmt(n, digits) {
+    if (!isFinite(n)) return '—';
+    return Number(n).toLocaleString('en-US', {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
+    });
+  }
+
+  // يضيف فواصل الآلاف تلقائيًا وقت الكتابة في خانة المبلغ
+  function liveGrouping(input) {
+    input.addEventListener('input', function () {
+      var raw = input.value.replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); });
+      var cleaned = raw.replace(/[^0-9.]/g, '');
+      var parts = cleaned.split('.');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      input.value = parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var y = document.getElementById('year-now');
+    if (y) y.textContent = new Date().getFullYear();
+  });
+
+  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var H = window.Hasba;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var type = 'compound';   // compound | simple
+  var freq = 1;            // 1 = شهري ، 3 = ربع سنوي (بالشهور)
+
+  H.liveGrouping($('capital'));
+  H.liveGrouping($('monthly'));
+
+  function nz(x) { return isNaN(x) ? 0 : x; }
+
+  /* المحاكاة الشهرية:
+     مركبة: العائد يتجمّع كل شهر على الرصيد ويُضاف للرصيد في نهاية كل فترة (شهر أو 3 شهور).
+     بسيطة: العائد على أصل المبالغ المودعة فقط ويُصرف في نهاية كل فترة دون إعادة استثمار.
+     الإضافة الشهرية تتم في آخر كل شهر وتبدأ تكسب من الشهر التالي. */
+  function sim(P, m, R, n, kind, f) {
+    var r = R / 100 / 12, bal = P, acc = 0, dep = P, paid = 0;
+    var payouts = [], series = [];
+    for (var k = 1; k <= n; k++) {
+      if (kind === 'compound') {
+        acc += bal * r;
+        if (k % f === 0) { bal += acc; acc = 0; }
+        bal += m;
+      } else {
+        acc += dep * r;
+        if (k % f === 0) { paid += acc; payouts.push(acc); acc = 0; }
+      }
+      dep += m;
+      if (k % 12 === 0 || k === n) {
+        var v = kind === 'compound' ? bal + acc : dep + paid + acc;
+        series.push({ y: k / 12, dep: dep, val: v });
+      }
+    }
+    var finalVal;
+    if (kind === 'compound') finalVal = bal + acc;
+    else { paid += acc; finalVal = dep + paid; }
+    return { val: finalVal, dep: dep, profit: finalVal - dep, series: series, payouts: payouts };
+  }
+
+  function label(kind, f) {
+    return (kind === 'compound' ? 'مركبة ' : 'بسيطة ') + (f === 1 ? 'شهري' : 'ربع سنوي');
+  }
+
+  function setType(t) {
+    type = t;
+    $('tCompound').setAttribute('aria-pressed', t === 'compound');
+    $('tSimple').setAttribute('aria-pressed', t === 'simple');
+    $('freqLabel').textContent = t === 'compound' ? 'تركيب العائد (إضافته للمبلغ)' : 'صرف العائد';
+    $('typeHint').textContent = t === 'compound'
+      ? 'الأرباح بتتضاف للمبلغ وتكسب أرباح هي كمان.'
+      : 'الأرباح على أصل المبلغ بس وبتتصرف لك دوريًا.';
+    calculate();
+  }
+
+  function setFreq(f) {
+    freq = f;
+    $('fMonthly').setAttribute('aria-pressed', f === 1);
+    $('fQuarterly').setAttribute('aria-pressed', f === 3);
+    calculate();
+  }
+
+  function clearAll() {
+    ['rMain', 'rDep', 'rProfit', 'rPct', 'rEff', 'rPay'].forEach(function (id) { $(id).textContent = '—'; });
+    $('cmpRows').innerHTML = '';
+    $('yearRows').innerHTML = '';
+  }
+
+  function calculate() {
+    var P = nz(H.toNumber($('capital').value));
+    var m = nz(H.toNumber($('monthly').value));
+    var R = H.toNumber($('rate').value);
+    var t = H.toNumber($('term').value);
+    var n = Math.round($('unit').value === 'years' ? t * 12 : t);
+
+    var msg = '';
+    if (P < 0 || m < 0) msg = 'المبالغ لا تكون أقل من صفر.';
+    else if (P + m <= 0) msg = 'اكتبي المبلغ الأولي أو الإضافة الشهرية.';
+    else if (isNaN(R) || R < 0 || R > 100) msg = 'العائد السنوي لازم يكون بين 0 و 100.';
+    else if (!(n >= 1) || n > 600) msg = 'المدة لازم تكون من شهر واحد لحد 50 سنة.';
+    $('err').textContent = msg;
+    if (msg) { clearAll(); return; }
+
+    var s = sim(P, m, R, n, type, freq);
+
+    $('rMainLabel').textContent = type === 'compound' ? 'القيمة النهائية' : 'إجمالي ما تحصلين عليه (الأصل + العائد)';
+    $('rMain').textContent = H.fmt(s.val, 2);
+    $('rDep').textContent = H.fmt(s.dep, 2);
+    $('rProfit').textContent = H.fmt(s.profit, 2);
+    $('rPct').textContent = H.fmt(s.profit / s.dep * 100, 1) + '%';
+
+    var pPct = Math.max(0, Math.min(100, s.dep / s.val * 100));
+    $('barP').style.width = pPct + '%';
+    $('barI').style.width = (100 - pPct) + '%';
+
+    if (type === 'compound') {
+      var ppy = 12 / freq;
+      var eff = (Math.pow(1 + R / 100 / ppy, ppy) - 1) * 100;
+      $('rEffLabel').textContent = 'العائد السنوي الفعلي';
+      $('rEff').textContent = H.fmt(eff, 2) + '%';
+      $('rowPay').style.display = 'none';
+    } else {
+      $('rEffLabel').textContent = 'العائد السنوي (بدون تركيب)';
+      $('rEff').textContent = H.fmt(R, 2) + '%';
+      $('rowPay').style.display = '';
+      $('rPayLabel').textContent = freq === 1 ? 'العائد كل شهر' : 'العائد كل 3 شهور';
+      var po = s.payouts;
+      if (po.length === 0) {
+        $('rPay').textContent = '—';
+      } else {
+        var a = po[0], z = po[po.length - 1];
+        $('rPay').textContent = Math.abs(a - z) < 0.005
+          ? H.fmt(a, 2) + ' جنيه'
+          : 'من ' + H.fmt(a, 2) + ' إلى ' + H.fmt(z, 2) + ' جنيه';
+      }
+    }
+
+    // مقارنة الحالات الأربع
+    var cmp = '';
+    [['compound', 1], ['compound', 3], ['simple', 1], ['simple', 3]].forEach(function (c) {
+      var x = sim(P, m, R, n, c[0], c[1]);
+      var on = (c[0] === type && c[1] === freq) ? ' style="background:var(--mint-soft);font-weight:700"' : '';
+      cmp += '<tr' + on + '><td>' + label(c[0], c[1]) + '</td><td>' + H.fmt(x.profit, 0) +
+             '</td><td>' + H.fmt(x.val, 0) + '</td></tr>';
+    });
+    $('cmpRows').innerHTML = cmp;
+
+    // الجدول السنوي
+    var rows = '';
+    s.series.forEach(function (p) {
+      var yr = Math.abs(p.y - Math.round(p.y)) < 1e-9 ? String(Math.round(p.y)) : H.fmt(p.y, 1);
+      rows += '<tr><td>' + yr + '</td><td>' + H.fmt(p.dep, 0) + '</td><td>' + H.fmt(p.val - p.dep, 0) +
+              '</td><td>' + H.fmt(p.val, 0) + '</td></tr>';
+    });
+    $('yearRows').innerHTML = rows;
+  }
+
+  ['capital', 'monthly', 'rate', 'term'].forEach(function (id) { $(id).addEventListener('input', calculate); });
+  $('unit').addEventListener('change', calculate);
+  $('tCompound').addEventListener('click', function () { setType('compound'); });
+  $('tSimple').addEventListener('click', function () { setType('simple'); });
+  $('fMonthly').addEventListener('click', function () { setFreq(1); });
+  $('fQuarterly').addEventListener('click', function () { setFreq(3); });
+  var yn = $('year-now'); if (yn) yn.textContent = new Date().getFullYear();
+
+  setType('compound');
+})();
+</script>
+</body>
+</html>
