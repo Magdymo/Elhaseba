@@ -13,7 +13,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>حاسبة الدورة الشهرية والإباضة وأيام الخصوبة | احسبها صح</title>
-<meta name="description" content="احسبي موعد الدورة الشهرية القادمة ويوم الإباضة المتوقع وفترة الخصوبة من أول يوم في آخر دورة، مع شرح الحساب وأمثلة ومتى تراجعين الطبيبة.">
+<meta name="description" content="احسبي موعد الدورة الشهرية القادمة ويوم الإباضة المتوقع وفترة الخصوبة من أول يوم في آخر دورة، للدورة المنتظمة أو غير المنتظمة، مع شرح الحساب وأمثلة ومتى تراجعين الطبيبة.">
 <link rel="canonical" href="https://magdymo.github.io/Elhaseba/period.html">
 <meta name="theme-color" content="#0a1a3c">
 <link rel="manifest" href="./manifest.json">
@@ -370,6 +370,7 @@ details[open] summary { margin-bottom: 6px; }
 .cbar .ticks{display:flex;justify-content:space-between;font-size:12px;color:#b9c6e6;margin-top:4px}
 input[type="date"]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;color:var(--ink);min-height:46px}
 input[type="date"]:focus{border-color:var(--navy-2);background:#fff}
+.seg-label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
 .privacy-note{font-size:13px;color:var(--muted);margin:6px 0 0}
 </style>
 
@@ -384,7 +385,11 @@ input[type="date"]:focus{border-color:var(--navy-2);background:#fff}
       "applicationCategory": "HealthApplication",
       "operatingSystem": "Any",
       "inLanguage": "ar",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EGP"
+      }
     },
     {
       "@type": "FAQPage",
@@ -392,27 +397,50 @@ input[type="date"]:focus{border-color:var(--navy-2);background:#fff}
         {
           "@type": "Question",
           "name": "كيف أحسب موعد الدورة الشهرية القادمة؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "احسبي من أول يوم في آخر دورة، وأضيفي إليه طول دورتك بالأيام. مثلًا لو بدأت الدورة في 1 يناير وطول دورتك 28 يومًا فالدورة القادمة تبدأ في 29 يناير تقريبًا." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "احسبي من أول يوم في آخر دورة، وأضيفي إليه طول دورتك بالأيام. مثلًا لو بدأت الدورة في 1 يناير وطول دورتك 28 يومًا فالدورة القادمة تبدأ في 29 يناير تقريبًا."
+          }
         },
         {
           "@type": "Question",
           "name": "متى يحدث يوم الإباضة؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "غالبًا قبل موعد الدورة القادمة بنحو 14 يومًا، فمع دورة 28 يومًا تكون الإباضة قرابة اليوم الرابع عشر. وقد تختلف من دورة لأخرى ومن امرأة لأخرى." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "غالبًا قبل موعد الدورة القادمة بنحو 14 يومًا، فمع دورة 28 يومًا تكون الإباضة قرابة اليوم الرابع عشر. وقد تختلف من دورة لأخرى ومن امرأة لأخرى."
+          }
         },
         {
           "@type": "Question",
           "name": "ما هي فترة الخصوبة؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "هي الأيام التي يكون فيها احتمال الحمل أعلى، وتمتد من خمسة أيام قبل الإباضة إلى يوم بعدها، لأن الحيوان المنوي قد يعيش عدة أيام داخل الجسم، بينما تعيش البويضة نحو يوم واحد." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "هي الأيام التي يكون فيها احتمال الحمل أعلى، وتمتد من خمسة أيام قبل الإباضة إلى يوم بعدها، لأن الحيوان المنوي قد يعيش عدة أيام داخل الجسم، بينما تعيش البويضة نحو يوم واحد."
+          }
         },
         {
           "@type": "Question",
           "name": "هل تصلح الحاسبة وسيلة لمنع الحمل؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "لا، فالتواريخ تقديرية وتفترض انتظام الدورة، وقد تتغير الإباضة بسبب التوتر أو المرض أو السفر. ولا يُعتمد عليها لمنع الحمل ولا لتأكيده." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا، فالتواريخ تقديرية وتفترض انتظام الدورة، وقد تتغير الإباضة بسبب التوتر أو المرض أو السفر. ولا يُعتمد عليها لمنع الحمل ولا لتأكيده."
+          }
         },
         {
           "@type": "Question",
           "name": "متى أراجع الطبيبة بخصوص الدورة؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "راجعي الطبيبة إذا غابت الدورة ثلاثة أشهر متتالية، أو كانت شديدة الألم أو الغزارة، أو كانت أقصر من 21 يومًا أو أطول من 35 يومًا بشكل متكرر، أو إذا كنتِ تحاولين الحمل دون نتيجة لفترة طويلة." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "راجعي الطبيبة إذا غابت الدورة ثلاثة أشهر متتالية، أو كانت شديدة الألم أو الغزارة، أو كانت أقصر من 21 يومًا أو أطول من 35 يومًا بشكل متكرر، أو إذا كنتِ تحاولين الحمل دون نتيجة لفترة طويلة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ماذا لو كانت دورتي غير منتظمة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "سجّلي أقصر وأطول دورة في آخر 6 أشهر تقريبًا، فيظهر لك نطاق للدورة القادمة والإباضة والخصوبة بدل تاريخ واحد. النتيجة أقل دقة، ويفضل متابعة الطبيبة إذا استمر عدم الانتظام."
+          }
         }
       ]
     }
@@ -443,7 +471,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- التعريف بالحاسبة -->
   <section class="definition" aria-label="تعريف الحاسبة">
-    <p><strong>حاسبة الدورة الشهرية</strong> بتقدّر لك موعد <strong>الدورة القادمة</strong> و<strong>يوم الإباضة المتوقع</strong> و<strong>فترة الخصوبة</strong>، بناءً على أول يوم في آخر دورة وطول دورتك المعتاد. بتفيدك تتابعي دورتك وتستعدي لموعدها، أو تعرفي الأيام الأنسب لو بتحاولي الحمل. النتايج تقديرية وبتفترض إن دورتك منتظمة.</p>
+    <p><strong>حاسبة الدورة الشهرية</strong> بتقدّر لك موعد <strong>الدورة القادمة</strong> و<strong>يوم الإباضة المتوقع</strong> و<strong>فترة الخصوبة</strong>، بناءً على أول يوم في آخر دورة وطول دورتك المعتاد. بتفيدك تتابعي دورتك وتستعدي لموعدها، أو تعرفي الأيام الأنسب لو بتحاولي الحمل. تقدري تختاري <strong>دورة منتظمة</strong> (تاريخ تقريبي واحد) أو <strong>غير منتظمة</strong> (نطاقات من أقصر وأطول دورة). النتايج تقديرية في الحالتين.</p>
   </section>
 
   <!-- الحاسبة -->
@@ -455,9 +483,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="field">
-        <label for="l">طول الدورة (بالأيام)</label>
-        <input type="text" id="l" inputmode="numeric" value="28">
-        <div class="hint">من أول يوم نزول دم لحد اليوم اللي قبل أول يوم في الدورة الجاية. المعتاد من 21 لـ 35 يوم.</div>
+        <span class="seg-label">انتظام الدورة</span>
+        <div class="seg" role="group" aria-label="انتظام الدورة">
+          <button type="button" id="mReg" aria-pressed="true">منتظمة</button>
+          <button type="button" id="mIrr" aria-pressed="false">غير منتظمة</button>
+        </div>
+        <div class="hint" id="modeHint">طول دورتك قريب من نفس الرقم كل شهر.</div>
+      </div>
+
+      <div id="regBox">
+        <div class="field">
+          <label for="l">طول الدورة (بالأيام)</label>
+          <input type="text" id="l" inputmode="numeric" value="28">
+          <div class="hint">من أول يوم نزول دم لحد اليوم اللي قبل أول يوم في الدورة الجاية. المعتاد من 21 لـ 35 يوم.</div>
+        </div>
+      </div>
+
+      <div id="irrBox" style="display:none">
+        <div class="field">
+          <label for="ls">أقصر دورة سجلتيها (بالأيام)</label>
+          <input type="text" id="ls" inputmode="numeric" value="26">
+        </div>
+        <div class="field">
+          <label for="ll">أطول دورة سجلتيها (بالأيام)</label>
+          <input type="text" id="ll" inputmode="numeric" value="34">
+          <div class="hint">اكتبي أقصر وأطول دورة في آخر 6 شهور تقريبًا. كل ما سجلتي دورات أكتر، التوقع بيبقى أدق.</div>
+        </div>
       </div>
 
       <div class="field">
@@ -470,7 +521,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </form>
 
     <div class="result" aria-live="polite">
-      <div class="label">الدورة القادمة المتوقعة</div>
+      <div class="label" id="rLabel">الدورة القادمة المتوقعة</div>
       <div class="big txt"><span id="rNext">—</span></div>
 
       <div class="cbar" aria-hidden="true" id="cbar" style="display:none">
@@ -486,6 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <dl id="rRows"></dl>
+      <p class="legend" id="rNote" style="margin-top:10px"></p>
     </div>
   </section>
 
@@ -510,6 +562,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>نهاية نزول الدم في الدورة القادمة: حوالي <strong>2 فبراير</strong>.</li>
       </ul>
     </div>
+
+    <h2>لو دورتك غير منتظمة</h2>
+    <p>الدورة بتتعتبر غير منتظمة غالبًا لما طولها بيتغير كتير من شهر للتاني (الفرق بين أقصر وأطول دورة حوالي أسبوع أو أكتر)، أو لما بتغيب شهور. في الحالة دي مفيش تاريخ واحد دقيق، فالحاسبة بتديكي <strong>نطاقات</strong> بدل تاريخ واحد:</p>
+    <div class="formula">الدورة القادمة = من (أول يوم + أقصر دورة) إلى (أول يوم + أطول دورة)</div>
+    <div class="formula">الإباضة = من (أبكر دورة − 14) إلى (أبعد دورة − 14)</div>
+    <div class="example">
+      <p><strong>أول يوم في آخر دورة 1 يناير، وأقصر دورة 26 يوم وأطول دورة 34 يوم:</strong></p>
+      <ul>
+        <li>الدورة القادمة: من <strong>27 يناير</strong> إلى <strong>4 فبراير</strong>.</li>
+        <li>الإباضة المتوقعة: من <strong>13 يناير</strong> إلى <strong>21 يناير</strong>.</li>
+        <li>فترة الخصوبة: من <strong>8 يناير</strong> إلى <strong>22 يناير</strong> (فترة أطول لأن موعد الإباضة غير مؤكد).</li>
+      </ul>
+    </div>
+    <p>كل ما الفرق بين أقصر وأطول دورة زاد، النطاق اتسع وقلّت دقة التوقع. ممكن تستعيني باختبارات الإباضة أو تتابعي علامات الجسم، وتراجعي الطبيبة لتقييم الدورة لو كانت غير منتظمة بشكل مستمر.</p>
 
     <h2>نصايح لمتابعة الدورة</h2>
     <ul>
@@ -541,15 +607,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>راجعي الطبيبة لو الدورة غابت ثلاثة شهور متتالية، أو كانت شديدة الألم أو الغزارة، أو أقصر من 21 يوم أو أطول من 35 يوم بشكل متكرر، أو لو بتحاولي الحمل من فترة طويلة من غير نتيجة.</p>
     </details>
 
+    <details>
+      <summary>ماذا لو كانت دورتي غير منتظمة؟</summary>
+      <p>اختاري "غير منتظمة" واكتبي أقصر وأطول دورة سجلتيها في آخر 6 شهور تقريبًا، وهتظهر لك نطاقات للدورة القادمة والإباضة والخصوبة بدل تاريخ واحد. النتيجة أقل دقة، ويفضل متابعة الطبيبة لو عدم الانتظام مستمر.</p>
+    </details>
+
     <p class="note">تنبيه: المعلومات هنا للتثقيف فقط ولا تغني عن استشارة الطبيبة، والتواريخ تقديرية وليست وسيلة لمنع الحمل.</p>
 
     <h2>حاسبات أخرى</h2>
     <div class="related">
-      <a href="./bmi.html">السعرات و BMI</a>
-      <a href="./percent.html">حاسبة النسبة المئوية</a>
       <a href="./loan.html">حاسبة القرض</a>
       <a href="./salary.html">حاسبة صافي المرتب</a>
       <a href="./invest.html">حاسبة الاستثمار</a>
+      <a href="./bmi.html">السعرات و BMI</a>
+      <a href="./percent.html">حاسبة النسبة المئوية</a>
+      <a href="./calc.html">آلة حاسبة</a>
       <a href="./">كل الحاسبات</a>
     </div>
   </article>
@@ -617,6 +689,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var H = window.Hasba;
   var $ = function (id) { return document.getElementById(id); };
   var DAY = 86400000;
+  var irregular = false;
 
   function fm(d) {
     var opts = { weekday: 'long', day: 'numeric', month: 'long' };
@@ -625,24 +698,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   function addDays(d, k) { var x = new Date(d.getTime()); x.setDate(x.getDate() + k); return x; }
   function row(k, v) { return '<div class="line"><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
+  function daysBetween(a, b) { return Math.round((a.getTime() - b.getTime()) / DAY); }
+  function range(a, b) { return a.getTime() === b.getTime() ? fm(a) : 'من ' + fm(a) + ' إلى ' + fm(b); }
+
+  function setMode(irr) {
+    irregular = irr;
+    $('mReg').setAttribute('aria-pressed', !irr);
+    $('mIrr').setAttribute('aria-pressed', irr);
+    $('regBox').style.display = irr ? 'none' : '';
+    $('irrBox').style.display = irr ? '' : 'none';
+    $('modeHint').textContent = irr
+      ? 'طول دورتك بيتغير كتير من شهر لشهر، فهنديكي نطاقات بدل تاريخ واحد.'
+      : 'طول دورتك قريب من نفس الرقم كل شهر.';
+    calculate();
+  }
 
   function clearAll() {
     $('rNext').textContent = '—';
+    $('rLabel').textContent = irregular ? 'الدورة القادمة المتوقعة (نطاق)' : 'الدورة القادمة المتوقعة';
     $('rRows').innerHTML = '';
+    $('rNote').textContent = '';
     $('cbar').style.display = 'none';
     $('legend').style.display = 'none';
   }
 
   function calculate() {
     var s = $('d').value;
-    var L = Math.round(H.toNumber($('l').value));
     var P = Math.round(H.toNumber($('p').value));
+    var L = Math.round(H.toNumber($('l').value));
+    var S = Math.round(H.toNumber($('ls').value));
+    var M = Math.round(H.toNumber($('ll').value));
 
     var msg = '';
-    if (!s) msg = '';
-    else if (isNaN(L) || L < 20 || L > 45) msg = 'طول الدورة المعتاد بين 21 و35 يوم (الحد المقبول هنا 20 إلى 45).';
-    else if (isNaN(P) || P < 1 || P > 10) msg = 'مدة نزول الدم بين 1 و10 أيام.';
-    else if (P >= L) msg = 'مدة نزول الدم لازم تكون أقل من طول الدورة.';
+    if (s) {
+      if (!irregular) {
+        if (isNaN(L) || L < 20 || L > 45) msg = 'طول الدورة المعتاد بين 21 و35 يوم (الحد المقبول هنا 20 إلى 45).';
+      } else {
+        if (isNaN(S) || isNaN(M) || S < 20 || S > 60 || M < 20 || M > 60) msg = 'اكتبي أقصر وأطول دورة بالأيام (بين 20 و60).';
+        else if (M < S) msg = 'أطول دورة لازم تكون أكبر من أو تساوي أقصر دورة.';
+      }
+      if (!msg && (isNaN(P) || P < 1 || P > 10)) msg = 'مدة نزول الدم بين 1 و10 أيام.';
+      if (!msg && P >= (irregular ? S : L)) msg = 'مدة نزول الدم لازم تكون أقل من طول الدورة.';
+    }
 
     var today = new Date(); today.setHours(12, 0, 0, 0);
     var st = s ? new Date(s + 'T12:00:00') : null;
@@ -651,57 +748,85 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('err').textContent = msg;
     if (!s || msg) { clearAll(); return; }
 
-    var next = addDays(st, L);
-    var ov = addDays(next, -14);
-    var fs = addDays(ov, -5), fe = addDays(ov, 1);
-    $('rNext').textContent = fm(next);
+    var rows = '', note = '';
 
-    var rows = '';
-    var diff = Math.round((next.getTime() - today.getTime()) / DAY);
-    var cycleDay = Math.round((today.getTime() - st.getTime()) / DAY) + 1;
-    if (diff > 0) rows += row('المتبقي على الدورة', diff + ' يوم');
-    else if (diff === 0) rows += row('الدورة المتوقعة', 'النهاردة');
-    else rows += row('الدورة متأخرة عن الموعد المتوقع', Math.abs(diff) + ' يوم');
-    if (cycleDay >= 1 && cycleDay <= L) rows += row('النهاردة', 'اليوم رقم ' + cycleDay + ' من الدورة');
-    rows += row('🥚 يوم الإباضة المتوقع', fm(ov));
-    rows += row('💗 فترة الخصوبة', fm(fs) + ' ← ' + fm(fe));
-    rows += row('نهاية نزول الدم في الدورة القادمة', fm(addDays(next, P - 1)));
-    for (var k = 2; k <= 3; k++) rows += row('الدورة بعدها (' + k + ')', fm(addDays(st, L * (k + 0))));
-    $('rRows').innerHTML = rows;
+    if (!irregular) {
+      var next = addDays(st, L);
+      var ov = addDays(next, -14);
+      var fs = addDays(ov, -5), fe = addDays(ov, 1);
+      $('rLabel').textContent = 'الدورة القادمة المتوقعة';
+      $('rNext').textContent = fm(next);
 
-    // شريط الدورة
-    var ovDay = L - 14;                      // رقم يوم الإباضة داخل الدورة
-    var fStart = Math.max(ovDay - 5, P + 1); // بداية الخصوبة (لا تتداخل مع الدورة)
-    var fEnd = Math.min(ovDay + 1, L);
-    var segs = [
-      [P, '#ec4899'],
-      [Math.max(fStart - 1 - P, 0), '#5a6fa6'],
-      [Math.max(fEnd - fStart + 1, 0), '#16a34a'],
-      [Math.max(L - fEnd, 0), '#5a6fa6']
-    ];
-    var html = '';
-    segs.forEach(function (sg) {
-      if (sg[0] > 0) html += '<i style="width:' + (sg[0] / L * 100) + '%;background:' + sg[1] + '"></i>';
-    });
-    $('track').innerHTML = html;
-    $('tickEnd').textContent = 'يوم ' + L;
-    $('cbar').style.display = '';
-    $('legend').style.display = 'flex';
-    if (cycleDay >= 1 && cycleDay <= L) {
-      $('mark').style.display = '';
-      $('mark').style.right = ((cycleDay - 0.5) / L * 100) + '%';
+      var diff = daysBetween(next, today);
+      var cycleDay = daysBetween(today, st) + 1;
+      if (diff > 0) rows += row('المتبقي على الدورة', diff + ' يوم');
+      else if (diff === 0) rows += row('الدورة المتوقعة', 'النهاردة');
+      else rows += row('الدورة متأخرة عن الموعد المتوقع', Math.abs(diff) + ' يوم');
+      if (cycleDay >= 1 && cycleDay <= L) rows += row('النهاردة', 'اليوم رقم ' + cycleDay + ' من الدورة');
+      rows += row('🥚 يوم الإباضة المتوقع', fm(ov));
+      rows += row('💗 فترة الخصوبة', fm(fs) + ' ← ' + fm(fe));
+      rows += row('نهاية نزول الدم في الدورة القادمة', fm(addDays(next, P - 1)));
+      for (var k = 2; k <= 3; k++) rows += row('الدورة بعدها (' + k + ')', fm(addDays(st, L * k)));
+
+      // شريط الدورة
+      var ovDay = L - 14;
+      var fStart = Math.max(ovDay - 5, P + 1);
+      var fEnd = Math.min(ovDay + 1, L);
+      var segs = [
+        [P, '#ec4899'],
+        [Math.max(fStart - 1 - P, 0), '#5a6fa6'],
+        [Math.max(fEnd - fStart + 1, 0), '#16a34a'],
+        [Math.max(L - fEnd, 0), '#5a6fa6']
+      ];
+      var html = '';
+      segs.forEach(function (sg) {
+        if (sg[0] > 0) html += '<i style="width:' + (sg[0] / L * 100) + '%;background:' + sg[1] + '"></i>';
+      });
+      $('track').innerHTML = html;
+      $('tickEnd').textContent = 'يوم ' + L;
+      $('cbar').style.display = '';
+      $('legend').style.display = 'flex';
+      if (cycleDay >= 1 && cycleDay <= L) {
+        $('mark').style.display = '';
+        $('mark').style.right = ((cycleDay - 0.5) / L * 100) + '%';
+      } else {
+        $('mark').style.display = 'none';
+      }
     } else {
-      $('mark').style.display = 'none';
+      var a = addDays(st, S), b = addDays(st, M);
+      $('rLabel').textContent = 'الدورة القادمة المتوقعة (نطاق)';
+      $('rNext').textContent = range(a, b);
+
+      var dMin = daysBetween(a, today), dMax = daysBetween(b, today);
+      if (dMin > 0) rows += row('المتبقي على الدورة', 'من ' + dMin + ' إلى ' + dMax + ' يوم');
+      else if (dMax >= 0) rows += row('الدورة', 'داخل النطاق المتوقع دلوقتي');
+      else rows += row('الدورة متأخرة عن أطول دورة سجلتيها', Math.abs(dMax) + ' يوم');
+      rows += row('🥚 الإباضة المتوقعة', range(addDays(a, -14), addDays(b, -14)));
+      rows += row('💗 فترة الخصوبة', range(addDays(a, -19), addDays(b, -13)));
+      rows += row('الفرق بين أقصر وأطول دورة', (M - S) + ' يوم');
+
+      note = 'مع الدورة غير المنتظمة التواريخ دي نطاقات تقريبية، والإباضة ممكن تتغير من شهر لشهر.';
+      if (M - S >= 8) note += ' الفرق كبير بين أقصر وأطول دورة، فالتوقع أقل دقة. ممكن تستعيني باختبارات الإباضة، وراجعي الطبيبة لتقييم الدورة.';
+      if (S < 21 || M > 35) note += ' الدورات الأقصر من 21 يوم أو الأطول من 35 يوم لو بتتكرر تستاهل مراجعة الطبيبة.';
+      if (dMax < 0) note += ' لو الدورة متأخرة وفيه احتمال حمل، ممكن تعملي اختبار حمل أو تستشيري الطبيبة.';
+
+      $('cbar').style.display = 'none';
+      $('legend').style.display = 'none';
     }
+
+    $('rRows').innerHTML = rows;
+    $('rNote').textContent = note;
   }
 
-  ['d', 'l', 'p'].forEach(function (id) {
+  ['d', 'l', 'ls', 'll', 'p'].forEach(function (id) {
     $(id).addEventListener('input', calculate);
     $(id).addEventListener('change', calculate);
   });
+  $('mReg').addEventListener('click', function () { setMode(false); });
+  $('mIrr').addEventListener('click', function () { setMode(true); });
   var yn = $('year-now'); if (yn) yn.textContent = new Date().getFullYear();
   var dt = $('d');
-  if (dt) { var t = new Date(); dt.max = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+  if (dt) { var t0 = new Date(); dt.max = t0.getFullYear() + '-' + ('0' + (t0.getMonth() + 1)).slice(-2) + '-' + ('0' + t0.getDate()).slice(-2); }
   calculate();
 })();
 </script>

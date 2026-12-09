@@ -434,7 +434,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- التعريف بالحاسبة -->
   <section class="definition" aria-label="تعريف الحاسبة">
-    <p><strong>حاسبة صافي المرتب</strong> هي أداة بتحسب لك <strong>المبلغ اللي بيوصلك فعلًا</strong> بعد ما تتخصم من مرتبك الإجمالي التأمينات الاجتماعية وضريبة كسب العمل وصندوق الشهداء. بتفيدك لما تقارني عرض وظيفة بعرض تاني، أو تعرفي مرتبك الجديد بعد الزيادة، أو تخططي ميزانيتك الشهرية.</p>
+    <p><strong>حاسبة صافي المرتب</strong> هي أداة بتحسب لك <strong>المبلغ اللي بيوصلك فعلًا</strong> بعد ما تتخصم من مرتبك الإجمالي التأمينات الاجتماعية وضريبة كسب العمل وصندوق الشهداء. بتفيدك لما تقارن عرض وظيفة بعرض تاني، أو تعرف مرتبك الجديد بعد الزيادة، أو تخطط ميزانيتك الشهرية.</p>
   </section>
 
   <!-- الحاسبة -->
@@ -448,7 +448,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="field">
         <label for="insw">الأجر التأميني (جنيه) <span style="font-weight:400;color:var(--muted)">- اختياري</span></label>
         <input type="text" id="insw" inputmode="decimal" placeholder="سيبه فاضي لو بيساوي المرتب">
-        <div class="hint">موجود في شهادة التأمينات أو كشف المرتب. لو ما تعرفوش اتركيه فاضي.</div>
+        <div class="hint">موجود في شهادة التأمينات أو كشف المرتب. لو ما تعرفوش اتركه فاضي.</div>
       </div>
 
       <div class="field">
@@ -559,7 +559,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>أسئلة شائعة</h2>
     <details>
       <summary>هل نتيجة الحاسبة هي نفس الصافي في كشف مرتبي؟</summary>
-      <p>النتيجة تقدير قريب. ممكن الصافي الفعلي يختلف بسبب البدلات المعفاة، أو تقسيم المرتب بين أساسي ومتغير، أو طريقة الاحتساب في جهة عملك. راجعي قسم الحسابات للرقم الدقيق.</p>
+      <p>النتيجة تقدير قريب. ممكن الصافي الفعلي يختلف بسبب البدلات المعفاة، أو تقسيم المرتب بين أساسي ومتغير، أو طريقة الاحتساب في جهة عملك. راجع قسم الحسابات للرقم الدقيق.</p>
     </details>
     <details>
       <summary>ما الفرق بين المرتب الإجمالي والأجر التأميني؟</summary>
@@ -583,6 +583,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>حاسبات أخرى</h2>
     <div class="related">
       <a href="./loan.html">حاسبة القرض</a>
+      <a href="./invest.html">حاسبة الاستثمار</a>
+      <a href="./bmi.html">السعرات و BMI</a>
+      <a href="./percent.html">حاسبة النسبة المئوية</a>
+      <a href="./calc.html">آلة حاسبة</a>
+      <a href="./period.html">حاسبة الدورة الشهرية</a>
       <a href="./">كل الحاسبات</a>
     </div>
   </article>
@@ -687,7 +692,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (isNaN(other)) other = 0;
 
     var msg = '';
-    if (!(G > 0)) msg = 'اكتبي المرتب الشهري الإجمالي.';
+    if (!(G > 0)) msg = 'اكتب المرتب الشهري الإجمالي.';
     else if (!isNaN(W) && W > G) msg = 'الأجر التأميني لا يزيد عن المرتب الإجمالي.';
     else if (other < 0) msg = 'الخصومات الأخرى لا تكون أقل من صفر.';
     $('err').textContent = msg;

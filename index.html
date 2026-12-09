@@ -58,6 +58,7 @@ article{background:var(--card);color:var(--txt);border-radius:22px;padding:18px;
 article h3{margin:.2em 0;font-size:1.1rem}article h4{margin:1em 0 .2em}article p,article li{font-size:.95rem}
 footer{text-align:center;padding:18px 12px 30px;font-size:.85rem;color:#c8d0e6}
 footer a{color:var(--gold);margin:0 8px;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links a{padding:8px 14px;border:1.5px solid var(--navy2);border-radius:30px;color:var(--bg);text-decoration:none;font-size:.9rem;background:#f4f6fb}
 #inst{display:none;margin:8px auto 0;padding:8px 16px;border:0;border-radius:20px;background:var(--gold);color:var(--bg);font-weight:700;font-family:inherit}
 </style>
 </head>
@@ -75,6 +76,19 @@ footer a{color:var(--gold);margin:0 8px;text-decoration:none}
   <div class="card" id="panel"></div>
   <div class="ad" id="ad">مساحة إعلان (ضع كود AdSense هنا)</div>
   <article id="art"></article>
+  <section class="card" id="pages" style="margin-top:14px">
+    <h2>الحاسبات في صفحات مستقلة</h2>
+    <p class="note" style="margin-top:0">كل حاسبة ليها صفحة كاملة بالشرح والأمثلة والأسئلة الشائعة:</p>
+    <div class="links">
+      <a href="loan.html">حاسبة القرض</a>
+      <a href="salary.html">حاسبة صافي المرتب</a>
+      <a href="invest.html">حاسبة الاستثمار</a>
+      <a href="bmi.html">السعرات و BMI</a>
+      <a href="percent.html">حاسبة النسبة المئوية</a>
+      <a href="calc.html">آلة حاسبة</a>
+      <a href="period.html">حاسبة الدورة الشهرية</a>
+    </div>
+  </section>
 </main>
 <footer>
   <a href="#about">من نحن</a><a href="#privacy">سياسة الخصوصية</a><a href="#contact">اتصل بنا</a>
@@ -86,11 +100,12 @@ footer a{color:var(--gold);margin:0 8px;text-decoration:none}
 const CONFIG={
   CONTACT_EMAIL:'magdymo863@gmail.com',
   INS_RATE:0.11,          // نسبة تأمينات الموظف
-  INS_MIN:2300,           // الحد الأدنى للأجر التأميني الشهري
-  INS_MAX:16700,          // الحد الأقصى للأجر التأميني الشهري
+  INS_MIN:2700,           // الحد الأدنى للأجر التأميني الشهري (2026)
+  INS_MAX:16700,          // الحد الأقصى للأجر التأميني الشهري (2026)
   PERSONAL_EXEMPT:20000,  // الإعفاء الشخصي السنوي
+  MARTYRS:0.0005,         // صندوق الشهداء (من إجمالي المرتب)
   BRACKETS:[[40000,0],[55000,.10],[70000,.15],[200000,.20],[400000,.225],[1200000,.25],[Infinity,.275]],
-  TAX_UPDATED:'راجع الأرقام قبل الاعتماد عليها'
+  TAX_UPDATED:'حدود التأمينات هنا لسنة 2026 وبتتغير في يناير 2027، فللحساب الأدق افتح صفحة صافي المرتب'
 };
 
 const $=s=>document.querySelector(s);
@@ -130,8 +145,8 @@ salary:{n:'حاسبة المرتب',i:'💵',
  c(){const g=v('s_g'),d=v('s_d'),e=v('s_e'),x=v('s_x');if(g<=0)return warn('أدخل المرتب الشهري.');
   const ab=g/30*d,ins=Math.min(Math.max(g,CONFIG.INS_MIN),CONFIG.INS_MAX)*CONFIG.INS_RATE;
   const taxable=Math.max(g-ab+e-ins,0)*12-CONFIG.PERSONAL_EXEMPT,tax=taxable>0?annualTax(taxable)/12:0;
-  const net=g-ab+e-x-ins-tax;
-  return box([['خصم الغياب','- '+f(ab,0)],['الإضافي والحوافز','+ '+f(e,0)],['التأمينات الاجتماعية','- '+f(ins,0)],['ضريبة كسب العمل (شهريًا)','- '+f(tax,0)],['خصومات أخرى','- '+f(x,0)],['صافي سنوي تقريبي',f(net*12,0)]],'صافي المرتب: '+f(net,0)+' جنيه')+warn('حساب تقريبي مبسّط (يفترض أن المرتب كله أجر تأميني). '+CONFIG.TAX_UPDATED+'.')},
+  const mart=g*CONFIG.MARTYRS,net=g-ab+e-x-ins-tax-mart;
+  return box([['خصم الغياب','- '+f(ab,0)],['الإضافي والحوافز','+ '+f(e,0)],['التأمينات الاجتماعية','- '+f(ins,0)],['ضريبة كسب العمل (شهريًا)','- '+f(tax,0)],['صندوق الشهداء','- '+f(mart,0)],['خصومات أخرى','- '+f(x,0)],['صافي سنوي تقريبي',f(net*12,0)]],'صافي المرتب: '+f(net,0)+' جنيه')+warn('حساب تقريبي مبسّط (يفترض أن المرتب كله أجر تأميني). '+CONFIG.TAX_UPDATED+'.')},
  a:`<h3>كيف يُحسب صافي المرتب في مصر؟</h3><p>صافي المرتب = المرتب الإجمالي − التأمينات الاجتماعية − ضريبة كسب العمل − أي خصومات أخرى + الإضافي والحوافز.</p><p>يتحمل الموظف نسبة من الأجر التأميني (الأساسي والمتغير) بين حد أدنى وحد أقصى تحدده الدولة وتتغير سنويًا. أما الضريبة فتُحسب على الدخل السنوي بعد خصم الإعفاء الشخصي والتأمينات، وفق شرائح تصاعدية تبدأ من 0%.</p><h4>لماذا يختلف صافيك عن الحاسبة؟</h4><ul><li>اختلاف تقسيم المرتب بين أساسي ومتغير.</li><li>وجود بدلات أو مزايا معفاة.</li><li>تغيّر حدود التأمينات والشرائح كل عام.</li></ul><p class="note">راجع قسم الحسابات في شركتك للتأكد من الرقم الدقيق.</p>`},
 
 /* ---------- الاستثمار ---------- */
@@ -176,18 +191,35 @@ calc:{n:'آلة حاسبة',i:'🧮',
 
 /* ---------- الدورة الشهرية ---------- */
 cycle:{n:'الدورة الشهرية',i:'🌸',
- h:fld('c_d','أول يوم في آخر دورة','').replace('type="text" inputmode="decimal"','type="date"')+fld('c_l','طول الدورة (يوم)','28')+fld('c_p','مدة الدورة نفسها (يوم)','5'),
- c(){const s=$('#c_d').value,L=Math.round(v('c_l')),P=Math.round(v('c_p'));if(!s)return warn('اختاري تاريخ أول يوم في آخر دورة.');
-  if(L<20||L>45)return warn('طول الدورة المعتاد بين 21 و35 يومًا (الحد المقبول 20-45).');
-  const D=(d,k)=>{const x=new Date(d.getTime());x.setDate(x.getDate()+k);return x},fm=d=>d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
-  const st=new Date(s+'T12:00:00'),next=D(st,L),ov=D(next,-14);let list='';
-  for(let k=1;k<=3;k++){const n=D(st,L*k);list+=`<div class="row"><span>الدورة ${k}</span><b>${fm(n)}</b></div>`}
-  return `<div class="res"><div class="big">الدورة القادمة: ${fm(next)}</div>
+ h:sel('c_r','انتظام الدورة',[['r','منتظمة'],['i','غير منتظمة']])+
+   fld('c_d','أول يوم في آخر دورة','').replace('type="text" inputmode="decimal"','type="date"')+
+   '<div id="c_reg">'+fld('c_l','طول الدورة (يوم)','28')+'</div>'+
+   '<div id="c_irr" style="display:none">'+fld('c_s','أقصر دورة سجلتيها (يوم)','26')+fld('c_m','أطول دورة سجلتيها (يوم)','34')+'</div>'+
+   fld('c_p','مدة الدورة نفسها (يوم)','5'),
+ c(){const irr=$('#c_r').value==='i';$('#c_reg').style.display=irr?'none':'';$('#c_irr').style.display=irr?'':'none';
+  const s=$('#c_d').value,P=Math.round(v('c_p'));if(!s)return warn('اختاري تاريخ أول يوم في آخر دورة.');
+  const D=(d,k)=>{const x=new Date(d.getTime());x.setDate(x.getDate()+k);return x},fm=d=>{const o={weekday:'long',day:'numeric',month:'long'};try{return d.toLocaleDateString('ar-EG-u-nu-latn',o)}catch(e){return d.toLocaleDateString('ar',o)}};
+  const st=new Date(s+'T12:00:00'),today=new Date();today.setHours(12,0,0,0);
+  if(st>today)return warn('التاريخ لازم يكون النهاردة أو قبله.');
+  if(!irr){const L=Math.round(v('c_l'));
+   if(L<20||L>45)return warn('طول الدورة المعتاد بين 21 و35 يومًا (الحد المقبول 20-45).');
+   const next=D(st,L),ov=D(next,-14);let list='';
+   for(let k=1;k<=3;k++){const n=D(st,L*k);list+=`<div class="row"><span>الدورة ${k}</span><b>${fm(n)}</b></div>`}
+   return `<div class="res"><div class="big">الدورة القادمة: ${fm(next)}</div>
   <div class="row"><span>🥚 يوم الإباضة المتوقع</span><b>${fm(ov)}</b></div>
   <div class="row"><span>💗 فترة الخصوبة</span><b>${fm(D(ov,-5))} ← ${fm(D(ov,1))}</b></div>
   <div class="row"><span>نهاية الدورة القادمة تقريبًا</span><b>${fm(D(next,P-1))}</b></div>${list}</div>`+
-  warn('التواريخ تقديرية وتفترض انتظام الدورة، وليست وسيلة لمنع الحمل. إن كانت دورتك غير منتظمة أو تأخرت كثيرًا فاستشيري الطبيبة.')},
- a:`<h3>كيف تُحسب الدورة والإباضة؟</h3><p>تُحسب الدورة من أول يوم نزول دم إلى اليوم السابق لأول يوم في الدورة التالية، وطولها المعتاد بين 21 و35 يومًا. تحدث الإباضة غالبًا قبل موعد الدورة القادمة بنحو 14 يومًا، وتمتد فترة الخصوبة من خمسة أيام قبلها إلى يوم بعدها، لأن الحيوان المنوي قد يعيش عدة أيام داخل الجسم.</p><h4>نصائح</h4><ul><li>دوّني بداية كل دورة لعدة أشهر لتعرفي متوسطك الحقيقي.</li><li>التوتر والسفر والرضاعة وتغيّر الوزن قد تُغيّر موعد الدورة.</li><li>راجعي الطبيبة إذا غابت الدورة ثلاثة أشهر أو كانت شديدة الألم أو الغزارة.</li></ul><p class="note">المعلومات للتثقيف فقط ولا تغني عن الاستشارة الطبية.</p>`}
+  warn('التواريخ تقديرية وتفترض انتظام الدورة، وليست وسيلة لمنع الحمل. إن كانت دورتك غير منتظمة فاختاري "غير منتظمة" أو استشيري الطبيبة.')}
+  const S=Math.round(v('c_s')),M=Math.round(v('c_m'));
+  if(S<20||S>60||M<20||M>60)return warn('اكتبي أقصر وأطول دورة بالأيام (بين 20 و60).');
+  if(M<S)return warn('أطول دورة لازم تكون أكبر من أو تساوي أقصر دورة.');
+  const a=D(st,S),b=D(st,M),rg=(x,y)=>x.getTime()===y.getTime()?fm(x):'من '+fm(x)+' إلى '+fm(y);
+  return `<div class="res"><div class="big">الدورة القادمة: ${rg(a,b)}</div>
+  <div class="row"><span>🥚 الإباضة المتوقعة</span><b>${rg(D(a,-14),D(b,-14))}</b></div>
+  <div class="row"><span>💗 فترة الخصوبة</span><b>${rg(D(a,-19),D(b,-13))}</b></div>
+  <div class="row"><span>الفرق بين أقصر وأطول دورة</span><b>${M-S} يوم</b></div></div>`+
+  warn('مع الدورة غير المنتظمة التواريخ دي نطاقات تقريبية والإباضة ممكن تتغير من شهر لشهر.'+(M-S>=8?' الفرق كبير بين أقصر وأطول دورة فالتوقع أقل دقة، فيفضل استشارة الطبيبة.':'')+' وليست وسيلة لمنع الحمل.')},
+ a:`<h3>كيف تُحسب الدورة والإباضة؟</h3><p>تُحسب الدورة من أول يوم نزول دم إلى اليوم السابق لأول يوم في الدورة التالية، وطولها المعتاد بين 21 و35 يومًا. تحدث الإباضة غالبًا قبل موعد الدورة القادمة بنحو 14 يومًا، وتمتد فترة الخصوبة من خمسة أيام قبلها إلى يوم بعدها، لأن الحيوان المنوي قد يعيش عدة أيام داخل الجسم.</p><h4>لو دورتك غير منتظمة</h4><p>اختاري "غير منتظمة" واكتبي أقصر وأطول دورة سجلتيها في آخر 6 أشهر تقريبًا، فتظهر لك نطاقات بدل تاريخ واحد. كلما اتسع الفرق بينهما قلّت دقة التوقع، ويفضل مراجعة الطبيبة إذا استمر عدم الانتظام.</p><h4>نصائح</h4><ul><li>دوّني بداية كل دورة لعدة أشهر لتعرفي متوسطك الحقيقي.</li><li>التوتر والسفر والرضاعة وتغيّر الوزن قد تُغيّر موعد الدورة.</li><li>راجعي الطبيبة إذا غابت الدورة ثلاثة أشهر أو كانت شديدة الألم أو الغزارة.</li></ul><p class="note">المعلومات للتثقيف فقط ولا تغني عن الاستشارة الطبية.</p>`}
 };
 
 const pages={
