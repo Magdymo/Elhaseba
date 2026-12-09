@@ -12,8 +12,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>حاسبة الاستثمار: فائدة مركبة أو بسيطة بعائد شهري أو ربع سنوي | احسبها صح</title>
-<meta name="description" content="احسب أرباح استثمارك أو شهادتك بفائدة مركبة أو بسيطة، مع عائد شهري أو ربع سنوي، وقارن بين الحالات الأربع في جدول واحد مع شرح المعادلات ومثال بالأرقام.">
+<title>حاسبة الفائدة المركبة والبسيطة: عائد شهري أو ربع سنوي</title>
+<meta name="description" content="احسب أرباح استثمارك أو شهادة الادخار بالفائدة المركبة أو البسيطة، مع عائد شهري أو ربع سنوي، وقارن بين الحالات الأربع، مع العائد السنوي الفعلي ومثال بالأرقام.">
 <link rel="canonical" href="https://magdymo.github.io/Elhaseba/invest.html">
 <meta name="theme-color" content="#0a1a3c">
 <link rel="manifest" href="./manifest.json">
@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="احسبها صح">
-<meta property="og:title" content="حاسبة الاستثمار: فائدة مركبة وبسيطة | احسبها صح">
+<meta property="og:title" content="حاسبة الفائدة المركبة والبسيطة | احسبها صح">
 <meta property="og:description" content="قارن بين الفائدة المركبة والبسيطة بعائد شهري أو ربع سنوي.">
 <meta property="og:url" content="https://magdymo.github.io/Elhaseba/invest.html">
 
@@ -372,12 +372,16 @@ details[open] summary { margin-bottom: 6px; }
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "حاسبة الاستثمار بالفائدة المركبة والبسيطة",
+      "name": "حاسبة الفائدة المركبة والبسيطة",
       "url": "https://magdymo.github.io/Elhaseba/invest.html",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "ar",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EGP"
+      }
     },
     {
       "@type": "FAQPage",
@@ -385,27 +389,42 @@ details[open] summary { margin-bottom: 6px; }
         {
           "@type": "Question",
           "name": "ما الفرق بين الفائدة المركبة والفائدة البسيطة؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "في الفائدة البسيطة يُحسب العائد على أصل المبلغ فقط ولا يُضاف إليه، أما في المركبة فيُضاف العائد إلى المبلغ كل فترة، فيُحسب العائد التالي على المبلغ مع الأرباح السابقة، ولذلك يكبر المبلغ بسرعة أكبر مع الوقت." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "في الفائدة البسيطة يُحسب العائد على أصل المبلغ فقط ولا يُضاف إليه، أما في المركبة فيُضاف العائد إلى المبلغ كل فترة، فيُحسب العائد التالي على المبلغ مع الأرباح السابقة، ولذلك يكبر المبلغ بسرعة أكبر مع الوقت."
+          }
         },
         {
           "@type": "Question",
           "name": "هل العائد الشهري أفضل من الربع سنوي؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "مع الفائدة المركبة يعطي التركيب الشهري قيمة نهائية أعلى قليلًا من الربع سنوي لنفس النسبة السنوية. أما مع الفائدة البسيطة فإجمالي الأرباح واحد في الحالتين، والفرق فقط في موعد استلام العائد." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مع الفائدة المركبة يعطي التركيب الشهري قيمة نهائية أعلى قليلًا من الربع سنوي لنفس النسبة السنوية. أما مع الفائدة البسيطة فإجمالي الأرباح واحد في الحالتين، والفرق فقط في موعد استلام العائد."
+          }
         },
         {
           "@type": "Question",
           "name": "ما هو العائد السنوي الفعلي؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "هو النسبة التي تعكس أثر التركيب خلال السنة. مثلًا عائد 12% يُركَّب شهريًا يعطي نحو 12.68% فعليًا في السنة، ويُركَّب ربع سنويًا يعطي نحو 12.55%." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "هو النسبة التي تعكس أثر التركيب خلال السنة. مثلًا عائد 12% يُركَّب شهريًا يعطي نحو 12.68% فعليًا في السنة، ويُركَّب ربع سنويًا يعطي نحو 12.55%."
+          }
         },
         {
           "@type": "Question",
           "name": "هل تخصم الحاسبة الضرائب أو الرسوم؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "لا، الأرقام قبل أي ضرائب أو رسوم أو مصاريف قد تفرضها الجهة التي تستثمر لديها، كما أن العائد المتوقع ليس مضمونًا في الاستثمارات المتغيرة." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا، الأرقام قبل أي ضرائب أو رسوم أو مصاريف قد تفرضها الجهة التي تستثمر لديها، كما أن العائد المتوقع ليس مضمونًا في الاستثمارات المتغيرة."
+          }
         },
         {
           "@type": "Question",
           "name": "هل أستطيع إضافة مبلغ كل شهر؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "نعم، اكتب مبلغ الإضافة الشهرية وستُضاف في نهاية كل شهر وتبدأ في تحقيق العائد من الشهر التالي." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، اكتب مبلغ الإضافة الشهرية وستُضاف في نهاية كل شهر وتبدأ في تحقيق العائد من الشهر التالي."
+          }
         }
       ]
     }
@@ -431,7 +450,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
   <div class="crumbs"><a href="./">الرئيسية</a> › حاسبة الاستثمار</div>
-  <h1>حاسبة الاستثمار والعائد</h1>
+  <h1>حاسبة الفائدة المركبة والبسيطة</h1>
   <p class="lead">اختار فائدة مركبة أو بسيطة، وعائد شهري أو ربع سنوي، وشوف أرباحك وقيمة مالك في آخر المدة.</p>
 
   <!-- التعريف بالحاسبة -->

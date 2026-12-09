@@ -11,8 +11,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبة القرض الشهري بالعربي: احسب القسط والفوائد | احسبها صح</title>
-<meta name="description" content="حاسبة قرض مجانية بنتيجة فورية: اعرف القسط الشهري وإجمالي الفوائد وجدول السداد بالفائدة المتناقصة أو الثابتة، مع شرح المعادلة ومثال بالأرقام.">
+<title>حاسبة القرض الشخصي: القسط الشهري وجدول السداد | احسبها صح</title>
+<meta name="description" content="احسب قسط القرض الشخصي أو قرض السيارة شهريًا بالفائدة المتناقصة أو الثابتة، مع إجمالي الفوائد وجدول السداد كامل، وشرح الفرق بينهم ومثال بالأرقام.">
 <link rel="canonical" href="https://magdymo.github.io/Elhaseba/loan.html">
 <meta name="theme-color" content="#0a1a3c">
 <link rel="manifest" href="./manifest.json">
@@ -22,7 +22,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="احسبها صح">
-<meta property="og:title" content="حاسبة القرض الشهري بالعربي | احسبها صح">
+<meta property="og:title" content="حاسبة القرض الشخصي والأقساط الشهرية | احسبها صح">
 <meta property="og:description" content="احسب القسط الشهري وإجمالي الفوائد وجدول السداد لأي قرض بالفائدة المتناقصة أو الثابتة.">
 <meta property="og:url" content="https://magdymo.github.io/Elhaseba/loan.html">
 
@@ -369,12 +369,16 @@ details[open] summary { margin-bottom: 6px; }
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "حاسبة القرض الشهري",
+      "name": "حاسبة القرض الشخصي والأقساط الشهرية",
       "url": "https://magdymo.github.io/Elhaseba/loan.html",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "ar",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EGP"
+      }
     },
     {
       "@type": "FAQPage",
@@ -382,27 +386,42 @@ details[open] summary { margin-bottom: 6px; }
         {
           "@type": "Question",
           "name": "ما الفرق بين الفائدة المتناقصة والفائدة الثابتة؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "في الفائدة المتناقصة تُحسب الفائدة كل شهر على المبلغ المتبقي فقط، فتقل الفائدة مع كل قسط. في الفائدة الثابتة تُحسب على أصل المبلغ طوال المدة، فتكون إجمالي الفوائد أعلى لنفس النسبة المعلنة." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "في الفائدة المتناقصة تُحسب الفائدة كل شهر على المبلغ المتبقي فقط، فتقل الفائدة مع كل قسط. في الفائدة الثابتة تُحسب على أصل المبلغ طوال المدة، فتكون إجمالي الفوائد أعلى لنفس النسبة المعلنة."
+          }
         },
         {
           "@type": "Question",
           "name": "هل نتيجة الحاسبة هي القسط النهائي الذي سيطلبه البنك؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "النتيجة تقدير قريب. قد يضيف البنك مصاريف إدارية أو تأمينًا أو رسومًا أخرى، وقد يحسب الفائدة بطريقة مختلفة قليلًا. اطلب من البنك دائمًا جدول السداد الرسمي." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "النتيجة تقدير قريب. قد يضيف البنك مصاريف إدارية أو تأمينًا أو رسومًا أخرى، وقد يحسب الفائدة بطريقة مختلفة قليلًا. اطلب من البنك دائمًا جدول السداد الرسمي."
+          }
         },
         {
           "@type": "Question",
           "name": "كيف أقلل إجمالي الفوائد على القرض؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "قلّل مدة القرض، أو ادفع مبالغ إضافية من وقت لآخر إن كان البنك يسمح بذلك دون غرامة، أو قارن بين أكثر من بنك على نفس المبلغ والمدة." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "قلّل مدة القرض، أو ادفع مبالغ إضافية من وقت لآخر إن كان البنك يسمح بذلك دون غرامة، أو قارن بين أكثر من بنك على نفس المبلغ والمدة."
+          }
         },
         {
           "@type": "Question",
           "name": "كم يجب أن يكون القسط من دخلي؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "كثير من الجهات تفضّل ألا تزيد جميع الأقساط الشهرية عن ثلث الدخل تقريبًا، وكلما قلّت النسبة كان الأمر أكثر أمانًا لميزانيتك." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "كثير من الجهات تفضّل ألا تزيد جميع الأقساط الشهرية عن ثلث الدخل تقريبًا، وكلما قلّت النسبة كان الأمر أكثر أمانًا لميزانيتك."
+          }
         },
         {
           "@type": "Question",
           "name": "هل أستطيع استخدام الحاسبة لقرض سيارة أو قرض شخصي؟",
-          "acceptedAnswer": { "@type": "Answer", "text": "نعم، الحاسبة تصلح لأي قرض بقسط شهري ثابت مثل القرض الشخصي وقرض السيارة وقرض التمويل العقاري، طالما تعرف المبلغ ونسبة الفائدة السنوية والمدة." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، الحاسبة تصلح لأي قرض بقسط شهري ثابت مثل القرض الشخصي وقرض السيارة وقرض التمويل العقاري، طالما تعرف المبلغ ونسبة الفائدة السنوية والمدة."
+          }
         }
       ]
     }
@@ -428,7 +447,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
   <div class="crumbs"><a href="./">الرئيسية</a> › حاسبة القرض</div>
-  <h1>حاسبة القرض الشهري</h1>
+  <h1>حاسبة القرض الشخصي والأقساط الشهرية</h1>
   <p class="lead">اكتب المبلغ ونسبة الفائدة والمدة، وهتشوف القسط الشهري وإجمالي الفوائد وجدول السداد فورًا.</p>
 
   <!-- التعريف بالحاسبة -->
