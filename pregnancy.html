@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>حاسبة الحمل وموعد الولادة وعمر الحمل بالأسابيع | احسبها صح</title>
+<meta name="description" content="احسبي موعد الولادة المتوقع وعمر الحمل بالأسابيع والأيام من أول يوم في آخر دورة أو تاريخ الحمل، مع مواعيد الأثلاث الثلاثة وفترات الفحوصات التقريبية وأمثلة.">
+<link rel="canonical" href="https://magdymo.github.io/Elhaseba/pregnancy.html">
+<meta name="theme-color" content="#0a1a3c">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="احسبها صح">
+<meta property="og:title" content="حاسبة الحمل وموعد الولادة | احسبها صح">
+<meta property="og:description" content="اعرفي موعد ولادتك المتوقع وعمر حملك بالأسابيع.">
+<meta property="og:url" content="https://magdymo.github.io/Elhaseba/pregnancy.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* احسبها صح - التصميم المشترك لكل صفحات الحاسبات */
+:root {
+  --navy: #0a1a3c;
+  --navy-2: #12285a;
+  --paper: #f3f6fa;
+  --card: #ffffff;
+  --ink: #17213a;
+  --muted: #5b6784;
+  --line: #dde3ee;
+  --mint: #12a37f;
+  --mint-soft: #e3f6f0;
+  --amber: #f2b84b;
+  --danger: #c0392b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+a { color: var(--navy-2); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* الهيدر */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 18px;
+}
+.site-header .bar {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 22px;
+}
+.site-header nav a {
+  color: #cfd8ee;
+  text-decoration: none;
+  font-size: 15px;
+  margin-inline-start: 14px;
+}
+.site-header nav a:hover { color: #fff; }
+
+/* الصفحة */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+.crumbs {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.crumbs a { color: var(--muted); }
+
+h1 {
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 4px 0 6px;
+  color: var(--navy);
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 23px;
+  color: var(--navy);
+  margin: 34px 0 8px;
+  line-height: 1.6;
+}
+h3 { font-size: 19px; margin: 22px 0 4px; color: var(--navy-2); }
+p { margin: 0 0 14px; }
+
+/* صندوق التعريف */
+.definition {
+  background: var(--card);
+  border-inline-start: 5px solid var(--mint);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 0 0 22px;
+  box-shadow: 0 1px 0 var(--line);
+}
+.definition strong { color: var(--navy); }
+
+/* الحاسبة */
+.calc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .calc { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.field .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.row > select { flex: 0 0 110px; }
+
+input[type="text"], select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--ink);
+}
+input[type="text"]:focus, select:focus { border-color: var(--navy-2); background: #fff; }
+
+.seg {
+  display: flex;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg button {
+  flex: 1;
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 6px;
+  border: 0;
+  background: #fbfcfe;
+  color: var(--muted);
+  cursor: pointer;
+}
+.seg button + button { border-inline-start: 1.5px solid var(--line); }
+.seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  min-height: 22px;
+  margin: 0;
+}
+
+/* النتيجة */
+.result {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.result .label { color: #b9c6e6; font-size: 15px; }
+.result .big {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--amber);
+  word-break: break-word;
+}
+.result .big small { font-size: 18px; color: #fff; font-weight: 600; }
+.result dl { margin: 14px 0 0; }
+.result .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  font-size: 16px;
+}
+.result .line dt { color: #b9c6e6; }
+.result .line dd { margin: 0; font-weight: 700; }
+
+.bar-split {
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .15);
+  display: flex;
+  margin-top: 14px;
+}
+.bar-split i { display: block; height: 100%; }
+.bar-split .p { background: var(--mint); }
+.bar-split .i { background: var(--amber); }
+.legend { font-size: 13px; color: #b9c6e6; margin-top: 6px; display: flex; gap: 14px; }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 4px; }
+
+/* الجدول */
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 15px;
+  min-width: 480px;
+}
+th, td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+thead th { background: var(--mint-soft); color: var(--navy); position: sticky; top: 0; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.btn.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+
+/* المقال */
+.article ul, .article ol { padding-inline-start: 22px; margin: 0 0 14px; }
+.formula {
+  direction: ltr;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--navy-2);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 19px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+.example {
+  background: var(--mint-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 10px 0 14px;
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details[open] summary { margin-bottom: 6px; }
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 24px;
+}
+
+.ad-slot {
+  margin: 22px 0;
+  min-height: 90px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.related { display: flex; flex-wrap: wrap; gap: 8px; }
+.related a {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-size: 15px;
+}
+.related a:hover { border-color: var(--navy-2); }
+
+.site-footer {
+  background: var(--navy);
+  color: #b9c6e6;
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 14px;
+}
+.site-footer a { color: #fff; margin: 0 8px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  h1 { font-size: 25px; }
+  .result .big { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .site-header, .site-footer, .ad-slot, .btn { display: none; }
+}
+
+.seg-label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.result .big.txt{font-size:28px;line-height:1.6}
+.cbar{position:relative;margin-top:20px}
+.cbar .track{display:flex;height:12px;border-radius:99px;overflow:hidden}
+.cbar .track i{display:block;height:100%}
+.cbar .mark{position:absolute;top:-9px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #fff;transform:translateX(50%)}
+.cbar .ticks{display:flex;justify-content:space-between;font-size:12px;color:#b9c6e6;margin-top:4px}
+input[type="date"]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;color:var(--ink);min-height:46px}
+input[type="date"]:focus{border-color:var(--navy-2);background:#fff}
+.privacy-note{font-size:13px;color:var(--muted);margin:6px 0 0}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "حاسبة الحمل وموعد الولادة",
+      "url": "https://magdymo.github.io/Elhaseba/pregnancy.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ar",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف يُحسب موعد الولادة المتوقع؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "بقاعدة نيجيل: نضيف 280 يومًا (40 أسبوعًا) إلى أول يوم في آخر دورة شهرية، على افتراض أن الدورة 28 يومًا. وإذا كان طول دورتك مختلفًا نعدّل الموعد بفرق الأيام عن 28." }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أحسب موعد الولادة من تاريخ الحمل أو الإباضة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "نضيف 266 يومًا (38 أسبوعًا) إلى تاريخ الحمل أو الإباضة. وهي نفس نتيجة الحساب من آخر دورة عند دورة طولها 28 يومًا." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تلد الحامل في موعد الولادة المتوقع بالضبط؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "نسبة قليلة فقط من السيدات، حوالي 5% تقريبًا، تلد في اليوم المتوقع نفسه. أغلب الولادات تحدث خلال أسبوعين قبل الموعد أو بعده، والموعد تقدير وليس تاريخًا مؤكدًا." }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي الأثلاث الثلاثة للحمل؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "الثلث الأول من الأسبوع 1 إلى 13، والثلث الثاني من الأسبوع 14 إلى 27، والثلث الثالث من الأسبوع 28 حتى الولادة." }
+        },
+        {
+          "@type": "Question",
+          "name": "ماذا لو كانت دورتي غير منتظمة أو لا أتذكر تاريخ آخر دورة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "في هذه الحالة يكون تقدير موعد الولادة بالموجات فوق الصوتية (السونار) عند الطبيبة أدق من الحساب بتاريخ الدورة، لذلك اعتمدي على تقدير الطبيبة." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3XSZ8RL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="./">💰 احسبها صح</a>
+    <nav aria-label="روابط الموقع">
+      <a href="./">كل الحاسبات</a>
+      <a href="./#about">من نحن</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="crumbs"><a href="./">الرئيسية</a> › حاسبة الحمل وموعد الولادة</div>
+  <h1>حاسبة الحمل وموعد الولادة</h1>
+  <p class="lead">اختاري طريقة الحساب وهتعرفي موعد الولادة المتوقع وعمر حملك بالأسابيع.</p>
+
+  <!-- التعريف بالحاسبة -->
+  <section class="definition" aria-label="تعريف الحاسبة">
+    <p><strong>حاسبة الحمل</strong> بتقدّر لك <strong>موعد الولادة المتوقع</strong> و<strong>عمر الحمل</strong> بالأسابيع والأيام، بناءً على <strong>أول يوم في آخر دورة شهرية</strong> أو على <strong>تاريخ الحمل أو الإباضة</strong>. كمان بتعرفك بداية كل <strong>ثلث</strong> من الحمل وفترات الفحوصات التقريبية. مدة الحمل الكاملة حوالي <strong>40 أسبوع</strong> (280 يوم) من أول يوم في آخر دورة.</p>
+  </section>
+
+  <!-- الحاسبة -->
+  <section class="calc" aria-label="حاسبة الحمل وموعد الولادة">
+    <form id="pgForm" autocomplete="off" onsubmit="return false">
+      <div class="field">
+        <span class="seg-label">طريقة الحساب</span>
+        <div class="seg" role="group" aria-label="طريقة الحساب">
+          <button type="button" id="mLmp" aria-pressed="true">آخر دورة</button>
+          <button type="button" id="mConc" aria-pressed="false">تاريخ الحمل</button>
+        </div>
+        <div class="hint" id="modeHint"></div>
+      </div>
+
+      <div class="field">
+        <label for="d" id="dLabel">أول يوم في آخر دورة</label>
+        <input type="date" id="d">
+      </div>
+
+      <div class="field" id="cycBox">
+        <label for="l">طول دورتك المعتاد (بالأيام)</label>
+        <input type="text" id="l" inputmode="numeric" value="28">
+        <div class="hint">لو دورتك 28 يوم سيبيها زي ما هي. لو غير منتظمة أو مش متأكدة، الأدق تقدير الطبيبة بالسونار.</div>
+      </div>
+
+      <p class="error" id="err" role="alert"></p>
+      <p class="privacy-note">التواريخ بتتحسب في متصفحك بس، ومش بتتحفظ ولا بتتبعت لأي جهة.</p>
+    </form>
+
+    <div class="result" aria-live="polite">
+      <div class="label">موعد الولادة المتوقع</div>
+      <div class="big txt"><span id="rEdd">—</span></div>
+
+      <div class="cbar" id="cbar" aria-hidden="true" style="display:none">
+        <div class="track">
+          <i style="width:32.5%;background:#f472b6"></i>
+          <i style="width:35%;background:#a78bfa"></i>
+          <i style="width:32.5%;background:#60a5fa"></i>
+        </div>
+        <div class="mark" id="mark"></div>
+        <div class="ticks"><span>الأسبوع 1</span><span>40</span></div>
+      </div>
+      <div class="legend" id="legend" style="display:none;flex-wrap:wrap">
+        <span><b style="background:#f472b6"></b>الثلث الأول</span>
+        <span><b style="background:#a78bfa"></b>الثاني</span>
+        <span><b style="background:#60a5fa"></b>الثالث</span>
+        <span><b style="background:#fff"></b>النهاردة</span>
+      </div>
+
+      <dl id="rRows"></dl>
+      <p class="legend" id="rNote" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <div class="ad-slot">مساحة إعلان (ضع كود AdSense هنا)</div>
+
+  <!-- المقال -->
+  <article class="article">
+    <h2>إزاي بيتحسب موعد الولادة؟</h2>
+    <p>بتتحسب مدة الحمل من <strong>أول يوم في آخر دورة شهرية</strong>، حتى لو الحمل نفسه بيبدأ بعدها بحوالي أسبوعين (وقت الإباضة). والمدة الكاملة <strong>280 يوم = 40 أسبوع</strong>. اسم الطريقة دي قاعدة نيجيل:</p>
+    <div class="formula">موعد الولادة = أول يوم في آخر دورة + 280 يوم</div>
+    <p>القاعدة بتفترض إن دورتك 28 يوم. لو دورتك أطول أو أقصر، بنعدّل الموعد بفرق الأيام:</p>
+    <div class="formula">موعد الولادة = أول يوم في آخر دورة + 280 + (طول دورتك − 28)</div>
+    <p>ولو عارفة تاريخ الحمل أو الإباضة بالظبط (مثلًا متابعة إباضة أو حقن مجهري)، فالحساب بيبقى:</p>
+    <div class="formula">موعد الولادة = تاريخ الحمل + 266 يوم</div>
+
+    <h2>أسابيع الحمل والأثلاث</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>المرحلة</th><th>الأسابيع</th></tr></thead>
+        <tbody>
+          <tr><td>الثلث الأول</td><td>من 1 إلى 13</td></tr>
+          <tr><td>الثلث الثاني</td><td>من 14 إلى 27</td></tr>
+          <tr><td>الثلث الثالث</td><td>من 28 لحد الولادة</td></tr>
+          <tr><td>الحمل مكتمل المدة</td><td>من 37 أسبوع (والأغلب 39 إلى 41)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>مثال بالأرقام</h2>
+    <div class="example">
+      <p><strong>أول يوم في آخر دورة: 1 يناير 2027، وطول الدورة 28 يوم:</strong></p>
+      <ul>
+        <li>موعد الولادة المتوقع: 1 يناير + 280 يوم = <strong>8 أكتوبر 2027</strong>.</li>
+        <li>بداية الثلث الثاني (الأسبوع 14): <strong>9 أبريل 2027</strong>.</li>
+        <li>بداية الثلث الثالث (الأسبوع 28): <strong>16 يوليو 2027</strong>.</li>
+        <li>اكتمال الحمل (37 أسبوع): <strong>17 سبتمبر 2027</strong>.</li>
+      </ul>
+      <p>ولو كانت الإباضة يوم 15 يناير فالحساب من تاريخ الحمل (15 يناير + 266 يوم) بيدي نفس موعد الولادة، 8 أكتوبر. ولو الدورة 32 يوم بيتأخر الموعد 4 أيام، أي 12 أكتوبر.</p>
+    </div>
+
+    <h2>نقاط مهمة</h2>
+    <ul>
+      <li><strong>الموعد تقدير مش تاريخ مؤكد:</strong> نسبة قليلة (حوالي 5% تقريبًا) بتولد في اليوم نفسه، وأغلب الولادات بتحصل في خلال أسبوعين قبل الموعد أو بعده.</li>
+      <li><strong>السونار بيعدّل التقدير:</strong> الطبيبة ممكن تعدّل الموعد حسب قياسات السونار، خصوصًا في الدورة غير المنتظمة أو لو التاريخ مش مؤكد.</li>
+      <li><strong>مواعيد الفحوصات تقريبية:</strong> الحاسبة بتعرض فترات شائعة (مثل فحص الشفافية في الأسابيع 11 إلى 13 والسونار التفصيلي في 18 إلى 22 واختبار سكر الحمل في 24 إلى 28). مواعيدك الفعلية بتحددها طبيبتك.</li>
+      <li><strong>لو أي علامة غير مطمئنة</strong> (نزيف، ألم شديد، نقص حركة الجنين بعد الأسبوع المعتاد لإحساسها) كلمي الطبيبة أو اطلبي الطوارئ فورًا، ومتستنيش موعدك.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <details>
+      <summary>كيف يُحسب موعد الولادة المتوقع؟</summary>
+      <p>بقاعدة نيجيل: بنضيف 280 يوم (40 أسبوع) لأول يوم في آخر دورة، على افتراض إن الدورة 28 يوم. ولو طول دورتك مختلف بنعدّل الموعد بفرق الأيام عن 28.</p>
+    </details>
+    <details>
+      <summary>كيف أحسب موعد الولادة من تاريخ الحمل أو الإباضة؟</summary>
+      <p>بنضيف 266 يوم (38 أسبوع) لتاريخ الحمل أو الإباضة. وهي نفس نتيجة الحساب من آخر دورة لو دورتك 28 يوم.</p>
+    </details>
+    <details>
+      <summary>هل تلد الحامل في موعد الولادة المتوقع بالضبط؟</summary>
+      <p>نسبة قليلة بس، حوالي 5% تقريبًا. أغلب الولادات بتحصل خلال أسبوعين قبل الموعد أو بعده، والموعد تقدير مش تاريخ مؤكد.</p>
+    </details>
+    <details>
+      <summary>ما هي الأثلاث الثلاثة للحمل؟</summary>
+      <p>الثلث الأول من الأسبوع 1 إلى 13، والثاني من 14 إلى 27، والثالث من 28 لحد الولادة.</p>
+    </details>
+    <details>
+      <summary>ماذا لو كانت دورتي غير منتظمة أو لا أتذكر تاريخ آخر دورة؟</summary>
+      <p>في الحالة دي تقدير الطبيبة بالسونار أدق من الحساب بتاريخ الدورة، فاعتمدي على اللي تقوله لك.</p>
+    </details>
+
+    <p class="note">تنبيه: الحاسبة دي للتثقيف فقط وليست تشخيصًا ولا بديلًا عن متابعة الطبيبة. تأكيد الحمل ومتابعته بتتم عند الطبيبة.</p>
+
+    <h2>حاسبات أخرى</h2>
+    <div class="related">
+      <a href="./loan.html">حاسبة القرض</a>
+      <a href="./salary.html">حاسبة صافي المرتب</a>
+      <a href="./invest.html">حاسبة الاستثمار</a>
+      <a href="./bmi.html">السعرات و BMI</a>
+      <a href="./percent.html">حاسبة النسبة المئوية</a>
+      <a href="./calc.html">آلة حاسبة</a>
+      <a href="./period.html">حاسبة الدورة الشهرية</a>
+      <a href="./">كل الحاسبات</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a href="./#about">من نحن</a>
+    <a href="./#privacy">سياسة الخصوصية</a>
+    <a href="./#contact">اتصل بنا</a>
+  </div>
+  <p>احسبها صح - جميع الحقوق محفوظة © <span id="year-now">2026</span></p>
+</footer>
+
+<script>
+/* احسبها صح - دوال مشتركة لكل الحاسبات */
+(function () {
+  'use strict';
+
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+  // يحوّل أي رقم مكتوب بالعربي أو فيه فواصل إلى رقم عادي
+  function toNumber(value) {
+    if (value === null || value === undefined) return NaN;
+    var s = String(value)
+      .replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); })
+      .replace(/[٫]/g, '.')
+      .replace(/[,٬،\s]/g, '');
+    if (s === '') return NaN;
+    return Number(s);
+  }
+
+  // تنسيق الأرقام: 1,234,567
+  function fmt(n, digits) {
+    if (!isFinite(n)) return '—';
+    return Number(n).toLocaleString('en-US', {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
+    });
+  }
+
+  // يضيف فواصل الآلاف تلقائيًا وقت الكتابة في خانة المبلغ
+  function liveGrouping(input) {
+    input.addEventListener('input', function () {
+      var raw = input.value.replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); });
+      var cleaned = raw.replace(/[^0-9.]/g, '');
+      var parts = cleaned.split('.');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      input.value = parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var y = document.getElementById('year-now');
+    if (y) y.textContent = new Date().getFullYear();
+  });
+
+  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var H = window.Hasba;
+  var $ = function (id) { return document.getElementById(id); };
+  var DAY = 86400000;
+  var mode = 'lmp'; // lmp | conc
+
+  function fm(d, withYear) {
+    var o = { weekday: 'long', day: 'numeric', month: 'long' };
+    if (withYear) o.year = 'numeric';
+    try { return d.toLocaleDateString('ar-EG-u-nu-latn', o); }
+    catch (e) { return d.toLocaleDateString('ar', o); }
+  }
+  function addDays(d, k) { var x = new Date(d.getTime()); x.setDate(x.getDate() + k); return x; }
+  function daysBetween(a, b) { return Math.round((a.getTime() - b.getTime()) / DAY); }
+  function row(k, v) { return '<div class="line"><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
+  function ga(days) { return Math.floor(days / 7) + ' أسبوع و ' + (days % 7) + ' يوم'; }
+
+  function setMode(m) {
+    mode = m;
+    $('mLmp').setAttribute('aria-pressed', m === 'lmp');
+    $('mConc').setAttribute('aria-pressed', m === 'conc');
+    $('dLabel').textContent = m === 'lmp' ? 'أول يوم في آخر دورة' : 'تاريخ الحمل أو الإباضة';
+    $('cycBox').style.display = m === 'lmp' ? '' : 'none';
+    $('modeHint').textContent = m === 'lmp'
+      ? 'الأكتر استخدامًا: أول يوم نزول دم في آخر دورة قبل الحمل.'
+      : 'لو عارفة تاريخ الإباضة أو الحمل أو نقل الأجنة بدقة.';
+    calculate();
+  }
+
+  function clearAll() {
+    $('rEdd').textContent = '—';
+    $('rRows').innerHTML = '';
+    $('rNote').textContent = '';
+    $('cbar').style.display = 'none';
+    $('legend').style.display = 'none';
+  }
+
+  function calculate() {
+    var s = $('d').value;
+    var L = Math.round(H.toNumber($('l').value));
+    var today = new Date(); today.setHours(12, 0, 0, 0);
+    var msg = '';
+    var st = s ? new Date(s + 'T12:00:00') : null;
+
+    if (s) {
+      if (mode === 'lmp' && (isNaN(L) || L < 21 || L > 45)) msg = 'طول الدورة المعتاد بين 21 و45 يوم.';
+      else if (st.getTime() > today.getTime()) msg = 'التاريخ لازم يكون النهاردة أو قبله.';
+      else if (daysBetween(today, st) > 320) msg = 'التاريخ قديم جدًا. اتأكدي من السنة.';
+    }
+    $('err').textContent = msg;
+    if (!s || msg) { clearAll(); return; }
+
+    // اليوم صفر = أول يوم في آخر دورة (بعد تعديل طول الدورة). ومن تاريخ الحمل: يوم الحمل − 14 يوم
+    var base = mode === 'lmp' ? addDays(st, L - 28) : addDays(st, -14);
+    var edd = addDays(base, 280);
+    var gaDays = daysBetween(today, base);
+    var remain = daysBetween(edd, today);
+
+    $('rEdd').textContent = fm(edd, true);
+
+    var rows = '';
+    if (gaDays >= 0) {
+      rows += row('عمر الحمل دلوقتي', ga(gaDays));
+      var tri = gaDays < 98 ? 'الأول' : gaDays < 196 ? 'الثاني' : 'الثالث';
+      rows += row('الثلث الحالي', tri);
+    } else {
+      rows += row('عمر الحمل دلوقتي', 'لسه في البداية');
+    }
+    if (remain > 0) rows += row('المتبقي على الموعد', remain + ' يوم (' + ga(remain) + ')');
+    else if (remain === 0) rows += row('موعد الولادة المتوقع', 'النهاردة');
+    else rows += row('عدّى الموعد المتوقع بـ', Math.abs(remain) + ' يوم');
+    rows += row('بداية الثلث الثاني (الأسبوع 14)', fm(addDays(base, 98), true));
+    rows += row('بداية الثلث الثالث (الأسبوع 28)', fm(addDays(base, 196), true));
+    rows += row('اكتمال الحمل (37 أسبوع)', fm(addDays(base, 259), true));
+    rows += row('فحص الشفافية (11 إلى 14 أسبوع)', 'من ' + fm(addDays(base, 77)) + ' إلى ' + fm(addDays(base, 97)));
+    rows += row('السونار التفصيلي (18 إلى 22 أسبوع)', 'من ' + fm(addDays(base, 126)) + ' إلى ' + fm(addDays(base, 160)));
+    rows += row('اختبار سكر الحمل (24 إلى 28 أسبوع)', 'من ' + fm(addDays(base, 168)) + ' إلى ' + fm(addDays(base, 196)));
+    $('rRows').innerHTML = rows;
+
+    var note = 'الموعد تقدير، ومواعيد الفحوصات تقريبية وتحددها طبيبتك.';
+    if (gaDays > 294) note = 'عدّى الحمل 42 أسبوع. لو لسه ما ولدتيش أو في أي شك راجعي الطبيبة فورًا. ' + note;
+    $('rNote').textContent = note;
+
+    // الشريط
+    if (gaDays >= 0 && gaDays <= 280) {
+      $('cbar').style.display = '';
+      $('legend').style.display = 'flex';
+      $('mark').style.right = (Math.min(gaDays + 0.5, 280) / 280 * 100) + '%';
+    } else {
+      $('cbar').style.display = 'none';
+      $('legend').style.display = 'none';
+    }
+  }
+
+  ['d', 'l'].forEach(function (id) {
+    $(id).addEventListener('input', calculate);
+    $(id).addEventListener('change', calculate);
+  });
+  $('mLmp').addEventListener('click', function () { setMode('lmp'); });
+  $('mConc').addEventListener('click', function () { setMode('conc'); });
+  var yn = $('year-now'); if (yn) yn.textContent = new Date().getFullYear();
+  var dt = $('d');
+  if (dt) { var t0 = new Date(); dt.max = t0.getFullYear() + '-' + ('0' + (t0.getMonth() + 1)).slice(-2) + '-' + ('0' + t0.getDate()).slice(-2); }
+  setMode('lmp');
+})();
+</script>
+</body>
+</html>
