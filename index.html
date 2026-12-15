@@ -13,7 +13,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>احسبها صح | حاسبات مجانية: قرض، صافي المرتب، استثمار، دورة</title>
-<meta name="description" content="حاسبات مجانية بالعربي بنتائج فورية: حاسبة القرض الشخصي، صافي المرتب في مصر 2026 و2027، الفائدة المركبة والاستثمار، السعرات وBMI، النسبة المئوية، الآلة الحاسبة، والدورة الشهرية والإباضة.">
+<meta name="description" content="حاسبات مجانية بالعربي بنتائج فورية: القرض الشخصي، صافي المرتب في مصر، الفائدة المركبة، السعرات وBMI، النسبة المئوية، الدورة الشهرية والحمل.">
+<link rel="canonical" href="https://magdymo.github.io/Elhaseba/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="احسبها صح">
@@ -73,6 +74,7 @@ footer a{color:var(--gold);margin:0 8px;text-decoration:none}
 #inst{display:none;margin:8px auto 0;padding:8px 16px;border:0;border-radius:20px;background:var(--gold);color:var(--bg);font-weight:700;font-family:inherit}
 .ad { display: none !important; } /* الإعلانات مخفية مؤقتاً: امسح هذا السطر لإرجاعها */
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "احسبها صح", "url": "https://magdymo.github.io/Elhaseba/", "inLanguage": "ar"}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -100,11 +102,28 @@ footer a{color:var(--gold);margin:0 8px;text-decoration:none}
       <a href="calc.html">آلة حاسبة</a>
       <a href="period.html">حاسبة الدورة الشهرية</a>
       <a href="pregnancy.html">حاسبة الحمل وموعد الولادة</a>
+      <a href="articles.html">📚 مقالات إرشادية</a>
+    </div>
+  </section>
+  <section class="card" id="about-site" style="margin-top:14px">
+    <h2>إيه هو احسبها صح؟</h2>
+    <p>"احسبها صح" موقع عربي مجاني فيه حاسبات سريعة للقرارات المالية والصحية اليومية: تعرف قسط قرضك وإجمالي فوائده، وصافي مرتبك بعد التأمينات والضريبة، وعائد استثمارك بالفائدة المركبة، ومؤشر كتلة جسمك وسعراتك، وكمان موعد الولادة وأيام الدورة والإباضة. كل الحسابات بتتم على جهازك من غير تسجيل، وما بنخزنش الأرقام اللي بتكتبها.</p>
+    <p>ولكل حاسبة مقال يشرح المعادلة بأمثلة محسوبة علشان تفهم النتيجة مش بس تاخدها. النتائج تقديرية للاسترشاد، وللقرارات المهمة راجع مختصًا.</p>
+    <h2>مقالات إرشادية</h2>
+    <div class="links">
+      <a href="loan-installment-guide.html">إزاي بيتحسب قسط القرض</a>
+      <a href="salary-net-guide.html">صافي المرتب في مصر</a>
+      <a href="compound-interest-guide.html">الفائدة المركبة</a>
+      <a href="percentage-guide.html">النسبة المئوية</a>
+      <a href="bmi-calories-guide.html">BMI والسعرات</a>
+      <a href="due-date-guide.html">موعد الولادة</a>
+      <a href="ovulation-cycle-guide.html">الدورة والإباضة</a>
+      <a href="articles.html">كل المقالات</a>
     </div>
   </section>
 </main>
 <footer>
-  <a href="#about">من نحن</a><a href="#privacy">سياسة الخصوصية</a><a href="#contact">اتصل بنا</a>
+  <a href="about.html">من نحن</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">اتصل بنا</a><a href="articles.html">مقالات</a>
   <div style="margin-top:8px">احسبها صح - جميع الحقوق محفوظة © 2026</div>
 </footer>
 
@@ -282,7 +301,7 @@ function run(a,b,o){return o==='+'?a+b:o==='-'?a-b:o==='×'?a*b:b===0?NaN:a/b}
 /* ---------- الواجهة ---------- */
 let cur='loan';
 const nav=$('#nav');
-nav.innerHTML=Object.entries(tools).map(([k,t])=>`<a href="#${k}" data-k="${k}">${t.i} ${t.n}</a>`).join('');
+nav.innerHTML=Object.entries(tools).map(([k,t])=>`<a href="#${k}" data-k="${k}">${t.i} ${t.n}</a>`).join('')+'<a href="articles.html">📚 مقالات</a>';
 function go(){
  let h=location.hash.slice(1)||'loan',t=tools[h],p=pages[h];if(!t&&!p){h='loan';t=tools[h]}
  cur=h;(window.dataLayer=window.dataLayer||[]).push({event:'tab_view',tab:h});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===h));
