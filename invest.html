@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>(function(){try{if(localStorage.getItem('hasba_consent')==='declined')return}catch(e){}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');})();</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="utf-8">
@@ -365,6 +365,9 @@ details[open] summary { margin-bottom: 6px; }
 .table-wrap{max-height:340px;overflow:auto}
 .seg-label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
 .ad-slot { display: none !important; } /* الإعلانات مخفية مؤقتاً: امسح هذا السطر لإرجاعها */
+.meta{font-size:14px;color:var(--muted);margin:0 0 16px}
+.note.warn,p.warn{background:#fff3e0;border:1px solid #f08c00;border-right:5px solid #d9480f;color:#7a2e0e;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.9}
+.note.warn::before,p.warn::before{content:"⚠️ "}
 .guide-box{background:#fff8e1;border:1px solid #f5c518;border-radius:12px;padding:12px 16px;margin:18px 0;font-weight:700;line-height:1.8}.guide-box a{color:#0a1a3c}
 </style>
 
@@ -439,6 +442,7 @@ details[open] summary { margin-bottom: 6px; }
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://magdymo.github.io/Elhaseba/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://magdymo.github.io/Elhaseba/"}, {"@type": "ListItem", "position": 2, "name": "حاسبة الاستثمار", "item": "https://magdymo.github.io/Elhaseba/invest.html"}]}</script>
+<script src="./site.js" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -461,6 +465,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="crumbs"><a href="./">الرئيسية</a> › حاسبة الاستثمار</div>
   <h1>حاسبة الفائدة المركبة والبسيطة</h1>
   <p class="lead">اختار فائدة مركبة أو بسيطة، وعائد شهري أو ربع سنوي، وشوف أرباحك وقيمة مالك في آخر المدة.</p>
+  <p class="meta">بواسطة فريق احسبها صح • آخر تحديث: ديسمبر 2026</p>
 
   <!-- التعريف بالحاسبة -->
   <section class="definition" aria-label="تعريف الحاسبة">
@@ -471,12 +476,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="calc" aria-label="حاسبة الاستثمار">
     <form id="invForm" autocomplete="off" onsubmit="return false">
       <div class="field">
-        <label for="capital">المبلغ الأولي (جنيه)</label>
+        <label for="curSel">العملة <span style="font-weight:400;color:var(--muted)">- للتسمية والتنسيق فقط، بدون تحويل</span></label>
+        <select id="curSel"></select>
+      </div>
+      <div class="field">
+        <label for="capital">المبلغ الأولي (<span class="cur">جنيه</span>)</label>
         <input type="text" id="capital" inputmode="decimal" value="100,000">
       </div>
 
       <div class="field">
-        <label for="monthly">إضافة شهرية (جنيه) <span style="font-weight:400;color:var(--muted)">- اختياري</span></label>
+        <label for="monthly">إضافة شهرية (<span class="cur">جنيه</span>) <span style="font-weight:400;color:var(--muted)">- اختياري</span></label>
         <input type="text" id="monthly" inputmode="decimal" value="0">
         <div class="hint">بتتضاف في آخر كل شهر وتبدأ تكسب من الشهر اللي بعده.</div>
       </div>
@@ -519,7 +528,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="result" aria-live="polite">
       <div class="label" id="rMainLabel">القيمة النهائية</div>
-      <div class="big"><span id="rMain">—</span> <small>جنيه</small></div>
+      <div class="big"><span id="rMain">—</span> <small class="cur">جنيه</small></div>
 
       <div class="bar-split" aria-hidden="true">
         <i class="p" id="barP" style="width:70%"></i>
@@ -531,8 +540,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <dl>
-        <div class="line"><dt>إجمالي ما أودعته</dt><dd><span id="rDep">—</span> جنيه</dd></div>
-        <div class="line"><dt>إجمالي الأرباح</dt><dd><span id="rProfit">—</span> جنيه</dd></div>
+        <div class="line"><dt>إجمالي ما أودعته</dt><dd><span id="rDep">—</span> <span class="cur">جنيه</span></dd></div>
+        <div class="line"><dt>إجمالي الأرباح</dt><dd><span id="rProfit">—</span> <span class="cur">جنيه</span></dd></div>
         <div class="line"><dt>نسبة الربح</dt><dd><span id="rPct">—</span></dd></div>
         <div class="line"><dt id="rEffLabel">العائد السنوي الفعلي</dt><dd><span id="rEff">—</span></dd></div>
         <div class="line" id="rowPay" style="display:none"><dt id="rPayLabel">العائد الدوري</dt><dd><span id="rPay">—</span></dd></div>
@@ -629,10 +638,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>أيوه، اكتب مبلغ الإضافة الشهرية وهتتضاف في آخر كل شهر وتبدأ تكسب من الشهر اللي بعده.</p>
     </details>
 
-    <p class="note">تنبيه: الحاسبة دي أداة تقديرية للتوضيح فقط وليست نصيحة استثمارية. العوائد الفعلية بتختلف حسب الجهة وشروط المنتج، والأداء السابق لا يضمن النتائج المستقبلية.</p>
+    <p class="note warn">تنبيه: الحاسبة دي أداة تقديرية للتوضيح فقط وليست نصيحة استثمارية. العوائد الفعلية بتختلف حسب الجهة وشروط المنتج، والأداء السابق لا يضمن النتائج المستقبلية.</p>
 
     <h2>حاسبات أخرى</h2>
     <p class="guide-box">📚 <a href="./compound-interest-guide.html">دليل مفصل: الفائدة المركبة وإزاي فلوسك بتكبر مع الوقت</a></p>
+<p class="guide-box">📚 <a href="./foreign-currency-investing-guide.html">الاستثمار بعملة أجنبية: عائدك الحقيقي بعد سعر الصرف</a></p>
 <div class="related">
       <a href="./loan.html">حاسبة القرض</a>
       <a href="./salary.html">حاسبة صافي المرتب</a>
@@ -651,6 +661,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="./privacy.html">سياسة الخصوصية</a>
     <a href="./contact.html">اتصل بنا</a>
     <a href="./articles.html">مقالات</a>
+    <a href="#" id="cookieSettings">إعدادات الكوكيز</a>
   </div>
   <p>احسبها صح - جميع الحقوق محفوظة © <span id="year-now">2026</span></p>
 </footer>
@@ -698,7 +709,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (y) y.textContent = new Date().getFullYear();
   });
 
-  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping };
+  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping, money: function (n) { return (window.HasbaCur && window.HasbaCur.money) ? window.HasbaCur.money(n) : fmt(n, 2); } };
 })();
 
 </script>
@@ -790,9 +801,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var s = sim(P, m, R, n, type, freq);
 
     $('rMainLabel').textContent = type === 'compound' ? 'القيمة النهائية' : 'إجمالي ما تحصل عليه (الأصل + العائد)';
-    $('rMain').textContent = H.fmt(s.val, 2);
-    $('rDep').textContent = H.fmt(s.dep, 2);
-    $('rProfit').textContent = H.fmt(s.profit, 2);
+    $('rMain').textContent = H.money(s.val);
+    $('rDep').textContent = H.money(s.dep);
+    $('rProfit').textContent = H.money(s.profit);
     $('rPct').textContent = H.fmt(s.profit / s.dep * 100, 1) + '%';
 
     var pPct = Math.max(0, Math.min(100, s.dep / s.val * 100));
@@ -816,8 +827,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       } else {
         var a = po[0], z = po[po.length - 1];
         $('rPay').textContent = Math.abs(a - z) < 0.005
-          ? H.fmt(a, 2) + ' جنيه'
-          : 'من ' + H.fmt(a, 2) + ' إلى ' + H.fmt(z, 2) + ' جنيه';
+          ? H.money(a) + ' ' + (window.HasbaCur ? window.HasbaCur.name() : 'جنيه')
+          : 'من ' + H.money(a) + ' إلى ' + H.money(z) + ' ' + (window.HasbaCur ? window.HasbaCur.name() : 'جنيه');
       }
     }
 

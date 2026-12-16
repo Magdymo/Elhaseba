@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(){try{if(localStorage.getItem('hasba_consent')==='declined')return}catch(e){}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');})();</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القرض بعملة غير عملة دخلك: المخاطر الخفية | احسبها صح</title>
+<meta name="description" content="القرض بعملة غير عملة دخلك فيه مخاطرة سعر الصرف. شرح بمثال محسوب يوضح ارتفاع القسط لما عملتك تضعف، وطرق عملية لتقليل المخاطرة قبل ما توقّع.">
+<link rel="canonical" href="https://magdymo.github.io/Elhaseba/foreign-currency-loan-guide.html">
+<meta name="theme-color" content="#0a1a3c">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="احسبها صح">
+<meta property="og:url" content="https://magdymo.github.io/Elhaseba/foreign-currency-loan-guide.html">
+<meta property="og:title" content="القرض بعملة غير عملة دخلك: المخاطر الخفية">
+<meta property="og:description" content="القرض بعملة غير عملة دخلك فيه مخاطرة سعر الصرف. شرح بمثال محسوب يوضح ارتفاع القسط لما عملتك تضعف، وطرق عملية لتقليل المخاطرة قبل ما توقّع.">
+<meta property="og:image" content="https://magdymo.github.io/Elhaseba/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://magdymo.github.io/Elhaseba/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* احسبها صح - التصميم المشترك لكل صفحات الحاسبات */
+:root {
+  --navy: #0a1a3c;
+  --navy-2: #12285a;
+  --paper: #f3f6fa;
+  --card: #ffffff;
+  --ink: #17213a;
+  --muted: #5b6784;
+  --line: #dde3ee;
+  --mint: #12a37f;
+  --mint-soft: #e3f6f0;
+  --amber: #f2b84b;
+  --danger: #c0392b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+a { color: var(--navy-2); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* الهيدر */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 18px;
+}
+.site-header .bar {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 22px;
+}
+.site-header nav a {
+  color: #cfd8ee;
+  text-decoration: none;
+  font-size: 15px;
+  margin-inline-start: 14px;
+}
+.site-header nav a:hover { color: #fff; }
+
+/* الصفحة */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+.crumbs {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.crumbs a { color: var(--muted); }
+
+h1 {
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 4px 0 6px;
+  color: var(--navy);
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 23px;
+  color: var(--navy);
+  margin: 34px 0 8px;
+  line-height: 1.6;
+}
+h3 { font-size: 19px; margin: 22px 0 4px; color: var(--navy-2); }
+p { margin: 0 0 14px; }
+
+/* صندوق التعريف */
+.definition {
+  background: var(--card);
+  border-inline-start: 5px solid var(--mint);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 0 0 22px;
+  box-shadow: 0 1px 0 var(--line);
+}
+.definition strong { color: var(--navy); }
+
+/* الحاسبة */
+.calc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .calc { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.field .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.row > select { flex: 0 0 110px; }
+
+input[type="text"], select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--ink);
+}
+input[type="text"]:focus, select:focus { border-color: var(--navy-2); background: #fff; }
+
+.seg {
+  display: flex;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg button {
+  flex: 1;
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 6px;
+  border: 0;
+  background: #fbfcfe;
+  color: var(--muted);
+  cursor: pointer;
+}
+.seg button + button { border-inline-start: 1.5px solid var(--line); }
+.seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  min-height: 22px;
+  margin: 0;
+}
+
+/* النتيجة */
+.result {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.result .label { color: #b9c6e6; font-size: 15px; }
+.result .big {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--amber);
+  word-break: break-word;
+}
+.result .big small { font-size: 18px; color: #fff; font-weight: 600; }
+.result dl { margin: 14px 0 0; }
+.result .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  font-size: 16px;
+}
+.result .line dt { color: #b9c6e6; }
+.result .line dd { margin: 0; font-weight: 700; }
+
+.bar-split {
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .15);
+  display: flex;
+  margin-top: 14px;
+}
+.bar-split i { display: block; height: 100%; }
+.bar-split .p { background: var(--mint); }
+.bar-split .i { background: var(--amber); }
+.legend { font-size: 13px; color: #b9c6e6; margin-top: 6px; display: flex; gap: 14px; }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 4px; }
+
+/* الجدول */
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 15px;
+  min-width: 480px;
+}
+th, td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+thead th { background: var(--mint-soft); color: var(--navy); position: sticky; top: 0; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.btn.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+
+/* المقال */
+.article ul, .article ol { padding-inline-start: 22px; margin: 0 0 14px; }
+.formula {
+  direction: ltr;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--navy-2);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 19px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+.example {
+  background: var(--mint-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 10px 0 14px;
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details[open] summary { margin-bottom: 6px; }
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 24px;
+}
+
+.ad-slot {
+  margin: 22px 0;
+  min-height: 90px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.related { display: flex; flex-wrap: wrap; gap: 8px; }
+.related a {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-size: 15px;
+}
+.related a:hover { border-color: var(--navy-2); }
+
+.site-footer {
+  background: var(--navy);
+  color: #b9c6e6;
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 14px;
+}
+.site-footer a { color: #fff; margin: 0 8px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  h1 { font-size: 25px; }
+  .result .big { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .site-header, .site-footer, .ad-slot, .btn { display: none; }
+}
+
+.ad-slot { display: none !important; } /* الإعلانات مخفية مؤقتاً: امسح هذا السطر لإرجاعها */
+
+.card-list{display:grid;gap:12px;margin:14px 0 24px}
+.a-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;text-decoration:none;color:var(--ink)}
+.a-card:hover{border-color:var(--navy-2)}
+.a-card b{display:block;color:var(--navy);font-size:19px;line-height:1.6}
+.a-card span{color:var(--muted);font-size:15px}
+.cta{display:inline-block;background:var(--navy);color:#fff!important;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700;margin:6px 0 14px}
+.meta{font-size:14px;color:var(--muted);margin:0 0 18px}
+.article table{min-width:0}
+.note.warn,p.warn{background:#fff3e0;border:1px solid #f08c00;border-right:5px solid #d9480f;color:#7a2e0e;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.9}
+.note.warn::before,p.warn::before{content:"⚠️ "}
+</style>
+<script src="./site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://magdymo.github.io/Elhaseba/"}, {"@type": "ListItem", "position": 2, "name": "مقالات", "item": "https://magdymo.github.io/Elhaseba/articles.html"}, {"@type": "ListItem", "position": 3, "name": "القرض بعملة غير عملة دخلك: المخاطر الخفية", "item": "https://magdymo.github.io/Elhaseba/foreign-currency-loan-guide.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "القرض بعملة غير عملة دخلك: المخاطر الخفية", "description": "القرض بعملة غير عملة دخلك فيه مخاطرة سعر الصرف. شرح بمثال محسوب يوضح ارتفاع القسط لما عملتك تضعف، وطرق عملية لتقليل المخاطرة قبل ما توقّع.", "inLanguage": "ar", "author": {"@type": "Organization", "name": "احسبها صح", "url": "https://magdymo.github.io/Elhaseba/"}, "publisher": {"@type": "Organization", "name": "احسبها صح", "url": "https://magdymo.github.io/Elhaseba/"}, "mainEntityOfPage": "https://magdymo.github.io/Elhaseba/foreign-currency-loan-guide.html", "image": "https://magdymo.github.io/Elhaseba/og-image.png", "datePublished": "2026-12-15", "dateModified": "2026-12-15"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "هل الفايدة الأقل على القرض الأجنبي تعني إنه أرخص؟", "acceptedAnswer": {"@type": "Answer", "text": "مش بالضرورة. لازم تضيف أثر تغيّر سعر الصرف على قسطك بعملتك، وده ممكن يلغي فرق الفايدة أو يعكسه."}}, {"@type": "Question", "name": "هل الحاسبة بتحوّل بين العملات؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. زرار العملة بيغيّر الاسم وطريقة عرض الأرقام بس. التحويل تعمله بنفسك بسعر الصرف اللي تفترضه."}}]}</script>
+
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3XSZ8RL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="./">💰 احسبها صح</a>
+    <nav aria-label="روابط الموقع">
+      <a href="./">كل الحاسبات</a>
+      <a href="./articles.html">📚 مقالات</a>
+      <a href="./about.html">من نحن</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="crumbs"><a href="./">الرئيسية</a> › <a href="./articles.html">مقالات</a> › القرض بعملة غير عملة دخلك: المخاطر الخفية</div>
+  <h1>القرض بعملة غير عملة دخلك: المخاطر الخفية</h1>
+  <p class="lead">تغيّر سعر الصرف ممكن يرفع قسطك من غير ما العقد يتغير.</p>
+  <article class="article">
+<p class="meta">بقلم فريق احسبها صح • آخر تحديث: ديسمبر 2026</p>
+<p>قرض بعملة أجنبية ممكن يبان أرخص من قرض بعملتك المحلية، لأن نسبة الفائدة عليه غالبًا أقل. لكن لو دخلك بعملة تانية، فأنت بتشيل مخاطرة مش ظاهرة في العقد: <strong>تغيّر سعر الصرف</strong>. المقال ده بيشرح الفكرة بمثال محسوب، وبيوريك إمتى القرض ده يبقى فكرة سيئة.</p>
+<p class="warn">الأرقام وأسعار الصرف في المقال افتراضية لأغراض التوضيح فقط، مش أسعار حقيقية ولا توقع لاتجاه أي عملة.</p>
+<h2>المشكلة باختصار</h2>
+<p>القسط بيتحسب بالعملة الأجنبية، لكن إنت بتسدده من دخل بعملتك. فكل شهر القسط الفعلي عندك هو:</p>
+<div class="formula">القسط بعملتك = القسط بالعملة الأجنبية × سعر الصرف وقت السداد</div>
+<p>لو عملتك ضعفت قدام العملة الأجنبية، القسط بيزيد حتى لو البنك ما غيّرش حاجة في العقد.</p>
+<h2>مثال محسوب</h2>
+<div class="example">
+<p>قرض <strong>10,000 وحدة</strong> من عملة أجنبية، بفائدة متناقصة 8% سنويًا لمدة 3 سنين (36 قسط). القسط الشهري = حوالي <strong>313.36</strong> بالعملة الأجنبية. نفترض إن سعر الصرف وقت القرض <strong>50</strong> وحدة محلية لكل وحدة أجنبية، ونشوف أثر تغيّره:</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>سعر الصرف</th><th>الحالة</th><th>القسط بعملتك</th><th>إجمالي السداد بعملتك</th><th>زيادة القسط</th></tr></thead>
+<tbody><tr><td>50</td><td>ثابت</td><td>15,668</td><td>564,055</td><td>-</td></tr><tr><td>55</td><td>ضعف 10%</td><td>17,235</td><td>620,460</td><td>+10%</td></tr><tr><td>60</td><td>ضعف 20%</td><td>18,802</td><td>676,865</td><td>+20%</td></tr><tr><td>65</td><td>ضعف 30%</td><td>20,369</td><td>733,271</td><td>+30%</td></tr></tbody></table></div>
+<p>لاحظ إن ضعف العملة بنسبة 20% معناه قسط أعلى بنسبة 20% بالظبط، من غير ما الفايدة تتغير. وده أخطر في القروض الطويلة، لأن فرصة تغيّر السعر بتزيد مع الوقت.</p>
+<h2>هل ممكن القرض الأجنبي يكسب فعلًا؟</h2>
+<p>لو فايدة القرض المحلي أعلى بكتير، ممكن. القاعدة التقريبية: القرض الأجنبي أرخص طالما <strong>معدل ضعف عملتك السنوي أقل من الفرق بين الفايدتين</strong>. مثلًا بين قرض محلي بفايدة 20% وقرض أجنبي بفايدة 8%:</p>
+<div class="formula">نقطة التعادل ≈ ( 1.20 ÷ 1.08 ) − 1 = حوالي 11.1% ضعف سنويًا</div>
+<p>يعني لو عملتك ضعفت أكتر من حوالي 11% في السنة في المتوسط، القرض الأجنبي هيطلع أغلى. ومفيش حد يقدر يضمن اتجاه الصرف، فالنتيجة رهان.</p>
+<h2>إمتى يكون القرض الأجنبي منطقي أكتر؟</h2>
+<ul>
+  <li>لما <strong>دخلك نفسه بالعملة دي</strong> (مرتب أو إيراد بعملة أجنبية)، فالمخاطرة بتتلغي تقريبًا.</li>
+  <li>لما عملتك <strong>مرتبطة بالعملة الأجنبية</strong> بنظام ربط رسمي، لكن راجع إن النظام ده مستمر وما فيهوش مخاطر تعديل.</li>
+  <li>لما المدة قصيرة، لأن أثر تغيّر الصرف بيتراكم مع الوقت.</li>
+</ul>
+<h2>أسئلة تسألها للبنك</h2>
+<ul>
+  <li>هل القرض مسموح بالعملة الأجنبية لشخص دخله بعملة محلية؟ بعض الجهات والقوانين بتقيّد ده.</li>
+  <li>إيه سعر الصرف اللي هيتحسب بيه كل قسط (سعر البنك ولا السوق)، وإيه هامش الفرق بين الشراء والبيع؟</li>
+  <li>هل فيه رسوم تحويل أو عمولة على كل قسط؟</li>
+  <li>لو سددت بعملتي، البنك هيحوّلها بأنهي سعر؟</li>
+</ul>
+<h2>طرق تقلل المخاطرة</h2>
+<ul>
+  <li>اقترض بمبلغ تقدر تتحمل معاه لو القسط زاد 20% إلى 30%.</li>
+  <li>قصّر المدة قدر الإمكان.</li>
+  <li>احتفظ بجزء من مدخراتك بالعملة الأجنبية لتغطية الأقساط.</li>
+  <li>اسأل عن إمكانية <strong>تحويل القرض لعملتك</strong> لو الوضع اتغيّر.</li>
+</ul>
+<h2>إزاي تستخدم الحاسبة؟</h2>
+<p>في حاسبة القرض اختار العملة الأجنبية من زرار "العملة"، واكتب المبلغ ونسبة الفايدة والمدة، وخد القسط بالعملة الأجنبية. بعد كده اضربه في سعر الصرف المتوقع أو في عدة سيناريوهات علشان تشوف الصورة. الزرار بيغيّر الاسم والتنسيق بس، مش بيحوّل العملات.</p><h2>ملخص سريع</h2>
+<ul>
+  <li>القسط بعملتك = القسط بالعملة الأجنبية × سعر الصرف وقت السداد.</li>
+  <li>ضعف عملتك بنسبة معينة معناه زيادة القسط بنفس النسبة تقريبًا.</li>
+  <li>القرض الأجنبي أرخص فقط لو ضعف عملتك السنوي أقل من الفرق بين الفايدتين.</li>
+  <li>الأمان الأكبر لما يكون دخلك بنفس عملة القرض.</li>
+  <li>اقترض بمبلغ تتحمل معاه زيادة القسط، وقصّر المدة.</li>
+</ul>
+<h2>أسئلة شائعة</h2>
+<details><summary>هل الفايدة الأقل على القرض الأجنبي تعني إنه أرخص؟</summary><p>مش بالضرورة. لازم تضيف أثر تغيّر سعر الصرف على قسطك بعملتك، وده ممكن يلغي فرق الفايدة أو يعكسه.</p></details>
+<details><summary>هل الحاسبة بتحوّل بين العملات؟</summary><p>لأ. زرار العملة بيغيّر الاسم وطريقة عرض الأرقام بس. التحويل تعمله بنفسك بسعر الصرف اللي تفترضه.</p></details>
+
+<p class="note warn">المقال للتوعية ولا يُعد توصية مالية أو دعوة للاقتراض بعملة أجنبية. اطلب تفاصيل العقد من الجهة المقرضة واستشر مختصًا قبل القرار.</p>
+<h2>جرّب الحاسبة</h2>
+<a class="cta" href="./loan.html">احسب قسط قرضك (واختار العملة)</a>
+<h2>مقالات أخرى</h2>
+<div class="related"><a href="./loan-installment-guide.html">إزاي بيتحسب قسط القرض: الفائدة المتناقصة والثابتة</a><a href="./salary-net-guide.html">صافي المرتب في مصر: التأمينات والضريبة خطوة بخطوة</a><a href="./gulf-loan-flat-vs-reducing-guide.html">القرض الشخصي في الخليج: فائدة flat ولا متناقصة؟</a><a href="./foreign-currency-investing-guide.html">الاستثمار بعملة أجنبية: عائدك الحقيقي بعد سعر الصرف</a><a href="./bmi-calories-guide.html">مؤشر كتلة الجسم والسعرات: إزاي تفهم أرقامك</a><a href="./due-date-guide.html">إزاي بيتحسب موعد الولادة وعمر الحمل؟</a><a href="./compound-interest-guide.html">الفائدة المركبة: إزاي فلوسك بتكبر مع الوقت</a><a href="./percentage-guide.html">النسبة المئوية: الحسابات اللي بتحتاجها كل يوم</a><a href="./ovulation-cycle-guide.html">الدورة الشهرية والإباضة: إزاي تحسبي أيام الخصوبة</a><a href="./articles.html">كل المقالات</a></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a href="./about.html">من نحن</a>
+    <a href="./privacy.html">سياسة الخصوصية</a>
+    <a href="./contact.html">اتصل بنا</a>
+    <a href="./articles.html">مقالات</a>
+    <a href="#" id="cookieSettings">إعدادات الكوكيز</a>
+  </div>
+  <p>احسبها صح - جميع الحقوق محفوظة © 2026</p>
+</footer>
+</body>
+</html>

@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>(function(){try{if(localStorage.getItem('hasba_consent')==='declined')return}catch(e){}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');})();</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="utf-8">
@@ -376,7 +376,10 @@ details[open] summary { margin-bottom: 6px; }
 .cta{display:inline-block;background:var(--navy);color:#fff!important;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700;margin:6px 0 14px}
 .meta{font-size:14px;color:var(--muted);margin:0 0 18px}
 .article table{min-width:0}
+.note.warn,p.warn{background:#fff3e0;border:1px solid #f08c00;border-right:5px solid #d9480f;color:#7a2e0e;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.9}
+.note.warn::before,p.warn::before{content:"⚠️ "}
 </style>
+<script src="./site.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://magdymo.github.io/Elhaseba/"}, {"@type": "ListItem", "position": 2, "name": "سياسة الخصوصية", "item": "https://magdymo.github.io/Elhaseba/privacy.html"}]}</script>
 
 </head>
@@ -402,7 +405,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h1>سياسة الخصوصية</h1>
   <p class="lead">كيف نتعامل مع بياناتك وملفات الارتباط في موقع احسبها صح.</p>
   <article class="article">
-<p>آخر تحديث: ديسمبر 2026</p>
+<p class="meta">بواسطة فريق احسبها صح • آخر تحديث: ديسمبر 2026</p>
 <p>نحترم خصوصيتك. جميع الحسابات في موقع "احسبها صح" تتم داخل متصفحك على جهازك، ولا نرسل الأرقام التي تدخلها في الحاسبات إلى أي خادم ولا نخزنها.</p>
 <h2>البيانات التي نجمعها</h2>
 <p>لا نطلب منك تسجيلًا ولا نجمع اسمك أو بريدك أو أي معلومات شخصية من خلال استخدامك للحاسبات. لو راسلتنا بالبريد الإلكتروني، فنستخدم بريدك للرد عليك فقط.</p>
@@ -410,8 +413,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>قد نعرض إعلانات من Google AdSense. تستخدم Google وشركاؤها ملفات تعريف الارتباط (Cookies) لعرض إعلانات بناءً على زياراتك لهذا الموقع ومواقع أخرى. ويمكنك إدارة الإعلانات المخصصة أو إيقافها من <a href="https://adssettings.google.com" target="_blank" rel="noopener">إعدادات الإعلانات في حسابك على Google</a>.</p>
 <h2>Google Analytics وGoogle Tag Manager</h2>
 <p>نستخدم Google Analytics وGoogle Tag Manager لفهم كيفية استخدام الزوار للموقع، مثل عدد الزيارات والصفحات الأكثر استخدامًا ونوع الجهاز. تجمع هذه الخدمات بيانات مجهولة المصدر باستخدام ملفات تعريف الارتباط، ولا نجمع أي معلومات شخصية. يمكنك منع التتبع عبر إضافة <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out</a>.</p>
+<p>تستخدم Google وشركاؤها ملفات الارتباط كطرف ثالث لعرض الإعلانات بناءً على زياراتك السابقة لموقعنا أو لمواقع أخرى. للاطلاع على تفاصيل ذلك راجع <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">كيف تستخدم Google المعلومات من المواقع الشريكة</a>. ويمكنك إلغاء الإعلانات المخصصة من <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</p>
 <h2>التحكم في ملفات الارتباط</h2>
-<p>يمكنك حذف ملفات تعريف الارتباط أو منعها من إعدادات المتصفح في أي وقت. وقد يؤثر ذلك على عرض بعض مزايا المواقع، لكن الحاسبات تعمل بشكل طبيعي.</p>
+<p>عند زيارتك الأولى يظهر شريط صغير أسفل الصفحة تختار منه "موافق" أو "رفض". إذا اخترت "رفض" نوقف تحميل أداة التحليل في زياراتك التالية ونحذف ملفات التحليل المخزنة، ويظل بإمكانك استخدام كل الحاسبات بشكل طبيعي. ويمكنك تغيير اختيارك في أي وقت من رابط "إعدادات الكوكيز" أسفل أي صفحة.</p>
+<p>نخزّن اختيارك للكوكيز واختيارك للعملة في ذاكرة المتصفح على جهازك فقط (Local Storage)، ولا يتم إرسالهما إلينا.</p>
+<p>يمكنك أيضًا حذف ملفات تعريف الارتباط أو منعها من إعدادات المتصفح في أي وقت. وقد يؤثر ذلك على عرض بعض مزايا المواقع، لكن الحاسبات تعمل بشكل طبيعي.</p>
 <h2>روابط خارجية</h2>
 <p>قد يحتوي الموقع على روابط لمواقع أخرى لسنا مسؤولين عن سياساتها ولا عن محتواها.</p>
 <h2>خصوصية الأطفال</h2>
@@ -429,6 +435,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="./privacy.html">سياسة الخصوصية</a>
     <a href="./contact.html">اتصل بنا</a>
     <a href="./articles.html">مقالات</a>
+    <a href="#" id="cookieSettings">إعدادات الكوكيز</a>
   </div>
   <p>احسبها صح - جميع الحقوق محفوظة © 2026</p>
 </footer>

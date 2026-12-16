@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>(function(){try{if(localStorage.getItem('hasba_consent')==='declined')return}catch(e){}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');})();</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="utf-8">
@@ -362,6 +362,9 @@ details[open] summary { margin-bottom: 6px; }
 }
 
 .ad-slot { display: none !important; } /* الإعلانات مخفية مؤقتاً: امسح هذا السطر لإرجاعها */
+.meta{font-size:14px;color:var(--muted);margin:0 0 16px}
+.note.warn,p.warn{background:#fff3e0;border:1px solid #f08c00;border-right:5px solid #d9480f;color:#7a2e0e;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.9}
+.note.warn::before,p.warn::before{content:"⚠️ "}
 .guide-box{background:#fff8e1;border:1px solid #f5c518;border-radius:12px;padding:12px 16px;margin:18px 0;font-weight:700;line-height:1.8}.guide-box a{color:#0a1a3c}
 </style>
 
@@ -436,6 +439,7 @@ details[open] summary { margin-bottom: 6px; }
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://magdymo.github.io/Elhaseba/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://magdymo.github.io/Elhaseba/"}, {"@type": "ListItem", "position": 2, "name": "حاسبة القرض", "item": "https://magdymo.github.io/Elhaseba/loan.html"}]}</script>
+<script src="./site.js" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -458,6 +462,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="crumbs"><a href="./">الرئيسية</a> › حاسبة القرض</div>
   <h1>حاسبة القرض الشخصي والأقساط الشهرية</h1>
   <p class="lead">اكتب المبلغ ونسبة الفائدة والمدة، وهتشوف القسط الشهري وإجمالي الفوائد وجدول السداد فورًا.</p>
+  <p class="meta">بواسطة فريق احسبها صح • آخر تحديث: ديسمبر 2026</p>
 
   <!-- التعريف بالحاسبة -->
   <section class="definition" aria-label="تعريف الحاسبة">
@@ -468,7 +473,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="calc" aria-label="حاسبة القرض">
     <form id="loanForm" autocomplete="off" onsubmit="return false">
       <div class="field">
-        <label for="amount">مبلغ القرض (جنيه)</label>
+        <label for="curSel">العملة <span style="font-weight:400;color:var(--muted)">- للتسمية والتنسيق فقط، بدون تحويل</span></label>
+        <select id="curSel"></select>
+      </div>
+      <div class="field">
+        <label for="amount">مبلغ القرض (<span class="cur">جنيه</span>)</label>
         <input type="text" id="amount" inputmode="decimal" value="500,000">
       </div>
 
@@ -508,7 +517,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="result" aria-live="polite">
       <div class="label">القسط الشهري</div>
-      <div class="big"><span id="rPay">—</span> <small>جنيه</small></div>
+      <div class="big"><span id="rPay">—</span> <small class="cur">جنيه</small></div>
 
       <div class="bar-split" aria-hidden="true">
         <i class="p" id="barP" style="width:50%"></i>
@@ -520,9 +529,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <dl>
-        <div class="line"><dt>إجمالي الفوائد</dt><dd><span id="rInt">—</span> جنيه</dd></div>
-        <div class="line"><dt>المصاريف الإدارية</dt><dd><span id="rFee">—</span> جنيه</dd></div>
-        <div class="line"><dt>إجمالي المسدَّد</dt><dd><span id="rTotal">—</span> جنيه</dd></div>
+        <div class="line"><dt>إجمالي الفوائد</dt><dd><span id="rInt">—</span> <span class="cur">جنيه</span></dd></div>
+        <div class="line"><dt>المصاريف الإدارية</dt><dd><span id="rFee">—</span> <span class="cur">جنيه</span></dd></div>
+        <div class="line"><dt>إجمالي المسدَّد</dt><dd><span id="rTotal">—</span> <span class="cur">جنيه</span></dd></div>
         <div class="line"><dt>عدد الأقساط</dt><dd><span id="rN">—</span> قسط</dd></div>
       </dl>
     </div>
@@ -602,10 +611,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>أيوه، الحاسبة تصلح لأي قرض بقسط شهري ثابت زي القرض الشخصي وقرض السيارة والتمويل العقاري، طالما عارف المبلغ ونسبة الفائدة السنوية والمدة.</p>
     </details>
 
-    <p class="note">تنبيه: الحاسبة دي أداة تقديرية للتوضيح فقط وليست عرضًا من أي بنك ولا استشارة مالية. الأرقام الرسمية هي اللي بيقدمها لك البنك في عقد القرض.</p>
+    <p class="note warn">تنبيه: الحاسبة دي أداة تقديرية للتوضيح فقط وليست عرضًا من أي بنك ولا استشارة مالية. الأرقام الرسمية هي اللي بيقدمها لك البنك في عقد القرض.</p>
 
     <h2>حاسبات أخرى</h2>
     <p class="guide-box">📚 <a href="./loan-installment-guide.html">دليل مفصل: إزاي بيتحسب قسط القرض، والفرق بين الفائدة المتناقصة والثابتة</a></p>
+<p class="guide-box">📚 <a href="./foreign-currency-loan-guide.html">القرض بعملة غير عملة دخلك: المخاطر الخفية</a></p>
+<p class="guide-box">📚 <a href="./gulf-loan-flat-vs-reducing-guide.html">القرض الشخصي في الخليج: فائدة flat ولا متناقصة؟</a></p>
 <div class="related">
       <a href="./salary.html">حاسبة صافي المرتب</a>
       <a href="./invest.html">حاسبة الاستثمار</a>
@@ -624,6 +635,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="./privacy.html">سياسة الخصوصية</a>
     <a href="./contact.html">اتصل بنا</a>
     <a href="./articles.html">مقالات</a>
+    <a href="#" id="cookieSettings">إعدادات الكوكيز</a>
   </div>
   <p>احسبها صح - جميع الحقوق محفوظة © <span id="year">2026</span></p>
 </footer>
@@ -671,7 +683,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (y) y.textContent = new Date().getFullYear();
   });
 
-  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping };
+  window.Hasba = { toNumber: toNumber, fmt: fmt, liveGrouping: liveGrouping, money: function (n) { return (window.HasbaCur && window.HasbaCur.money) ? window.HasbaCur.money(n) : fmt(n, 2); } };
 })();
 
 </script>
@@ -752,10 +764,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var feeAmt = P * fee / 100;
     var total = P + totalInterest + feeAmt;
 
-    $('rPay').textContent = H.fmt(pay, 2);
-    $('rInt').textContent = H.fmt(totalInterest, 2);
-    $('rFee').textContent = H.fmt(feeAmt, 2);
-    $('rTotal').textContent = H.fmt(total, 2);
+    $('rPay').textContent = H.money(pay);
+    $('rInt').textContent = H.money(totalInterest);
+    $('rFee').textContent = H.money(feeAmt);
+    $('rTotal').textContent = H.money(total);
     $('rN').textContent = H.fmt(n, 0);
 
     var pPct = Math.max(0, Math.min(100, (P / total) * 100));
@@ -770,9 +782,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var html = '';
     for (var k = 0; k < limit; k++) {
       var r = rows[k];
-      html += '<tr><td>' + r[0] + '</td><td>' + H.fmt(r[1], 2) + '</td><td>' +
-              H.fmt(r[2], 2) + '</td><td>' + H.fmt(r[3], 2) + '</td><td>' +
-              H.fmt(r[4], 2) + '</td></tr>';
+      html += '<tr><td>' + r[0] + '</td><td>' + H.money(r[1]) + '</td><td>' +
+              H.money(r[2]) + '</td><td>' + H.money(r[3]) + '</td><td>' +
+              H.money(r[4]) + '</td></tr>';
     }
     $('schedule').innerHTML = html;
     var btn = $('toggleRows');

@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>(function(){try{if(localStorage.getItem('hasba_consent')==='declined')return}catch(e){}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');})();</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="utf-8">
@@ -376,7 +376,10 @@ details[open] summary { margin-bottom: 6px; }
 .cta{display:inline-block;background:var(--navy);color:#fff!important;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700;margin:6px 0 14px}
 .meta{font-size:14px;color:var(--muted);margin:0 0 18px}
 .article table{min-width:0}
+.note.warn,p.warn{background:#fff3e0;border:1px solid #f08c00;border-right:5px solid #d9480f;color:#7a2e0e;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.9}
+.note.warn::before,p.warn::before{content:"⚠️ "}
 </style>
+<script src="./site.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://magdymo.github.io/Elhaseba/"}, {"@type": "ListItem", "position": 2, "name": "مقالات", "item": "https://magdymo.github.io/Elhaseba/articles.html"}]}</script>
 
 </head>
@@ -405,6 +408,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="card-list">
 <a class="a-card" href="./loan-installment-guide.html"><b>إزاي بيتحسب قسط القرض: الفائدة المتناقصة والثابتة</b><span>فرق الفائدة المتناقصة عن الثابتة بمثال بالأرقام، وإزاي تقلل تكلفة القرض.</span></a>
 <a class="a-card" href="./salary-net-guide.html"><b>صافي المرتب في مصر: التأمينات والضريبة خطوة بخطوة</b><span>إزاي المرتب الإجمالي بيتحول لصافي: التأمينات وضريبة كسب العمل وصندوق الشهداء.</span></a>
+<a class="a-card" href="./foreign-currency-loan-guide.html"><b>القرض بعملة غير عملة دخلك: المخاطر الخفية</b><span>تغيّر سعر الصرف وأثره على القسط بمثال محسوب، وإزاي تقلل المخاطرة.</span></a>
+<a class="a-card" href="./gulf-loan-flat-vs-reducing-guide.html"><b>القرض الشخصي في الخليج: فائدة flat ولا متناقصة؟</b><span>إزاي تحوّل نسبة flat لما يعادلها بنظام المتناقصة وتقارن العروض صح.</span></a>
+<a class="a-card" href="./foreign-currency-investing-guide.html"><b>الاستثمار بعملة أجنبية: عائدك الحقيقي بعد سعر الصرف</b><span>معادلة العائد بعد تغيّر الصرف، وأثر ربط العملات، وتكلفة التحويل.</span></a>
 <a class="a-card" href="./bmi-calories-guide.html"><b>مؤشر كتلة الجسم والسعرات: إزاي تفهم أرقامك</b><span>يعني إيه BMI، وإزاي تحسب سعراتك اليومية، وحدود الأرقام دي.</span></a>
 <a class="a-card" href="./due-date-guide.html"><b>إزاي بيتحسب موعد الولادة وعمر الحمل؟</b><span>قاعدة نيجيل، وحساب الأسابيع، وليه الموعد المتوقع مش دقيق 100%.</span></a>
 <a class="a-card" href="./compound-interest-guide.html"><b>الفائدة المركبة: إزاي فلوسك بتكبر مع الوقت</b><span>مثال يقارن المركبة بالبسيطة، وأثر الإيداع الشهري، وقاعدة الـ72، والتضخم.</span></a>
@@ -429,6 +435,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="./privacy.html">سياسة الخصوصية</a>
     <a href="./contact.html">اتصل بنا</a>
     <a href="./articles.html">مقالات</a>
+    <a href="#" id="cookieSettings">إعدادات الكوكيز</a>
   </div>
   <p>احسبها صح - جميع الحقوق محفوظة © 2026</p>
 </footer>

@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>(function(){try{if(localStorage.getItem('hasba_consent')==='declined')return}catch(e){}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');})();</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="utf-8">
@@ -376,7 +376,10 @@ details[open] summary { margin-bottom: 6px; }
 .cta{display:inline-block;background:var(--navy);color:#fff!important;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700;margin:6px 0 14px}
 .meta{font-size:14px;color:var(--muted);margin:0 0 18px}
 .article table{min-width:0}
+.note.warn,p.warn{background:#fff3e0;border:1px solid #f08c00;border-right:5px solid #d9480f;color:#7a2e0e;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.9}
+.note.warn::before,p.warn::before{content:"⚠️ "}
 </style>
+<script src="./site.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://magdymo.github.io/Elhaseba/"}, {"@type": "ListItem", "position": 2, "name": "مقالات", "item": "https://magdymo.github.io/Elhaseba/articles.html"}, {"@type": "ListItem", "position": 3, "name": "النسبة المئوية: الحسابات اللي بتحتاجها كل يوم", "item": "https://magdymo.github.io/Elhaseba/percentage-guide.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "النسبة المئوية: الحسابات اللي بتحتاجها كل يوم", "description": "إزاي تحسب النسبة المئوية بسهولة؟ طرق حساب نسبة من رقم والزيادة والخصم والتغيّر بين رقمين، وليه زيادة 20% ثم خصم 20% مش بترجعك لنفس الرقم.", "inLanguage": "ar", "author": {"@type": "Organization", "name": "احسبها صح", "url": "https://magdymo.github.io/Elhaseba/"}, "publisher": {"@type": "Organization", "name": "احسبها صح", "url": "https://magdymo.github.io/Elhaseba/"}, "mainEntityOfPage": "https://magdymo.github.io/Elhaseba/percentage-guide.html", "image": "https://magdymo.github.io/Elhaseba/og-image.png", "datePublished": "2026-12-15", "dateModified": "2026-12-15"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "إزاي أحسب نسبة الخصم لو عرفت السعرين؟", "acceptedAnswer": {"@type": "Answer", "text": "نسبة الخصم = ( السعر القديم − السعر الجديد ) ÷ السعر القديم × 100."}}, {"@type": "Question", "name": "ليه زيادة 20% ثم خصم 20% مش بترجع للرقم الأصلي؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن الخصم بيتحسب على الرقم بعد الزيادة (أكبر)، فبيطلع مبلغ أكبر من الزيادة الأصلية."}}, {"@type": "Question", "name": "إيه الفرق بين النسبة المئوية والنقطة المئوية؟", "acceptedAnswer": {"@type": "Answer", "text": "النقطة المئوية هي الفرق المطلق بين نسبتين (من 18% لـ 20% = نقطتان)، أما النسبة المئوية للتغيّر فهي الفرق نسبةً للقيمة القديمة."}}]}</script>
@@ -473,11 +476,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <details><summary>ليه زيادة 20% ثم خصم 20% مش بترجع للرقم الأصلي؟</summary><p>لأن الخصم بيتحسب على الرقم بعد الزيادة (أكبر)، فبيطلع مبلغ أكبر من الزيادة الأصلية.</p></details>
 <details><summary>إيه الفرق بين النسبة المئوية والنقطة المئوية؟</summary><p>النقطة المئوية هي الفرق المطلق بين نسبتين (من 18% لـ 20% = نقطتان)، أما النسبة المئوية للتغيّر فهي الفرق نسبةً للقيمة القديمة.</p></details>
 
-<p class="note">الأمثلة في المقال للتوضيح، والأسعار والنسب المذكورة افتراضية. راجع شروط الخصم والضريبة الفعلية في المحل أو الجهة المعنية.</p>
+<p class="note warn">الأمثلة في المقال للتوضيح، والأسعار والنسب المذكورة افتراضية. راجع شروط الخصم والضريبة الفعلية في المحل أو الجهة المعنية.</p>
 <h2>جرّب الحاسبة</h2>
 <a class="cta" href="./percent.html">جرّب حاسبة النسبة المئوية</a>
 <h2>مقالات أخرى</h2>
-<div class="related"><a href="./loan-installment-guide.html">إزاي بيتحسب قسط القرض: الفائدة المتناقصة والثابتة</a><a href="./salary-net-guide.html">صافي المرتب في مصر: التأمينات والضريبة خطوة بخطوة</a><a href="./bmi-calories-guide.html">مؤشر كتلة الجسم والسعرات: إزاي تفهم أرقامك</a><a href="./due-date-guide.html">إزاي بيتحسب موعد الولادة وعمر الحمل؟</a><a href="./compound-interest-guide.html">الفائدة المركبة: إزاي فلوسك بتكبر مع الوقت</a><a href="./ovulation-cycle-guide.html">الدورة الشهرية والإباضة: إزاي تحسبي أيام الخصوبة</a><a href="./articles.html">كل المقالات</a></div>
+<div class="related"><a href="./loan-installment-guide.html">إزاي بيتحسب قسط القرض: الفائدة المتناقصة والثابتة</a><a href="./salary-net-guide.html">صافي المرتب في مصر: التأمينات والضريبة خطوة بخطوة</a><a href="./foreign-currency-loan-guide.html">القرض بعملة غير عملة دخلك: المخاطر الخفية</a><a href="./gulf-loan-flat-vs-reducing-guide.html">القرض الشخصي في الخليج: فائدة flat ولا متناقصة؟</a><a href="./foreign-currency-investing-guide.html">الاستثمار بعملة أجنبية: عائدك الحقيقي بعد سعر الصرف</a><a href="./bmi-calories-guide.html">مؤشر كتلة الجسم والسعرات: إزاي تفهم أرقامك</a><a href="./due-date-guide.html">إزاي بيتحسب موعد الولادة وعمر الحمل؟</a><a href="./compound-interest-guide.html">الفائدة المركبة: إزاي فلوسك بتكبر مع الوقت</a><a href="./ovulation-cycle-guide.html">الدورة الشهرية والإباضة: إزاي تحسبي أيام الخصوبة</a><a href="./articles.html">كل المقالات</a></div>
   </article>
 </main>
 
@@ -487,6 +490,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="./privacy.html">سياسة الخصوصية</a>
     <a href="./contact.html">اتصل بنا</a>
     <a href="./articles.html">مقالات</a>
+    <a href="#" id="cookieSettings">إعدادات الكوكيز</a>
   </div>
   <p>احسبها صح - جميع الحقوق محفوظة © 2026</p>
 </footer>

@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>(function(){try{if(localStorage.getItem('hasba_consent')==='declined')return}catch(e){}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T3XSZ8RL');</script>
+})(window,document,'script','dataLayer','GTM-T3XSZ8RL');})();</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="utf-8">
@@ -376,7 +376,10 @@ details[open] summary { margin-bottom: 6px; }
 .cta{display:inline-block;background:var(--navy);color:#fff!important;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700;margin:6px 0 14px}
 .meta{font-size:14px;color:var(--muted);margin:0 0 18px}
 .article table{min-width:0}
+.note.warn,p.warn{background:#fff3e0;border:1px solid #f08c00;border-right:5px solid #d9480f;color:#7a2e0e;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.9}
+.note.warn::before,p.warn::before{content:"⚠️ "}
 </style>
+<script src="./site.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://magdymo.github.io/Elhaseba/"}, {"@type": "ListItem", "position": 2, "name": "مقالات", "item": "https://magdymo.github.io/Elhaseba/articles.html"}, {"@type": "ListItem", "position": 3, "name": "مؤشر كتلة الجسم والسعرات: إزاي تفهم أرقامك", "item": "https://magdymo.github.io/Elhaseba/bmi-calories-guide.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "مؤشر كتلة الجسم والسعرات: إزاي تفهم أرقامك", "description": "يعني إيه مؤشر كتلة الجسم BMI؟ وإزاي تحسب سعراتك اليومية بمعادلة ميفلين-سان جور؟ شرح بأمثلة محسوبة وحدود الأرقام دي، بدون وعود أو تشخيص.", "inLanguage": "ar", "author": {"@type": "Organization", "name": "احسبها صح", "url": "https://magdymo.github.io/Elhaseba/"}, "publisher": {"@type": "Organization", "name": "احسبها صح", "url": "https://magdymo.github.io/Elhaseba/"}, "mainEntityOfPage": "https://magdymo.github.io/Elhaseba/bmi-calories-guide.html", "image": "https://magdymo.github.io/Elhaseba/og-image.png", "datePublished": "2026-12-15", "dateModified": "2026-12-15"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "هل BMI طبيعي معناه إني بصحة جيدة؟", "acceptedAnswer": {"@type": "Answer", "text": "مش بالضرورة. المؤشر ده بيدي فكرة عامة عن الوزن بالنسبة للطول، لكن الصحة بتتحدد بعوامل تانية كتير زي التحاليل والنشاط ونمط الحياة."}}, {"@type": "Question", "name": "هل المعادلة دقيقة؟", "acceptedAnswer": {"@type": "Answer", "text": "هي تقدير مبني على متوسطات. ممكن تحتاج تعديل حسب جسمك وحالتك، فخليها نقطة بداية."}}, {"@type": "Question", "name": "هل الحاسبة تصلح للأطفال أو الحوامل؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، الجداول والمعادلات دي للبالغين الأصحاء. للأطفال والحوامل والمرضعات استشر الطبيب."}}, {"@type": "Question", "name": "هل أقدر أعتمد على السعرات المحسوبة في الحمية؟", "acceptedAnswer": {"@type": "Answer", "text": "هي تقدير عام فقط. لأي تغيير في نظامك الغذائي استشر طبيبًا أو أخصائي تغذية، خصوصًا لو عندك حالة صحية."}}]}</script>
@@ -491,11 +494,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <details><summary>هل الحاسبة تصلح للأطفال أو الحوامل؟</summary><p>لأ، الجداول والمعادلات دي للبالغين الأصحاء. للأطفال والحوامل والمرضعات استشر الطبيب.</p></details>
 <details><summary>هل أقدر أعتمد على السعرات المحسوبة في الحمية؟</summary><p>هي تقدير عام فقط. لأي تغيير في نظامك الغذائي استشر طبيبًا أو أخصائي تغذية، خصوصًا لو عندك حالة صحية.</p></details>
 
-<p class="note">المعلومات في المقال للتوعية العامة فقط وليست تشخيصًا طبيًا ولا بديلًا عن استشارة الطبيب أو أخصائي التغذية.</p>
+<p class="note warn">المعلومات في المقال للتوعية العامة فقط وليست تشخيصًا طبيًا ولا بديلًا عن استشارة الطبيب أو أخصائي التغذية.</p>
 <h2>جرّب الحاسبة</h2>
 <a class="cta" href="./bmi.html">احسب BMI وسعراتك</a>
 <h2>مقالات أخرى</h2>
-<div class="related"><a href="./loan-installment-guide.html">إزاي بيتحسب قسط القرض: الفائدة المتناقصة والثابتة</a><a href="./salary-net-guide.html">صافي المرتب في مصر: التأمينات والضريبة خطوة بخطوة</a><a href="./due-date-guide.html">إزاي بيتحسب موعد الولادة وعمر الحمل؟</a><a href="./compound-interest-guide.html">الفائدة المركبة: إزاي فلوسك بتكبر مع الوقت</a><a href="./percentage-guide.html">النسبة المئوية: الحسابات اللي بتحتاجها كل يوم</a><a href="./ovulation-cycle-guide.html">الدورة الشهرية والإباضة: إزاي تحسبي أيام الخصوبة</a><a href="./articles.html">كل المقالات</a></div>
+<div class="related"><a href="./loan-installment-guide.html">إزاي بيتحسب قسط القرض: الفائدة المتناقصة والثابتة</a><a href="./salary-net-guide.html">صافي المرتب في مصر: التأمينات والضريبة خطوة بخطوة</a><a href="./foreign-currency-loan-guide.html">القرض بعملة غير عملة دخلك: المخاطر الخفية</a><a href="./gulf-loan-flat-vs-reducing-guide.html">القرض الشخصي في الخليج: فائدة flat ولا متناقصة؟</a><a href="./foreign-currency-investing-guide.html">الاستثمار بعملة أجنبية: عائدك الحقيقي بعد سعر الصرف</a><a href="./due-date-guide.html">إزاي بيتحسب موعد الولادة وعمر الحمل؟</a><a href="./compound-interest-guide.html">الفائدة المركبة: إزاي فلوسك بتكبر مع الوقت</a><a href="./percentage-guide.html">النسبة المئوية: الحسابات اللي بتحتاجها كل يوم</a><a href="./ovulation-cycle-guide.html">الدورة الشهرية والإباضة: إزاي تحسبي أيام الخصوبة</a><a href="./articles.html">كل المقالات</a></div>
   </article>
 </main>
 
@@ -505,6 +508,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="./privacy.html">سياسة الخصوصية</a>
     <a href="./contact.html">اتصل بنا</a>
     <a href="./articles.html">مقالات</a>
+    <a href="#" id="cookieSettings">إعدادات الكوكيز</a>
   </div>
   <p>احسبها صح - جميع الحقوق محفوظة © 2026</p>
 </footer>
