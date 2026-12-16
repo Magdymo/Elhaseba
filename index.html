@@ -146,6 +146,10 @@ const CONFIG={
 
 const $=s=>document.querySelector(s);
 const f=(n,d=2)=>isFinite(n)?Number(n).toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+/* العملة: الاسم والتنسيق من site.js (نفس الاختيار المحفوظ في الصفحات المستقلة) */
+const cn=()=>window.HasbaCur?window.HasbaCur.name():'جنيه';
+const fm=n=>(!window.HasbaCur||window.HasbaCur.code()==='EGP')?f(n,0):window.HasbaCur.money(n);
+const curFld=()=>'<label for="curSel">العملة <span style="font-weight:400">- للتسمية والتنسيق فقط، بدون تحويل</span></label><select id="curSel"></select>';
 
 /* قراءة الأرقام: تدعم الأرقام العربية (٠-٩) والفاصلة العشرية العربية وفواصل الآلاف */
 const AR_DIGITS='٠١٢٣٤٥٦٧٨٩';
@@ -163,15 +167,15 @@ function annualTax(x){let t=0,prev=0;for(const[l,r]of CONFIG.BRACKETS){if(x>prev
 const tools={
 /* ---------- القرض ---------- */
 loan:{n:'حاسبة القرض',i:'💰',
- h:fld('l_a','مبلغ القرض (جنيه)','100000')+fld('l_r','الفائدة السنوية %','15')+fld('l_n','عدد الشهور','24')+
+ h:curFld()+fld('l_a','مبلغ القرض (<span class="cur">جنيه</span>)','100000')+fld('l_r','الفائدة السنوية %','15')+fld('l_n','عدد الشهور','24')+
    sel('l_t','نوع الفائدة',[['d','متناقصة (على المبلغ المتبقي)'],['f','ثابتة (على أصل المبلغ)']]),
  c(){const P=v('l_a'),R=v('l_r'),n=Math.round(v('l_n'));if(P<=0||n<=0)return warn('أدخل مبلغ القرض وعدد الشهور.');
   const r=R/1200;let pay,tot,rows='',b=P;
   if($('#l_t').value==='d'){pay=r?P*r/(1-Math.pow(1+r,-n)):P/n;tot=pay*n;
-   for(let k=1;k<=n&&k<=360;k++){const it=b*r,pr=pay-it;b-=pr;rows+=`<tr><td>${k}</td><td>${f(pr,0)}</td><td>${f(it,0)}</td><td>${f(Math.max(b,0),0)}</td></tr>`}}
+   for(let k=1;k<=n&&k<=360;k++){const it=b*r,pr=pay-it;b-=pr;rows+=`<tr><td>${k}</td><td>${fm(pr)}</td><td>${fm(it)}</td><td>${fm(Math.max(b,0))}</td></tr>`}}
   else{const it=P*R/100*n/12;tot=P+it;pay=tot/n;
-   for(let k=1;k<=n&&k<=360;k++){b-=P/n;rows+=`<tr><td>${k}</td><td>${f(P/n,0)}</td><td>${f(it/n,0)}</td><td>${f(Math.max(b,0),0)}</td></tr>`}}
-  return box([['إجمالي المبلغ المسدد',f(tot,0)+' جنيه'],['إجمالي الفوائد',f(tot-P,0)+' جنيه'],['نسبة الفوائد من القرض',f((tot-P)/P*100,1)+'%']],'القسط الشهري: '+f(pay,0)+' جنيه')+
+   for(let k=1;k<=n&&k<=360;k++){b-=P/n;rows+=`<tr><td>${k}</td><td>${fm(P/n)}</td><td>${fm(it/n)}</td><td>${fm(Math.max(b,0))}</td></tr>`}}
+  return box([['إجمالي المبلغ المسدد',fm(tot)+' '+cn()],['إجمالي الفوائد',fm(tot-P)+' '+cn()],['نسبة الفوائد من القرض',f((tot-P)/P*100,1)+'%']],'القسط الشهري: '+fm(pay)+' '+cn())+
   `<details><summary>📋 جدول السداد</summary><div class="tw"><table><tr><th>الشهر</th><th>أصل</th><th>فائدة</th><th>المتبقي</th></tr>${rows}</table></div></details>`},
  a:`<h3>كيف يُحسب القسط الشهري؟</h3><p>الفائدة المتناقصة تُحسب على الرصيد المتبقي من القرض كل شهر، لذلك تقل الفائدة تدريجيًا ويزيد الجزء المسدد من أصل القرض. أما الفائدة الثابتة فتُحسب على أصل المبلغ طوال المدة، وتكون عادةً أعلى تكلفة فعلية على المقترض.</p><p>معادلة القسط المتناقص: القسط = أصل القرض × r ÷ (1 − (1+r)<sup>−n</sup>) حيث r الفائدة الشهرية (السنوية ÷ 12) وn عدد الشهور.</p><h4>مثال</h4><p>قرض 100,000 جنيه بفائدة 15% سنويًا لمدة 24 شهرًا (متناقصة) قسطه نحو 4,849 جنيهًا شهريًا، وإجمالي الفوائد نحو 16,400 جنيه.</p><h4>نصائح قبل الاقتراض</h4><ul><li>قارن بين أكثر من بنك واسأل عن المصاريف الإدارية والتأمين.</li><li>لا يزيد القسط الشهري عن ثلث دخلك تقريبًا.</li><li>اسأل عن غرامات السداد المبكر.</li></ul><p class="note warn">النتائج تقديرية، والعقد مع جهة التمويل هو المرجع النهائي.</p>`},
 
@@ -187,11 +191,11 @@ salary:{n:'حاسبة المرتب',i:'💵',
 
 /* ---------- الاستثمار ---------- */
 invest:{n:'حاسبة الاستثمار',i:'📈',
- h:fld('i_p','المبلغ الأولي (جنيه)','50000')+fld('i_m','إضافة شهرية (جنيه)','0')+fld('i_r','العائد السنوي %','12')+fld('i_y','عدد السنوات','3'),
+ h:curFld()+fld('i_p','المبلغ الأولي (<span class="cur">جنيه</span>)','50000')+fld('i_m','إضافة شهرية (<span class="cur">جنيه</span>)','0')+fld('i_r','العائد السنوي %','12')+fld('i_y','عدد السنوات','3'),
  c(){const P=v('i_p'),m=v('i_m'),r=v('i_r')/1200,Y=Math.round(v('i_y'));if(Y<=0||(P<=0&&m<=0))return warn('أدخل المبلغ وعدد السنوات.');
   let b=P;const ys=[];for(let k=1;k<=Y*12;k++){b=b*(1+r)+m;if(k%12===0)ys.push(b)}
   const dep=P+m*Y*12,mx=Math.max(...ys),show=ys.length>25?ys.filter((_,i)=>i%Math.ceil(ys.length/25)===0||i===ys.length-1):ys;
-  return box([['إجمالي ما أودعته',f(dep,0)+' جنيه'],['إجمالي الأرباح',f(b-dep,0)+' جنيه'],['نسبة الربح',f((b-dep)/dep*100,1)+'%']],'القيمة النهائية: '+f(b,0)+' جنيه')+
+  return box([['إجمالي ما أودعته',fm(dep)+' '+cn()],['إجمالي الأرباح',fm(b-dep)+' '+cn()],['نسبة الربح',f((b-dep)/dep*100,1)+'%']],'القيمة النهائية: '+fm(b)+' '+cn())+
   `<div class="chart">${show.map(y=>`<div style="height:${Math.max(y/mx*100,4)}%"></div>`).join('')}</div><div class="note">نمو المبلغ مع الوقت (عائد مركب شهريًا)</div>`},
  a:`<h3>قوة العائد المركب</h3><p>العائد المركب يعني أن الأرباح نفسها تُضاف إلى رأس المال وتُنتج أرباحًا جديدة. كلما طالت المدة زاد أثر التراكم، ولهذا يُنصح بالبدء مبكرًا حتى بمبالغ صغيرة.</p><p>المعادلة: القيمة النهائية = المبلغ × (1+r)<sup>n</sup> + الإضافات الشهرية المتراكمة، حيث r العائد الشهري وn عدد الشهور.</p><h4>تنبيهات</h4><ul><li>العائد المتوقع ليس مضمونًا في الاستثمارات المتغيرة.</li><li>ضع في الاعتبار التضخم عند مقارنة النتيجة بقيمة الجنيه اليوم.</li><li>لا تستثمر مالًا تحتاجه في الأجل القصير.</li></ul><p class="note warn">هذه الحاسبة للتوضيح فقط وليست نصيحة استثمارية.</p>`},
 
@@ -311,6 +315,7 @@ function go(){
  cur=h;(window.dataLayer=window.dataLayer||[]).push({event:'tab_view',tab:h});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===h));
  if(t){$('#panel').innerHTML=`<h2>${t.i} ${t.n}</h2>${t.h}<div id="res"></div>`;$('#art').innerHTML=t.a;document.title=t.n+' | احسبها صح';if(h==='calc'){cd='0';acc=null;op=null;fresh=true}else upd()}
  else{$('#panel').innerHTML=`<h2>${p.n}</h2>`;$('#art').innerHTML=p.a;document.title=p.n+' | احسبها صح'}
+ if(window.HasbaCur&&window.HasbaCur.fill)window.HasbaCur.fill();
  $('#ad').style.display=t?'flex':'none';scrollTo(0,0);
  const a=document.querySelector('nav a.on');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}
 function upd(){const t=tools[cur];if(t&&$('#res'))$('#res').innerHTML=t.c()}

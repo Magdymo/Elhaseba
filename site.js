@@ -78,31 +78,46 @@
     for (var i = 0; i < els.length; i++) els[i].textContent = cur.name;
   }
 
-  function setupCurrency() {
-    var sel = document.getElementById('curSel');
-    if (!sel) return;
-    GROUPS.forEach(function (g) {
-      var og = document.createElement('optgroup'); og.label = g[0];
-      g[1].forEach(function (c) {
-        var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1] + ' (' + c[0] + ')';
-        if (c[0] === cur.code) o.selected = true; og.appendChild(o);
-      });
-      sel.appendChild(og);
-    });
-    function refresh() {
-      applyCur();
-      var first = document.getElementById('amount') || document.getElementById('capital');
-      if (first) first.dispatchEvent(new Event('input', { bubbles: true }));
+  /* يملأ أي قائمة عملة (select#curSel) فاضية، ويظبط القيمة المختارة ويحدّث التسميات */
+  function fill() {
+    var sels = document.querySelectorAll('select#curSel');
+    for (var k = 0; k < sels.length; k++) {
+      var sel = sels[k];
+      if (!sel.options.length) {
+        GROUPS.forEach(function (g) {
+          var og = document.createElement('optgroup'); og.label = g[0];
+          g[1].forEach(function (c) {
+            var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1] + ' (' + c[0] + ')';
+            og.appendChild(o);
+          });
+          sel.appendChild(og);
+        });
+      }
+      sel.value = cur.code;
     }
-    sel.addEventListener('change', function () { cur = BY[sel.value] || BY.EGP; put(K_CUR, cur.code); refresh(); });
-    if (cur.code !== 'EGP') refresh();
+    applyCur();
   }
+  window.HasbaCur.fill = fill;
+
+  function pokeCalc() {
+    var first = document.getElementById('amount') || document.getElementById('capital') || document.getElementById('curSel');
+    if (first) first.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  /* تفويض الحدث (capture) علشان يشتغل مع القوائم اللي بتتبني بعد تحميل الصفحة، وقبل ما الحاسبة تعيد الحساب */
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || t.id !== 'curSel') return;
+    cur = BY[t.value] || BY.EGP; put(K_CUR, cur.code); applyCur();
+    var f = document.getElementById('amount') || document.getElementById('capital');
+    if (f) f.dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
 
   document.addEventListener('DOMContentLoaded', function () {
     if (!get(K_CONSENT)) showBanner();
     var cs = document.getElementById('cookieSettings');
     if (cs) cs.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
-    setupCurrency();
+    fill();
+    if (cur.code !== 'EGP') pokeCalc();
   });
-  if (document.readyState !== 'loading') { /* السكربت deferred فعادةً DOMContentLoaded لسه هيشتغل */ }
 })();
