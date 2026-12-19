@@ -318,6 +318,35 @@ thead th { background: var(--mint-soft); color: var(--navy); position: sticky; t
   font-size: 15px;
 }
 .formula-text { display: block; unicode-bidi: plaintext; font-size: 17px; }
+.eq {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.9;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 6px;
+  overflow-x: auto;
+}
+.eq .eq-head { font-weight: 700; color: var(--navy); }
+.eq .eq-term { display: block; padding-inline-start: 22px; white-space: nowrap; }
+.eq .eq-term b { color: var(--mint); }
+.legend {
+  display: flex; flex-wrap: wrap; gap: 6px 10px;
+  margin: 0 0 10px; padding: 0; list-style: none; font-size: 15px;
+}
+.legend li {
+  background: var(--mint-soft); border-radius: 8px; padding: 2px 10px;
+}
+.legend bdi { font-family: "Cambria Math", "Times New Roman", serif; font-weight: 700; color: var(--navy); }
+.table-wrap.compact table { min-width: 0; }
+.table-wrap.compact td:first-child, .table-wrap.compact th:first-child { text-align: right; }
+.mult { font-variant-numeric: tabular-nums; font-weight: 700; text-align: center; white-space: nowrap; }
 .example {
   background: var(--mint-soft);
   border-radius: var(--radius);
@@ -578,24 +607,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <h2>إزاي بتتحسب السعرات الحرارية؟</h2>
     <p>أول خطوة نحسب <strong>معدل الحرق الأساسي BMR</strong>، وهو الطاقة اللي جسمك بيحرقها وهو في الراحة التامة، بمعادلة Mifflin-St Jeor:</p>
+    <ul class="legend">
+      <li><bdi dir="ltr">W</bdi> = الوزن بالكيلو</li>
+      <li><bdi dir="ltr">H</bdi> = الطول بالسنتيمتر</li>
+      <li><bdi dir="ltr">A</bdi> = العمر بالسنين</li>
+    </ul>
     <div class="formula-box">
       <div class="formula-row">
         <span class="formula-label">للرجال</span>
-        <span class="formula-text">(10 × الوزن بالكيلو) + (6.25 × الطول بالسنتيمتر) − (5 × العمر) + 5</span>
+        <div class="eq" dir="ltr">
+          <span class="eq-head">BMR =</span>
+          <span class="eq-term">(10 × W)</span>
+          <span class="eq-term">+ (6.25 × H)</span>
+          <span class="eq-term">− (5 × A)</span>
+          <span class="eq-term">+ <b>5</b></span>
+        </div>
       </div>
       <div class="formula-row">
         <span class="formula-label">للنساء</span>
-        <span class="formula-text">(10 × الوزن بالكيلو) + (6.25 × الطول بالسنتيمتر) − (5 × العمر) − 161</span>
+        <div class="eq" dir="ltr">
+          <span class="eq-head">BMR =</span>
+          <span class="eq-term">(10 × W)</span>
+          <span class="eq-term">+ (6.25 × H)</span>
+          <span class="eq-term">− (5 × A)</span>
+          <span class="eq-term">− <b>161</b></span>
+        </div>
       </div>
     </div>
     <p>وبعدها بنضربه في <strong>معامل النشاط</strong> عشان نوصل لاحتياجك اليومي للثبات:</p>
-    <ul>
-      <li>خامل: × 1.2</li>
-      <li>خفيف: × 1.375</li>
-      <li>متوسط: × 1.55</li>
-      <li>نشيط: × 1.725</li>
-      <li>نشيط جدًا: × 1.9</li>
-    </ul>
+    <div class="table-wrap compact">
+      <table>
+        <thead><tr><th>مستوى النشاط</th><th>المعامل</th></tr></thead>
+        <tbody>
+          <tr><td>خامل (جلوس معظم اليوم)</td><td class="mult" dir="ltr">× 1.2</td></tr>
+          <tr><td>خفيف (تمرين 1-3 أيام)</td><td class="mult" dir="ltr">× 1.375</td></tr>
+          <tr><td>متوسط (تمرين 3-5 أيام)</td><td class="mult" dir="ltr">× 1.55</td></tr>
+          <tr><td>نشيط (تمرين 6-7 أيام)</td><td class="mult" dir="ltr">× 1.725</td></tr>
+          <tr><td>نشيط جدًا (مجهود بدني شاق)</td><td class="mult" dir="ltr">× 1.9</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>مثال بالأرقام</h2>
     <div class="example">
