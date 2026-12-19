@@ -291,6 +291,33 @@ thead th { background: var(--mint-soft); color: var(--navy); position: sticky; t
   margin: 10px 0 14px;
   overflow-x: auto;
 }
+.formula-box {
+  background: var(--card);
+  border: 1px dashed var(--navy-2);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0 14px;
+  direction: rtl;
+  text-align: right;
+}
+.formula-row {
+  background: rgba(0,0,0,.04);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  line-height: 2;
+}
+.formula-row:last-child { margin-bottom: 0; }
+.formula-label {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0 10px;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.formula-text { display: block; unicode-bidi: plaintext; font-size: 17px; }
 .example {
   background: var(--mint-soft);
   border-radius: var(--radius);
@@ -529,7 +556,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- المقال -->
   <article class="article">
     <h2>إزاي بيتحسب مؤشر كتلة الجسم BMI؟</h2>
-    <div class="formula">BMI = الوزن (كجم) ÷ [ الطول (متر) ]²</div>
+    <div class="formula-box">
+      <div class="formula-row">
+        <span class="formula-label">مؤشر كتلة الجسم</span>
+        <span class="formula-text">الوزن بالكيلو ÷ (الطول بالمتر × الطول بالمتر)</span>
+      </div>
+    </div>
     <p>مثلًا وزن 70 كجم وطول 170 سم (1.70 متر): 70 ÷ (1.7 × 1.7) = 70 ÷ 2.89 = <strong>24.2</strong>. وتصنيفه للبالغين كالتالي:</p>
     <div class="table-wrap">
       <table>
@@ -546,7 +578,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <h2>إزاي بتتحسب السعرات الحرارية؟</h2>
     <p>أول خطوة نحسب <strong>معدل الحرق الأساسي BMR</strong>، وهو الطاقة اللي جسمك بيحرقها وهو في الراحة التامة، بمعادلة Mifflin-St Jeor:</p>
-    <div class="formula">BMR = 10 × الوزن + 6.25 × الطول − 5 × العمر + ( 5 للرجال ، −161 للنساء )</div>
+    <div class="formula-box">
+      <div class="formula-row">
+        <span class="formula-label">للرجال</span>
+        <span class="formula-text">(10 × الوزن بالكيلو) + (6.25 × الطول بالسنتيمتر) − (5 × العمر) + 5</span>
+      </div>
+      <div class="formula-row">
+        <span class="formula-label">للنساء</span>
+        <span class="formula-text">(10 × الوزن بالكيلو) + (6.25 × الطول بالسنتيمتر) − (5 × العمر) − 161</span>
+      </div>
+    </div>
     <p>وبعدها بنضربه في <strong>معامل النشاط</strong> عشان نوصل لاحتياجك اليومي للثبات:</p>
     <ul>
       <li>خامل: × 1.2</li>
