@@ -290,6 +290,16 @@ thead th { background: var(--mint-soft); color: var(--navy); position: sticky; t
   margin: 10px 0 14px;
   overflow-x: auto;
 }
+/* معادلة بالعربي: كل خطوة في سطر منفصل */
+.formula.ar {
+  direction: rtl;
+  text-align: right;
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 2;
+}
+.formula.ar p { margin: 0; }
+.formula.ar p + p { border-top: 1px solid var(--line); }
 .example {
   background: var(--mint-soft);
   border-radius: var(--radius);
@@ -560,15 +570,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <h3>الفائدة المتناقصة</h3>
     <p>الفائدة بتتحسب كل شهر على <strong>الرصيد المتبقي</strong> فقط. أول الأقساط بيكون أغلبها فوائد، ومع الوقت بيزيد الجزء اللي بيروح للأصل. القسط الشهري بيتحسب بالمعادلة دي:</p>
-    <div class="formula">القسط = ( المبلغ × r ) ÷ ( 1 − (1 + r)<sup>−n</sup> )</div>
+    <div class="formula ar">
+      <p><strong>١.</strong> الفائدة الشهرية = نسبة الفائدة السنوية ÷ 12 ÷ 100</p>
+      <p><strong>٢.</strong> معامل المدة = ( 1 + الفائدة الشهرية ) مضروبة في نفسها بعدد الأقساط</p>
+      <p><strong>٣.</strong> القسط = مبلغ القرض × الفائدة الشهرية × معامل المدة ÷ ( معامل المدة − 1 )</p>
+    </div>
+    <p>مثال: قرض 500,000 جنيه بفائدة 20% لمدة 5 سنوات (60 قسط):</p>
     <ul>
-      <li><strong>r</strong> = الفائدة الشهرية = النسبة السنوية ÷ 12 ÷ 100</li>
-      <li><strong>n</strong> = عدد الأقساط بالشهور</li>
+      <li>الفائدة الشهرية = 20 ÷ 12 ÷ 100 = <strong>0.016667</strong></li>
+      <li>معامل المدة = ( 1.016667 ) مضروبة في نفسها 60 مرة = <strong>2.696</strong></li>
+      <li>القسط = 500,000 × 0.016667 × 2.696 ÷ ( 2.696 − 1 ) = حوالي <strong>13,247</strong> جنيه</li>
     </ul>
+    <p>ومتحتاجش تحسبها بإيدك: الحاسبة فوق بتعملها كلها في ثانية.</p>
 
     <h3>الفائدة الثابتة</h3>
-    <p>الفائدة بتتحسب على <strong>أصل المبلغ</strong> طول المدة، ومش بتقل مع السداد. المعادلة أبسط:</p>
-    <div class="formula">القسط = ( المبلغ + المبلغ × النسبة × السنوات ) ÷ عدد الأقساط</div>
+    <p>الفائدة بتتحسب على <strong>أصل المبلغ</strong> طول المدة، ومش بتقل مع السداد. الحساب على ٣ خطوات بسيطة:</p>
+    <div class="formula ar">
+      <p><strong>١.</strong> إجمالي الفائدة = مبلغ القرض × نسبة الفائدة × عدد السنوات</p>
+      <p><strong>٢.</strong> إجمالي السداد = مبلغ القرض + إجمالي الفائدة</p>
+      <p><strong>٣.</strong> القسط = إجمالي السداد ÷ عدد الأقساط</p>
+    </div>
+    <p>مثال سريع: قرض 100,000 جنيه بفائدة ثابتة 15% لمدة 5 سنوات (60 قسط):</p>
+    <ul>
+      <li>إجمالي الفائدة = 100,000 × 0.15 × 5 = <strong>75,000</strong> جنيه</li>
+      <li>إجمالي السداد = 100,000 + 75,000 = <strong>175,000</strong> جنيه</li>
+      <li>القسط = 175,000 ÷ 60 = حوالي <strong>2,917</strong> جنيه</li>
+    </ul>
 
     <h2>مثال بالأرقام</h2>
     <div class="example">
