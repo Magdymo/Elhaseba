@@ -346,6 +346,9 @@ thead th { background: var(--mint-soft); color: var(--navy); position: sticky; t
 .legend bdi { font-family: "Cambria Math", "Times New Roman", serif; font-weight: 700; color: var(--navy); }
 .table-wrap.compact table { min-width: 0; }
 .table-wrap.compact td:first-child, .table-wrap.compact th:first-child { text-align: right; }
+.eq .eq-res { color: var(--navy); font-weight: 700; }
+.step-title { margin: 12px 0 0; font-weight: 700; color: var(--navy-2); }
+.example .eq { border-color: rgba(18,163,127,.35); }
 .mult { font-variant-numeric: tabular-nums; font-weight: 700; text-align: center; white-space: nowrap; }
 .example {
   background: var(--mint-soft);
@@ -585,13 +588,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- المقال -->
   <article class="article">
     <h2>إزاي بيتحسب مؤشر كتلة الجسم BMI؟</h2>
+    <ul class="legend">
+      <li><bdi dir="ltr">W</bdi> = الوزن بالكيلو</li>
+      <li><bdi dir="ltr">H</bdi> = الطول بالمتر</li>
+    </ul>
     <div class="formula-box">
       <div class="formula-row">
         <span class="formula-label">مؤشر كتلة الجسم</span>
-        <span class="formula-text">الوزن بالكيلو ÷ (الطول بالمتر × الطول بالمتر)</span>
+        <div class="eq" dir="ltr">
+          <span class="eq-head">BMI =</span>
+          <span class="eq-term">W ÷ (H × H)</span>
+        </div>
       </div>
     </div>
-    <p>مثلًا وزن 70 كجم وطول 170 سم (1.70 متر): 70 ÷ (1.7 × 1.7) = 70 ÷ 2.89 = <strong>24.2</strong>. وتصنيفه للبالغين كالتالي:</p>
+    <p><strong>مثال:</strong> وزن 70 كجم وطول 170 سم (يعني 1.70 متر):</p>
+    <div class="formula-box">
+      <div class="formula-row">
+        <div class="eq" dir="ltr">
+          <span class="eq-head">BMI =</span>
+          <span class="eq-term">70 ÷ (1.7 × 1.7)</span>
+          <span class="eq-term">= 70 ÷ 2.89</span>
+          <span class="eq-term">= <span class="eq-res">24.2</span></span>
+        </div>
+      </div>
+    </div>
+    <p>وتصنيفه للبالغين كالتالي:</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>مؤشر BMI</th><th>التصنيف</th></tr></thead>
@@ -650,13 +671,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <h2>مثال بالأرقام</h2>
     <div class="example">
-      <p><strong>رجل 70 كجم، 170 سم، 30 سنة، نشاط خفيف:</strong></p>
-      <ul>
-        <li>BMR = 700 + 1,062.5 − 150 + 5 = <strong>1,617.5</strong> سعرة.</li>
-        <li>سعرات الثبات = 1,617.5 × 1.375 ≈ <strong>2,224</strong> سعرة.</li>
-        <li>للتخسيس التدريجي: 2,224 − 500 ≈ <strong>1,724</strong> سعرة.</li>
-        <li>لزيادة الوزن: 2,224 + 300 ≈ <strong>2,524</strong> سعرة.</li>
-      </ul>
+      <p><strong>رجل 70 كجم، 170 سم، 30 سنة، نشاط خفيف</strong></p>
+
+      <p class="step-title">1) معدل الحرق الأساسي</p>
+      <div class="eq" dir="ltr">
+        <span class="eq-head">BMR =</span>
+        <span class="eq-term">(10 × 70) = 700</span>
+        <span class="eq-term">+ (6.25 × 170) = 1,062.5</span>
+        <span class="eq-term">− (5 × 30) = 150</span>
+        <span class="eq-term">+ 5</span>
+        <span class="eq-term">= 700 + 1,062.5 − 150 + 5</span>
+        <span class="eq-term">= <span class="eq-res">1,617.5</span></span>
+      </div>
+
+      <p class="step-title">2) سعرات الثبات</p>
+      <div class="eq" dir="ltr">
+        <span class="eq-term">1,617.5 × 1.375</span>
+        <span class="eq-term">≈ <span class="eq-res">2,224</span></span>
+      </div>
+
+      <p class="step-title">3) للتخسيس التدريجي</p>
+      <div class="eq" dir="ltr">
+        <span class="eq-term">2,224 − 500</span>
+        <span class="eq-term">= <span class="eq-res">1,724</span></span>
+      </div>
+
+      <p class="step-title">4) لزيادة الوزن</p>
+      <div class="eq" dir="ltr">
+        <span class="eq-term">2,224 + 300</span>
+        <span class="eq-term">= <span class="eq-res">2,524</span></span>
+      </div>
+      <p>كل الأرقام بالسعرة الحرارية في اليوم.</p>
     </div>
 
     <h2>نقاط مهمة</h2>
