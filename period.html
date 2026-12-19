@@ -732,7 +732,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   function clearAll() {
-    $('rNext').textContent = '—';
+    $('rNext').textContent = $('d').value ? '—' : 'اختاري أول يوم في آخر دورة';
     $('rLabel').textContent = irregular ? 'الدورة القادمة المتوقعة (نطاق)' : 'الدورة القادمة المتوقعة';
     $('rRows').innerHTML = '';
     $('rNote').textContent = '';
@@ -748,7 +748,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var M = Math.round(H.toNumber($('ll').value));
 
     var msg = '';
-    if (s) {
+    if (!s) msg = 'اختاري تاريخ أول يوم في آخر دورة من الخانة الأولى علشان تظهر النتيجة.';
+    else {
       if (!irregular) {
         if (isNaN(L) || L < 20 || L > 45) msg = 'طول الدورة المعتاد بين 21 و35 يوم (الحد المقبول هنا 20 إلى 45).';
       } else {
